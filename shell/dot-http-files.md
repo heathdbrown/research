@@ -1,3 +1,8 @@
+---
+type: note
+summary: Using .http request files in VS Code with the REST Client extension.
+---
+
 # .http files
 
 IDEs sometimes will support .http type files, such as, VSCode. Then with an extension these files can be read and executed via a REST client or http client.

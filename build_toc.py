@@ -10,7 +10,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
 README_PATH = REPO_ROOT / "README.md"
-ROOT_META_FILES = {"README.md", "AGENTS.md", "GLOSSARY.md"}
+ROOT_META_FILES = {"README.md", "AGENTS.md", "GLOSSARY.md", "CONTEXT.md", "CLAUDE.md", "GEMINI.md"}
+ICM_META_FILES = {"AGENTS.md", "CLAUDE.md", "CONTEXT.md", "GEMINI.md", "_index.md"}
 GENERIC_HEADINGS = {"overview", "resources", "references", "background", "links"}
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+\.md)\)")
 
@@ -20,9 +21,11 @@ def get_md_files(root: Path) -> list[Path]:
     files: list[Path] = []
     for path in root.rglob("*.md"):
         rel = path.relative_to(root)
-        if any(part.startswith(".") for part in rel.parts):
+        if any(part.startswith(".") or part.startswith("_") for part in rel.parts[:-1]):
             continue
         if len(rel.parts) == 1 and rel.name in ROOT_META_FILES:
+            continue
+        if rel.name in ICM_META_FILES:
             continue
         files.append(rel)
     return sorted(files, key=lambda p: tuple(part.lower() for part in p.parts))

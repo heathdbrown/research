@@ -1,3 +1,8 @@
+---
+type: note
+summary: Comparison of Python CLI parsing libraries including argparse, DocOpt, Click, and Invoke.
+---
+
 Article in the references area looks at multiple parsing libraries with sample code.
 
 - Argparse

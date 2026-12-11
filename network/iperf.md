@@ -1,3 +1,8 @@
+---
+type: note
+summary: iperf3 server, client, and UDP bandwidth testing commands.
+---
+
  https://iperf.fr/iperf-doc.php
 
  # default 

@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Troubleshooting macOS DNS resolution failures via mDNSResponder.
+---
+
 # Issue DNS resolution not working
  ping apple.com
 ping: cannot resolve apple.com: Unknown host

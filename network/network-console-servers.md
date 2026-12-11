@@ -1,3 +1,8 @@
+---
+type: note
+summary: Hardware notes and product links for OpenGear, Raritan, and Tripp Lite console servers.
+---
+
 # OpenGear
 - OM2248-L - 48 ports with modem
 

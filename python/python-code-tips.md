@@ -1,3 +1,8 @@
+---
+type: note
+summary: Python idioms and coding tips covering iteration, data structures, and clean patterns.
+---
+
 # python_code_tips
 
 ## From 11 python_code_tips

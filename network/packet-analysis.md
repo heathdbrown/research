@@ -1,3 +1,8 @@
+---
+type: note
+summary: tshark packet capture filtering and Python packet analysis library links.
+---
+
 # tshark
 ```bash
 tshark -r input.pcapng -Tfields -e ip.src -e ip.dst -e tcp.analysis.flags | grep 1$

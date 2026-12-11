@@ -1,3 +1,8 @@
+---
+type: note
+summary: Notes on Python pandas and streaming JSON iteration with ijson.
+---
+
 # python_pandas_notes
 notes on python and pandas
 

@@ -1,3 +1,8 @@
+---
+type: note
+summary: Summary of linear and non-linear data structures and algorithm concepts.
+---
+
 # Data Structures
 ## Linear
 ### Arrays

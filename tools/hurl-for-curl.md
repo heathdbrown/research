@@ -1,3 +1,8 @@
+---
+type: note
+summary: Installing and using Hurl for HTTP testing on Windows and Cargo.
+---
+
 # Hurl
 
 ## Windows Installation

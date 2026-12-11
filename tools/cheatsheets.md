@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: Directory of CLI cheatsheet projects including tldr, cheat.sh, eg, and navi.
+---
+
 From tldr github https://github.com/tldr-pages/tldr/tree/main?tab=readme-ov-file
 
 [Command Line Interface Pages](https://github.com/command-line-interface-pages) allows you to write standardized help pages for CLI, directories, and configs.

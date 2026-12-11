@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: Links to major Python HTTP client libraries including requests, httpx, and aiohttp.
+---
+
 # HTTP Libraries in Python
 
 * [Requests](https://requests.readthedocs.io/en/latest/)

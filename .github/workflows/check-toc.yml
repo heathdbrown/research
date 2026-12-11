@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Verify README.md Index
         run: python build_toc.py --check
+      - name: Verify ICM links and inputs
+        run: python -I _tools/links.py

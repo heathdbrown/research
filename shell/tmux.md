@@ -1,3 +1,8 @@
+---
+type: note
+summary: tmux pane, window, and session management cheatsheet.
+---
+
 # tmux
 Notes on how tmux works and usage
 

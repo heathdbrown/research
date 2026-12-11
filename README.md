@@ -3,128 +3,128 @@
 Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules and [GLOSSARY.md](GLOSSARY.md) for canonical terms.
 
 ## Ai
-- [Agents In Containers](ai/agents-in-containers.md) — I like opencode for a coding agent. I wanted to attempt to run opencode in a container, these are...
-- [Links](ai/links.md)
-- [Prompts](ai/prompts.md) — Prompt Generator
-- [Svsystem Spec](ai/svsystem-spec.md) — A hybrid cloud/on-premises system for remotely managing audio-visual equipment across ~140 meetin...
+- [Agents In Containers](ai/agents-in-containers.md) *(runbook)* — Running opencode in Docker/Podman containers and troubleshooting initialization issues.
+- [Links](ai/links.md) *(bookmark)* — AI agent, Copilot skill, and prompt engineering links.
+- [Prompts](ai/prompts.md) *(note)* — Reusable prompt templates for prompt generation and Python software development.
+- [Svsystem Spec](ai/svsystem-spec.md) *(spec)* — Hybrid cloud/on-premises technical specification for managing ~140 meeting rooms of AV equipment.
 
 ## Aws
-- [Aws](aws/aws.md) — AWS CDK
+- [Aws](aws/aws.md) *(bookmark)* — AWS CDK v2 and AWS Toolkit for Visual Studio Code documentation links.
 
 ## Awx In Docker
-- [Awx In Docker](awx-in-docker/awx-in-docker.md) — I attempted to adjust the Makefile to utilize podman so I did not have to have docker + Podman in...
+- [Awx In Docker](awx-in-docker/awx-in-docker.md) *(runbook)* — Notes on running AWX with Docker CE and Podman on WSL.
 
 ## Git
-- [Git](git/git.md) — Add latest version of git
+- [Git](git/git.md) *(note)* — Git installation, branch renaming, credential manager, worktree workflows, and commit configuration.
 
 ## Golang
-- [Golang](golang/golang.md) — ***
+- [Golang](golang/golang.md) *(note)* — Go CLI application and Cobra command/subcommand structure reference.
 
 ## Kubernetes
-- [Kubernetes](kubernetes/kubernetes.md) — Kubernetes
+- [Kubernetes](kubernetes/kubernetes.md) *(note)* — Common kubeadm and kubectl cluster initialization and management commands.
 
 ## Laws
-- [README](laws/README.md) — Campbell's law – "The more any quantitative social indicator is used for social decision-making,...
+- [README](laws/README.md) *(note)* — Reference list of unintended-consequences laws and cognitive biases such as Goodhart's and Campbell's.
 
 ## Mac
-- [Dns](mac/dns.md) — ping apple.com
+- [Dns](mac/dns.md) *(runbook)* — Troubleshooting macOS DNS resolution failures via mDNSResponder.
 
 ## Network
-- [Akvorado](network/akvorado.md) — NetFlow visualization tool
-- [Arista Container Eos](network/arista-container-eos.md) — Arista Lab using Docker Compose file
-- [Extremeos](network/extremeos.md) — ExtremeXOS, EOS, VOSS, BOSS, Cisco IOS](https://documentation.extremenetworks.com/CLI_X-Ref/1.0/C...
-- [Frr](network/frr.md) — Topology used for lab with FRR.
+- [Akvorado](network/akvorado.md) *(bookmark)* — Akvorado NetFlow visualization repository and demo links.
+- [Arista Container Eos](network/arista-container-eos.md) *(runbook)* — Arista cEOS-lab Docker Compose setup and container import steps.
+- [Extremeos](network/extremeos.md) *(note)* — ExtremeXOS CLI command cheatsheet and Cisco IOS comparison.
+- [Frr](network/frr.md) *(note)* — FRRouting (FRR) lab topology, interface addressing, and routing configuration.
 - [Gns3](network/gns3.md) *(runbook)* — GNS3 VM setup and VirtualBox/Hyper-V virtualization troubleshooting on Windows.
-- [Iperf](network/iperf.md) — default
+- [Iperf](network/iperf.md) *(note)* — iperf3 server, client, and UDP bandwidth testing commands.
 - [Links](network/links.md) *(bookmark)* — Networking bookmarks covering automation, Wi-Fi 6 / 6 GHz AFC, and OpenVPN.
-- [Mikrotik Chr](network/mikrotik-chr.md) — MikroTik CHR
-- [Netlab](network/netlab.md) — Tool created by IPSpace (Ivan Pepelnjak)
-- [Network Console Servers](network/network-console-servers.md) — OpenGear
-- [Network Operating Systems Free Trials](network/network-operating-systems-free-trials.md) — Network Operating Systems - Free/Open Source/Trial
-- [Networking Gear](network/networking-gear.md) — Things I carry or are interested in carrying in my bag for onsite networking.
-- [Nmap](network/nmap.md) — Command
-- [Packet Analysis](network/packet-analysis.md) — tshark
-- [Subnet And Wildcard Masks](network/subnet-and-wildcard-masks.md) — Usage:
-- [Wsl Containerlab Ceos Avd](network/wsl-containerlab-ceos-avd.md) — I use pipx and uv on various hosts
+- [Mikrotik Chr](network/mikrotik-chr.md) *(note)* — MikroTik Cloud Hosted Router (CHR) interface and BGP configuration.
+- [Netlab](network/netlab.md) *(bookmark)* — IPSpace Netlab repository, documentation, and blog links.
+- [Network Console Servers](network/network-console-servers.md) *(note)* — Hardware notes and product links for OpenGear, Raritan, and Tripp Lite console servers.
+- [Network Operating Systems Free Trials](network/network-operating-systems-free-trials.md) *(note)* — Comparison of free, open-source, and trial network operating systems.
+- [Networking Gear](network/networking-gear.md) *(note)* — Field kit list of cables, serial adapters, and portable networking gear.
+- [Nmap](network/nmap.md) *(note)* — nmap host discovery, DNS lookup, and ICMP ping sweep commands.
+- [Packet Analysis](network/packet-analysis.md) *(note)* — tshark packet capture filtering and Python packet analysis library links.
+- [Subnet And Wildcard Masks](network/subnet-and-wildcard-masks.md) *(note)* — Subnet masks, CIDR notation, wildcard masks, and discontiguous mask reference.
+- [Wsl Containerlab Ceos Avd](network/wsl-containerlab-ceos-avd.md) *(runbook)* — Setting up Ansible, pyavd, Containerlab, and cEOS on WSL and Debian.
 
 ### Cisco
-- [Aci](network/cisco/aci.md)
-- [Data Center Licensing](network/cisco/data-center-licensing.md) — If you are in the networking field or just in information technology in general, and use any vend...
-- [Ios](network/cisco/ios.md) — Basic Device Operations
-- [Optics](network/cisco/optics.md) — Cisco Optics WebSite
+- [Aci](network/cisco/aci.md) *(bookmark)* — Cisco ACI best practices ebook, TAC scripts, and CLI cheatsheet links.
+- [Data Center Licensing](network/cisco/data-center-licensing.md) *(note)* — Cisco Data Center Networking (DCN) Essentials, Advantage, and Premier licensing notes.
+- [Ios](network/cisco/ios.md) *(note)* — Cisco IOS and IOS-XE device operations, switching, and routing command cheatsheet.
+- [Optics](network/cisco/optics.md) *(bookmark)* — Cisco SFP Twinax copper cable datasheet reference link.
 - [Overview](network/cisco/overview.md) *(bookmark)* — Entry point for Cisco optics, IOS, ACI, and data center licensing notes.
 
 ## Python
-- [Cli Parsing Libraries](python/cli-parsing-libraries.md) — Article in the references area looks at multiple parsing libraries with sample code.
-- [Click](python/click.md) — Common options
-- [Hatch](python/hatch.md) — Found this one when reading through: https://packaging.python.org/en/latest/tutorials/managing-de...
-- [Http Libraries](python/http-libraries.md) — HTTP Libraries in Python
-- [Pandas](python/pandas.md) — notes on python and pandas
-- [Pipx](python/pipx.md) — Install packaged python applications into isolated virtualenvs.
-- [Pyenv](python/pyenv.md) — pyenv
-- [Pyscript](python/pyscript.md) — Started in April 30, 2022, by Anaconda this project is to attempt to help bring development to th...
-- [Pytest](python/pytest.md) — Class Based Test Cases
-- [Python Api Calls](python/python-api-calls.md) — Probably need a better title
-- [Python Code Tips](python/python-code-tips.md) — Bad way
-- [Python Gitignore](python/python-gitignore.md) — I always have to go back to create this file for my setup storing here instead.
-- [Python Logging](python/python-logging.md) — Example: config.json
-- [Python](python/python.md)
+- [Cli Parsing Libraries](python/cli-parsing-libraries.md) *(note)* — Comparison of Python CLI parsing libraries including argparse, DocOpt, Click, and Invoke.
+- [Click](python/click.md) *(note)* — Python Click shared command options pattern and example.
+- [Hatch](python/hatch.md) *(note)* — Hatch Python packaging and dependency management installation and usage.
+- [Http Libraries](python/http-libraries.md) *(bookmark)* — Links to major Python HTTP client libraries including requests, httpx, and aiohttp.
+- [Pandas](python/pandas.md) *(note)* — Notes on Python pandas and streaming JSON iteration with ijson.
+- [Pipx](python/pipx.md) *(runbook)* — Installing pipx and managing isolated Python CLI tool environments.
+- [Pyenv](python/pyenv.md) *(runbook)* — Ubuntu build prerequisites and setup notes for pyenv.
+- [Pyscript](python/pyscript.md) *(bookmark)* — PyScript overview and official project links.
+- [Pytest](python/pytest.md) *(note)* — Pytest fixtures, marks, class-based tests, and parametrization reference.
+- [Python Api Calls](python/python-api-calls.md) *(note)* — Using persistent requests.Session objects for Python HTTP API calls.
+- [Python Code Tips](python/python-code-tips.md) *(note)* — Python idioms and coding tips covering iteration, data structures, and clean patterns.
+- [Python Gitignore](python/python-gitignore.md) *(bookmark)* — Generated .gitignore URL for Python, VS Code, venv, and Vim.
+- [Python Logging](python/python-logging.md) *(note)* — Configuring Python application logging with dictConfig.
+- [Python](python/python.md) *(bookmark)* — Curated Python awesome lists, algorithms, and design pattern repositories.
 
 ### Python Code Profiling
-- [Pyinstrument](python/python-code-profiling/pyinstrument.md) — Pyinstrument Overview
+- [Pyinstrument](python/python-code-profiling/pyinstrument.md) *(note)* — Profiling Python modules and reloading reports with pyinstrument.
 
 ## Security
-- [Bug Bounty Cheatsheet](security/bug-bounty-cheatsheet.md) — Create VM
-- [Bug Bounty Hunter Helpers](security/bug-bounty-hunter-helpers.md)
-- [Ctf Cheatsheet](security/ctf-cheatsheet.md) — install tools
-- [Hacking Tools In Container](security/hacking-tools-in-container.md) — This creates kali-linux and allows it to be accessed via the browser
-- [Kali Linux Tools](security/kali-linux-tools.md) — wordlist: https://github.com/v0re/dirb/blob/master/wordlists/common.txt
-- [Metasploit](security/metasploit.md) — sudo apt install -y curl gpgv2 autoconf bison build-essential postgresql libaprutil1 libgmp3-dev...
-- [Osint Checklist](security/osint-checklist.md) — Resources
-- [Recon Ng](security/recon-ng.md) — sudo apt install recon-ng -yq
-- [Sqlmap](security/sqlmap.md) — SQL injection scanner
-- [Ssl Certificates](security/ssl-certificates.md) — make a valid certificate from a single line in bash
-- [Zap Proxy](security/zap-proxy.md) — You need Java for this installed. Tested with Amazon Coretto on Windows and openjdk on Ubuntu.
+- [Bug Bounty Cheatsheet](security/bug-bounty-cheatsheet.md) *(runbook)* — Bug bounty VM provisioning, tool installation, and Azure DNS setup notes.
+- [Bug Bounty Hunter Helpers](security/bug-bounty-hunter-helpers.md) *(note)* — Shell helper snippets for bug bounty notifications and subdomain reconnaissance.
+- [Ctf Cheatsheet](security/ctf-cheatsheet.md) *(note)* — CTF web enumeration and proxy setup checklist.
+- [Hacking Tools In Container](security/hacking-tools-in-container.md) *(note)* — Docker Compose reference for running Kali Linux tools in a browser-accessible container.
+- [Kali Linux Tools](security/kali-linux-tools.md) *(note)* — Kali Linux CLI tool usage and wordlists for dirb and related utilities.
+- [Metasploit](security/metasploit.md) *(runbook)* — Building and installing Metasploit Framework from source on Ubuntu.
+- [Osint Checklist](security/osint-checklist.md) *(note)* — OSINT reconnaissance checklist covering ASN/IP space, acquisitions, and domain data.
+- [Recon Ng](security/recon-ng.md) *(note)* — Installing and launching recon-ng marketplace modules.
+- [Sqlmap](security/sqlmap.md) *(note)* — Installing and running sqlmap for SQL injection scanning.
+- [Ssl Certificates](security/ssl-certificates.md) *(note)* — Formatting a PEM certificate from a single-line string in bash.
+- [Zap Proxy](security/zap-proxy.md) *(runbook)* — OWASP ZAP Proxy Java prerequisites and installation notes.
 
 ## Shell
-- [Bash Snippets](shell/bash-snippets.md) — Consider using the application gf which takes standard grep patterns and makes it easier to apply...
-- [Cli Tools](shell/cli-tools.md) — CLI Tools and common arguments
-- [Dot Http Files](shell/dot-http-files.md) — IDEs sometimes will support .http type files, such as, VSCode. Then with an extension these files...
-- [Http Load Test Tools](shell/http-load-test-tools.md) — HTTP Load Test Tools
-- [Ip Command](shell/ip-command.md) — IP Commands
-- [Ssh](shell/ssh.md) — Control the ssh client with ~/.ssh/config
-- [Tmux](shell/tmux.md) — Notes on how tmux works and usage
+- [Bash Snippets](shell/bash-snippets.md) *(note)* — Bash one-liners and CLI snippets covering curl, text processing, and shell utilities.
+- [Cli Tools](shell/cli-tools.md) *(bookmark)* — Modern CLI tools and command-line data science references.
+- [Dot Http Files](shell/dot-http-files.md) *(note)* — Using .http request files in VS Code with the REST Client extension.
+- [Http Load Test Tools](shell/http-load-test-tools.md) *(note)* — HTTP load testing with hey and reference list of load test tools.
+- [Ip Command](shell/ip-command.md) *(note)* — Linux ip command cheatsheet for addresses, routes, and link inspection.
+- [Ssh](shell/ssh.md) *(note)* — Generating SSH keys and configuring ~/.ssh/config for legacy algorithms.
+- [Tmux](shell/tmux.md) *(note)* — tmux pane, window, and session management cheatsheet.
 - [Wget](shell/wget.md) *(note)* — Downloading authenticated sites, resuming cookies, and spidering URLs with wget.
 
 ## Sites
-- [Interesting Sites](sites/interesting-sites.md) — Listing of interesting sites
+- [Interesting Sites](sites/interesting-sites.md) *(bookmark)* — Curated directory of developer tools, templates, and educational sites.
 
 ## Software Architecture
-- [Clean Architecture](software-architecture/clean-architecture.md) — Uncle Bob put together several different architectures in different paradigms into one reference...
-- [Data Structures And Algorithms](software-architecture/data-structures-and-algorithms.md) — FreeCodeCamp terminology summary
-- [Dijkstras Algorithm](software-architecture/dijkstras-algorithm.md) — From a networking perspective, Dijkstra's Algorithm is an idea we hear about often, how Dijkstra'...
-- [Graphql](software-architecture/graphql.md) — GraphQL is a query language for APIs, that allows for aggregation of data with typing scheme.
-- [Grpc](software-architecture/grpc.md) — gRPC
+- [Clean Architecture](software-architecture/clean-architecture.md) *(note)* — Notes and Python references on Robert Martin's Clean Architecture.
+- [Data Structures And Algorithms](software-architecture/data-structures-and-algorithms.md) *(note)* — Summary of linear and non-linear data structures and algorithm concepts.
+- [Dijkstras Algorithm](software-architecture/dijkstras-algorithm.md) *(note)* — Notes and Python reference on Dijkstra's shortest-path algorithm.
+- [Graphql](software-architecture/graphql.md) *(note)* — GraphQL overview and official reference link.
+- [Grpc](software-architecture/grpc.md) *(bookmark)* — gRPC history milestones and introductory video/documentation links.
 - [Links](software-architecture/links.md) *(bookmark)* — Software architecture and platform engineering reading links.
 
 ## This Week In Podcasting
-- [2023 02 03](this-week-in-podcasting/2023-02-03.md) — This week in podcasting
+- [2023 02 03](this-week-in-podcasting/2023-02-03.md) *(note)* — Podcast episode notes from Talk Python and Python Bytes (2023-02-03).
 
 ## Tools
-- [Cheatsheets](tools/cheatsheets.md) — From tldr github https://github.com/tldr-pages/tldr/tree/main?tab=readme-ov-file
-- [Cloud Vps Free Tiers](tools/cloud-vps-free-tiers.md) — Oracle Cloud
-- [Docker](tools/docker.md) — Attempted
-- [Hurl For Curl](tools/hurl-for-curl.md) — Hurl
+- [Cheatsheets](tools/cheatsheets.md) *(bookmark)* — Directory of CLI cheatsheet projects including tldr, cheat.sh, eg, and navi.
+- [Cloud Vps Free Tiers](tools/cloud-vps-free-tiers.md) *(bookmark)* — Oracle Cloud Always Free tier and community cloud free-tier comparison links.
+- [Docker](tools/docker.md) *(runbook)* — Docker Compose commands, third-party tools, and Docker Desktop on Windows troubleshooting.
+- [Hurl For Curl](tools/hurl-for-curl.md) *(note)* — Installing and using Hurl for HTTP testing on Windows and Cargo.
 - [Links](tools/links.md) *(bookmark)* — Tooling and reference bookmarks (public APIs, Amazon 6-pager memo format).
-- [Netboot Xyz](tools/netboot-xyz.md) — Netboot XYZ
-- [Ntfy](tools/ntfy.md) — NTFY service to send notifications, open source, and can be used as a service as well to send pus...
-- [Opensource Saas](tools/opensource-saas.md) — Notion -> AppFlow.io
-- [Ventoy](tools/ventoy.md) — ventoy
-- [Visual Studio Code](tools/visual-studio-code.md) — Yes, you can do synchrionization with settings and extensions and save json settings etc.
+- [Netboot Xyz](tools/netboot-xyz.md) *(note)* — PXE network booting overview and links for netboot.xyz.
+- [Ntfy](tools/ntfy.md) *(bookmark)* — ntfy open-source push notification service links.
+- [Opensource Saas](tools/opensource-saas.md) *(note)* — Mapping of commercial SaaS tools to open-source self-hosted alternatives.
+- [Ventoy](tools/ventoy.md) *(bookmark)* — Ventoy bootable USB documentation link.
+- [Visual Studio Code](tools/visual-studio-code.md) *(runbook)* — VS Code profile extensions and workstation sync setup notes.
 
 ## Virtualization
-- [Virtualbox](virtualization/virtualbox.md) — Virtualbox
+- [Virtualbox](virtualization/virtualbox.md) *(runbook)* — Fixing missing sudo privileges after Ubuntu unattended install in VirtualBox.
 
 ## Windows
-- [New Windows Setup](windows/new-windows-setup.md) — New Windows 11 Installation 2025-06
-- [Wsl Windows Subsystem For Linux](windows/wsl-windows-subsystem-for-linux.md)
+- [New Windows Setup](windows/new-windows-setup.md) *(bookmark)* — New Windows 11 setup reference linking to Chris Titus Tech WinUtil.
+- [Wsl Windows Subsystem For Linux](windows/wsl-windows-subsystem-for-linux.md) *(bookmark)* — WSL environment setup and awesome-wsl resource links.

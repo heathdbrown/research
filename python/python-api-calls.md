@@ -1,3 +1,8 @@
+---
+type: note
+summary: Using persistent requests.Session objects for Python HTTP API calls.
+---
+
 Probably need a better title
 > https://www.youtube.com/watch?v=E39a7kQfjSg
 

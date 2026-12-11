@@ -1,3 +1,8 @@
+---
+type: note
+summary: Go CLI application and Cobra command/subcommand structure reference.
+---
+
 # Index
 * [Cli Apps](#Cli-Apps)
     * [Cobra basics](#Cobra-basics)

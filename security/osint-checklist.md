@@ -1,3 +1,8 @@
+---
+type: note
+summary: OSINT reconnaissance checklist covering ASN/IP space, acquisitions, and domain data.
+---
+
 # Level 1
 
 ## IP Space

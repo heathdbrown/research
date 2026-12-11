@@ -1,3 +1,8 @@
+---
+type: note
+summary: Docker Compose reference for running Kali Linux tools in a browser-accessible container.
+---
+
 # Example Compose File
 - https://gist.github.com/heathdbrown/cf2005e0828370e82a46b768b8ef31ac
 

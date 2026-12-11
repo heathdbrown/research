@@ -1,3 +1,8 @@
+---
+type: note
+summary: Linux ip command cheatsheet for addresses, routes, and link inspection.
+---
+
 # IP Commands
 - [RedHat IP Command Cheat Sheet](https://access.redhat.com/sites/default/files/attachments/rh_ip_command_cheatsheet_1214_jcs_print.pdf)
 

@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Notes on running AWX with Docker CE and Podman on WSL.
+---
+
 # AWX in docker
 > NOtes on running AWX in docker / podman on WSL
 

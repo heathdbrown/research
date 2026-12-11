@@ -1,3 +1,8 @@
+---
+type: note
+summary: Cisco IOS and IOS-XE device operations, switching, and routing command cheatsheet.
+---
+
 > AI Generated using the following prompt:
 
 > I want you to act as a Cisco Network Expert. I will ask you questions related to Cisco routing, switching, security, wireless, and network design. You should provide detailed explanations, configuration examples, troubleshooting steps, and best practices based on Cisco technologies and industry standards. My first request is: create a cheat sheet for IOSXE common commands for Campus networks

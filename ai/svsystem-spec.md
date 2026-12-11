@@ -1,3 +1,8 @@
+---
+type: spec
+summary: Hybrid cloud/on-premises technical specification for managing ~140 meeting rooms of AV equipment.
+---
+
 # AV Equipment Management System — Technical Specification
 
 ## 1. System Overview

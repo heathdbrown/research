@@ -1,3 +1,8 @@
+---
+type: note
+summary: nmap host discovery, DNS lookup, and ICMP ping sweep commands.
+---
+
 Command
 
 |Purpose|List All IPs, and do a mandatory DNS lookup|

@@ -1,3 +1,8 @@
+---
+type: note
+summary: Field kit list of cables, serial adapters, and portable networking gear.
+---
+
 Things I carry or are interested in carrying in my bag for onsite networking.
 
 # Cables and adatpers

@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: OWASP ZAP Proxy Java prerequisites and installation notes.
+---
+
 # Zap Proxy
 - https://www.zaproxy.org/download/
 - https://www.zaproxy.org/getting-started/

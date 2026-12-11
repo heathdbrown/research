@@ -1,3 +1,8 @@
+---
+type: note
+summary: Cisco Data Center Networking (DCN) Essentials, Advantage, and Premier licensing notes.
+---
+
 # 2023-11-04
 If you are in the networking field or just in information technology in general, and use any vendor's products, licensing is something we deal with all the time. These are my notes on the topic specifically regarding Cisco Data Center Licensing.
 

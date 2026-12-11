@@ -1,3 +1,8 @@
+---
+type: note
+summary: FRRouting (FRR) lab topology, interface addressing, and routing configuration.
+---
+
 # FRR (FRRouting)
 
 Topology used for lab with FRR.

@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: Curated directory of developer tools, templates, and educational sites.
+---
+
 # Listing of interesting sites
 
 |Site|Description|

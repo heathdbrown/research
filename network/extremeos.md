@@ -1,3 +1,8 @@
+---
+type: note
+summary: ExtremeXOS CLI command cheatsheet and Cisco IOS comparison.
+---
+
 |cisco IOS|ExtremeOS|
 |---------|---------|
 |show int status|show ports|

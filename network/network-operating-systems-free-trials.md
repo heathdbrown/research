@@ -1,3 +1,8 @@
+---
+type: note
+summary: Comparison of free, open-source, and trial network operating systems.
+---
+
 Network Operating Systems - Free/Open Source/Trial
 
 |OS|Type|Location|Requires Account|

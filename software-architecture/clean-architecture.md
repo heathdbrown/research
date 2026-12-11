@@ -1,3 +1,8 @@
+---
+type: note
+summary: "Notes and Python references on Robert Martin's Clean Architecture."
+---
+
 # Overview
 
 Uncle Bob put together several different architectures in different paradigms into one reference in a blog post in 2012, 'Clean Architecture'.

@@ -1,3 +1,8 @@
+---
+type: note
+summary: Pytest fixtures, marks, class-based tests, and parametrization reference.
+---
+
 ## 
 
 ## Class Based Test Cases

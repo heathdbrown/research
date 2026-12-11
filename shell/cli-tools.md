@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: Modern CLI tools and command-line data science references.
+---
+
 # CLI Tools and common arguments
 - [shellexplained](https://explainshell.com/)
 - https://talkpython.fm/episodes/show/392/data-science-from-the-command-line

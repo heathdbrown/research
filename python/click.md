@@ -1,3 +1,8 @@
+---
+type: note
+summary: Python Click shared command options pattern and example.
+---
+
 ## Common options
 - [StackOverflow Click options](https://stackoverflow.com/questions/52144383/how-to-add-common-options-to-sub-commands-which-can-go-after-the-name-of-the-s)
 ```python

@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: gRPC history milestones and introductory video/documentation links.
+---
+
 # gRPC
 
 

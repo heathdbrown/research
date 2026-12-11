@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Setting up Ansible, pyavd, Containerlab, and cEOS on WSL and Debian.
+---
+
 # prerequisites for ansible
 I use pipx and uv on various hosts
 

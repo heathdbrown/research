@@ -1,3 +1,8 @@
+---
+type: note
+summary: MikroTik Cloud Hosted Router (CHR) interface and BGP configuration.
+---
+
 # MikroTik CHR
 
 ## Interface

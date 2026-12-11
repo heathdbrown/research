@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: VS Code profile extensions and workstation sync setup notes.
+---
+
 # Visual Studio Code
 Yes, you can do synchrionization with settings and extensions and save json settings etc.
 

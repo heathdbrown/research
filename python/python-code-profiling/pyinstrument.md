@@ -1,3 +1,8 @@
+---
+type: note
+summary: Profiling Python modules and reloading reports with pyinstrument.
+---
+
 # Pyinstrument Overview
 
 # Typical Usage

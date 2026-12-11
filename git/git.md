@@ -1,3 +1,8 @@
+---
+type: note
+summary: Git installation, branch renaming, credential manager, worktree workflows, and commit configuration.
+---
+
 ## Installing Git
 
 ### Ubuntu

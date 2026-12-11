@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: IPSpace Netlab repository, documentation, and blog links.
+---
+
 # NetLab
 
 - https://github.com/ipspace/netlab

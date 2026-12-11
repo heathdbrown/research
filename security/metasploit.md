@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Building and installing Metasploit Framework from source on Ubuntu.
+---
+
 ## Metasploit
 
 # https://blog.eldernode.com/install-and-use-metasploit-on-ubuntu/

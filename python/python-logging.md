@@ -1,3 +1,8 @@
+---
+type: note
+summary: Configuring Python application logging with dictConfig.
+---
+
 # Python Logging for an Application
 
 ## Tip #1 from MCoding: Use DictConfig instead of Basicconfig

@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Arista cEOS-lab Docker Compose setup and container import steps.
+---
+
 # Overview
 
 - Download the [cEOS-lab image](https://downloads.arista.com/cEOS-lab/EOS-4.31.1F/cEOS64-lab-4.31.1F.tar.xz) from Arista.com (you will need a valid account)

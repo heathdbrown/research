@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Bug bounty VM provisioning, tool installation, and Azure DNS setup notes.
+---
+
 # Create VM
 - Install tools `git clone $TOOLSREPO`
 - `cd $TOOLSREPO`

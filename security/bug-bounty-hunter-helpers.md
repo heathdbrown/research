@@ -1,3 +1,8 @@
+---
+type: note
+summary: Shell helper snippets for bug bounty notifications and subdomain reconnaissance.
+---
+
 - Use ntfy.sh to send notifications to yourself on your phone NTFY and create a bash function that does a curl and posts a message.
 
 ```shell

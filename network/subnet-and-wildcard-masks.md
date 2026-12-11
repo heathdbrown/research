@@ -1,3 +1,8 @@
+---
+type: note
+summary: Subnet masks, CIDR notation, wildcard masks, and discontiguous mask reference.
+---
+
 # Subnet Masks
 - Dotted Decimal Format: 255.255.255.0
 - Classless Inter-Domain routing (CIDR): /24
