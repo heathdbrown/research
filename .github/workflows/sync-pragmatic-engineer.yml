@@ -1,0 +1,44 @@
+name: Sync Pragmatic Engineer
+
+on:
+  schedule:
+    # Weekly on Wednesday at 19:00 UTC (after new episodes are typically published)
+    - cron: "0 19 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-pragmatic-engineer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync latest Pragmatic Engineer episodes
+        run: python this-week-in-podcasting/sync_pragmatic_engineer.py --limit 10
+
+      - name: Rebuild README index
+        run: python build_toc.py
+
+      - name: Verify README index
+        run: python build_toc.py --check
+
+      - name: Verify ICM links and inputs
+        run: python -I _tools/links.py
+
+      - name: Commit and push changes
+        run: |
+          git add this-week-in-podcasting README.md
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync Pragmatic Engineer episodes"
+          git push

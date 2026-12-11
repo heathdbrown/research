@@ -8,6 +8,8 @@ One job: hold `this-week-in-podcasting` entries (`note`, `runbook`, `bookmark`, 
 - Reference: `../_templates/`
 - Source feed: [Python Bytes RSS](https://pythonbytes.fm/episodes/rss)
 - Source integration page: [Python Bytes AI integration](https://pythonbytes.fm/ai-integration)
+- Source feed: [The Pragmatic Engineer Podcast RSS](https://api.substack.com/feed/podcast/458709.rss)
+- Source page: [The Pragmatic Engineer Podcast](https://newsletter.pragmaticengineer.com/podcast)
 
 Do NOT load: unrelated Topic folders unless cross-linking a specific entry.
 
@@ -18,11 +20,17 @@ Do NOT load: unrelated Topic folders unless cross-linking a specific entry.
    - `python this-week-in-podcasting/sync_python_bytes.py --limit 10`
    - Add `--include-transcript` to fetch a short transcript excerpt (slower).
    - Use `--force` only when intentionally regenerating an existing note.
-4. Keep relative links valid and cite primary-source URLs (episode page, RSS, transcript/show-notes links).
+4. For The Pragmatic Engineer, prefer the sync script to create/update per-episode notes:
+   - `python this-week-in-podcasting/sync_pragmatic_engineer.py --limit 10`
+   - Add `--include-transcript` to fetch a short transcript excerpt (slower).
+   - Use `--force` only when intentionally regenerating an existing note.
+   - Weekly catch-up (idempotent): run the same command on a schedule; existing notes are skipped unless `--force` is set.
+5. Keep relative links valid and cite primary-source URLs (episode page, RSS, transcript/show-notes links).
 
 ## Outputs
 - `<kebab-case>.md` — classified `this-week-in-podcasting` entry with YAML frontmatter
 - `python-bytes-<episode>-<slug>.md` — synced Python Bytes episode summaries/notes
+- `pragmatic-engineer-<slug>.md` — synced Pragmatic Engineer episode summaries/notes
 
 ## Check
 Run `python build_toc.py && python build_toc.py --check` and `python -I _tools/links.py` from the workspace root; both must exit `0`.
