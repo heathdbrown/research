@@ -60,6 +60,7 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 - [Click](python/click.md) *(note)* — Python Click shared command options pattern and example.
 - [Hatch](python/hatch.md) *(note)* — Hatch Python packaging and dependency management installation and usage.
 - [Http Libraries](python/http-libraries.md) *(bookmark)* — Links to major Python HTTP client libraries including requests, httpx, and aiohttp.
+- [Links](python/links.md) *(bookmark)* — Curated Python learning and reference links.
 - [Pandas](python/pandas.md) *(note)* — Notes on Python pandas and streaming JSON iteration with ijson.
 - [Pipx](python/pipx.md) *(runbook)* — Installing pipx and managing isolated Python CLI tool environments.
 - [Pyenv](python/pyenv.md) *(runbook)* — Ubuntu build prerequisites and setup notes for pyenv.
@@ -121,6 +122,9 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 
 ## This Week In Podcasting
 - [2023 02 03](this-week-in-podcasting/2023-02-03.md) *(note)* — Podcast episode notes from Talk Python and Python Bytes (2023-02-03).
+- [Python Bytes 506 Raft Rust And Release Day](this-week-in-podcasting/python-bytes-506-raft-rust-and-release-day.md) *(note)* — Topics include De-fanging dangerous triggers in GitHub Actions across an organization, RQlite - The fault-tolerant relational database built on SQLite., diskcache-oxide now supp...
+- [Python Bytes 507 Something About Security](this-week-in-podcasting/python-bytes-507-something-about-security.md) *(note)* — Topics include AI agents model CPython in Lean and produce 415 bug reports, Amazon Athena powered by DuckDB, now available in preview, Citry, and PSF announces a Security Roadmap.
+- [Python Bytes 508 It S Not Theft](this-week-in-podcasting/python-bytes-508-it-s-not-theft.md) *(note)* — Topics include The PyLadiesCon Speaker Portal, ty 1.0 is ready for production, with smarter inference and migration tools, and The Last Human Release of SQLite.
 
 ## Tools
 - [Cheatsheets](tools/cheatsheets.md) *(bookmark)* — Directory of CLI cheatsheet projects including tldr, cheat.sh, eg, and navi.
