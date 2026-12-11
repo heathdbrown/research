@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: Ventoy bootable USB documentation link.
+---
+
 # ventoy
 > boot usb software
 

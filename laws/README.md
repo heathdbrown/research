@@ -1,3 +1,8 @@
+---
+type: note
+summary: "Reference list of unintended-consequences laws and cognitive biases such as Goodhart's and Campbell's."
+---
+
 # Interesting 'laws'
 
 ## uninteded consequences

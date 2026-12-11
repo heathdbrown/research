@@ -1,3 +1,8 @@
+---
+type: note
+summary: Hatch Python packaging and dependency management installation and usage.
+---
+
 # Hatch
 > Another python package dependency tool
 

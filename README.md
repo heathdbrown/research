@@ -1,75 +1,142 @@
-# Table of contents
+# Research Index
+
+Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules and [GLOSSARY.md](GLOSSARY.md) for canonical terms.
+
+## Ai
+- [Agents In Containers](ai/agents-in-containers.md) *(runbook)* — Running opencode in Docker/Podman containers and troubleshooting initialization issues.
+- [Interpretable Context Methodology](ai/interpretable-context-methodology.md) *(note)* — Summary of Interpretable Context Methodology (ICM, arXiv:2603.16021), using folder structure as agentic architecture.
+- [Links](ai/links.md) *(bookmark)* — AI agent, Copilot skill, and prompt engineering links.
+- [Prompts](ai/prompts.md) *(note)* — Reusable prompt templates for prompt generation and Python software development.
+- [Svsystem Spec](ai/svsystem-spec.md) *(spec)* — Hybrid cloud/on-premises technical specification for managing ~140 meeting rooms of AV equipment.
 
 ## Aws
-- [Aws](aws/aws.md)
-## Awx-In-Docker
-- [Awx In Docker](awx-in-docker/awx_in_docker.md)
+- [Aws](aws/aws.md) *(bookmark)* — AWS CDK v2 and AWS Toolkit for Visual Studio Code documentation links.
+
+## Awx In Docker
+- [Awx In Docker](awx-in-docker/awx-in-docker.md) *(runbook)* — Notes on running AWX with Docker CE and Podman on WSL.
+
 ## Git
-- [Git](git/git.md)
+- [Git](git/git.md) *(note)* — Git installation, branch renaming, credential manager, worktree workflows, and commit configuration.
+
+## Golang
+- [Golang](golang/golang.md) *(note)* — Go CLI application and Cobra command/subcommand structure reference.
+
 ## Kubernetes
-- [Kubernetes](kubernetes/kubernetes.md)
+- [Kubernetes](kubernetes/kubernetes.md) *(note)* — Common kubeadm and kubectl cluster initialization and management commands.
+
+## Laws
+- [README](laws/README.md) *(note)* — Reference list of unintended-consequences laws and cognitive biases such as Goodhart's and Campbell's.
+
+## Mac
+- [Dns](mac/dns.md) *(runbook)* — Troubleshooting macOS DNS resolution failures via mDNSResponder.
+
 ## Network
-- [Akvorado](network/akvorado.md)
-- [Gns3](network/gns3.md)
-- [Iperf](network/iperf.md)
-- [Netlab](network/netlab.md)
-- [Nmap](network/nmap.md)
-- [Packet Analysis](network/packet_analysis.md)
-- [Subnet Masks Wildcard Masks And Discontiguous Wildcard Masks](network/Subnet-Masks-Wildcard-Masks-and-Discontiguous-Wildcard-Masks.md)
-- [Wsl   Ubuntu   Docker   Containerlab   Ceos   Avd](network/WSL---Ubuntu---docker---containerlab---cEOS---AVD.md)
+- [Akvorado](network/akvorado.md) *(bookmark)* — Akvorado NetFlow visualization repository and demo links.
+- [Arista Container Eos](network/arista-container-eos.md) *(runbook)* — Arista cEOS-lab Docker Compose setup and container import steps.
+- [Extremeos](network/extremeos.md) *(note)* — ExtremeXOS CLI command cheatsheet and Cisco IOS comparison.
+- [Frr](network/frr.md) *(note)* — FRRouting (FRR) lab topology, interface addressing, and routing configuration.
+- [Gns3](network/gns3.md) *(runbook)* — GNS3 VM setup and VirtualBox/Hyper-V virtualization troubleshooting on Windows.
+- [Iperf](network/iperf.md) *(note)* — iperf3 server, client, and UDP bandwidth testing commands.
+- [Links](network/links.md) *(bookmark)* — Networking bookmarks covering automation, Wi-Fi 6 / 6 GHz AFC, and OpenVPN.
+- [Mikrotik Chr](network/mikrotik-chr.md) *(note)* — MikroTik Cloud Hosted Router (CHR) interface and BGP configuration.
+- [Netlab](network/netlab.md) *(bookmark)* — IPSpace Netlab repository, documentation, and blog links.
+- [Network Console Servers](network/network-console-servers.md) *(note)* — Hardware notes and product links for OpenGear, Raritan, and Tripp Lite console servers.
+- [Network Operating Systems Free Trials](network/network-operating-systems-free-trials.md) *(note)* — Comparison of free, open-source, and trial network operating systems.
+- [Networking Gear](network/networking-gear.md) *(note)* — Field kit list of cables, serial adapters, and portable networking gear.
+- [Nmap](network/nmap.md) *(note)* — nmap host discovery, DNS lookup, and ICMP ping sweep commands.
+- [Packet Analysis](network/packet-analysis.md) *(note)* — tshark packet capture filtering and Python packet analysis library links.
+- [Subnet And Wildcard Masks](network/subnet-and-wildcard-masks.md) *(note)* — Subnet masks, CIDR notation, wildcard masks, and discontiguous mask reference.
+- [Wsl Containerlab Ceos Avd](network/wsl-containerlab-ceos-avd.md) *(runbook)* — Setting up Ansible, pyavd, Containerlab, and cEOS on WSL and Debian.
+
+### Cisco
+- [Aci](network/cisco/aci.md) *(bookmark)* — Cisco ACI best practices ebook, TAC scripts, and CLI cheatsheet links.
+- [Data Center Licensing](network/cisco/data-center-licensing.md) *(note)* — Cisco Data Center Networking (DCN) Essentials, Advantage, and Premier licensing notes.
+- [Ios](network/cisco/ios.md) *(note)* — Cisco IOS and IOS-XE device operations, switching, and routing command cheatsheet.
+- [Optics](network/cisco/optics.md) *(bookmark)* — Cisco SFP Twinax copper cable datasheet reference link.
+- [Overview](network/cisco/overview.md) *(bookmark)* — Entry point for Cisco optics, IOS, ACI, and data center licensing notes.
+
 ## Python
-- [Hatch](python/hatch.md)
-## Libraries
-- [Cli Parsing Libraries](python/libraries/cli_parsing_libraries.md)
-- [Http Libraries](python/libraries/http_libraries.md)
-- [Pandas](python/libraries/pandas.md)
-- [Pipx](python/pipx.md)
-- [Pyenv](python/pyenv.md)
-- [Pyscript](python/pyscript.md)
-- [Pytest](python/PyTest.md)
-- [Python Api Calls](python/Python-API-Calls.md)
-- [Python Cli Parsing Libraries](python/Python-Cli-Parsing-Libraries.md)
-- [Python Click](python/Python-Click.md)
-- [Python Code Tips](python/Python-Code-Tips.md)
-- [Python Http Libraries](python/Python-Http-Libraries.md)
-- [Python Logging](python/Python-Logging.md)
-- [Python Pandas](python/Python-Pandas.md)
-- [Python](python/Python.md)
-## Python_Code_Profiling
-- [Pyinstrument](python/python_code_profiling/pyinstrument.md)
-- [Python Gitignore](python/python_gitignore.md)
+- [Cli Parsing Libraries](python/cli-parsing-libraries.md) *(note)* — Comparison of Python CLI parsing libraries including argparse, DocOpt, Click, and Invoke.
+- [Click](python/click.md) *(note)* — Python Click shared command options pattern and example.
+- [Hatch](python/hatch.md) *(note)* — Hatch Python packaging and dependency management installation and usage.
+- [Http Libraries](python/http-libraries.md) *(bookmark)* — Links to major Python HTTP client libraries including requests, httpx, and aiohttp.
+- [Pandas](python/pandas.md) *(note)* — Notes on Python pandas and streaming JSON iteration with ijson.
+- [Pipx](python/pipx.md) *(runbook)* — Installing pipx and managing isolated Python CLI tool environments.
+- [Pyenv](python/pyenv.md) *(runbook)* — Ubuntu build prerequisites and setup notes for pyenv.
+- [Pyscript](python/pyscript.md) *(bookmark)* — PyScript overview and official project links.
+- [Pytest](python/pytest.md) *(note)* — Pytest fixtures, marks, class-based tests, and parametrization reference.
+- [Python Api Calls](python/python-api-calls.md) *(note)* — Using persistent requests.Session objects for Python HTTP API calls.
+- [Python Code Tips](python/python-code-tips.md) *(note)* — Python idioms and coding tips covering iteration, data structures, and clean patterns.
+- [Python Gitignore](python/python-gitignore.md) *(bookmark)* — Generated .gitignore URL for Python, VS Code, venv, and Vim.
+- [Python Logging](python/python-logging.md) *(note)* — Configuring Python application logging with dictConfig.
+- [Python](python/python.md) *(bookmark)* — Curated Python awesome lists, algorithms, and design pattern repositories.
+
+### Python Code Profiling
+- [Pyinstrument](python/python-code-profiling/pyinstrument.md) *(note)* — Profiling Python modules and reloading reports with pyinstrument.
+
+## Salesforce Voice
+- [Apex And Connector Api Reference](salesforce-voice/apex-and-connector-api-reference.md) *(note)* — Catalog of service_cloud_voice Apex interfaces, ConversationVendorInfo flags, Connector API pointers, ECI requirements, and call scenario diagrams.
+- [Call Start And Dialing](salesforce-voice/call-start-and-dialing.md) *(note)* — Inbound call creation, record linking, callbacks, dialers, phone book, voicemails, call control visibility, outbound errors, and multiparty/consult calls.
+- [Connector And Authentication](salesforce-voice/connector-and-authentication.md) *(note)* — Demo connector, Connector API, Voice Call Simulator, SSO/login page, key provisioning, Partner Settings UI, multi-URL config, custom errors, and LMS/Toolkit bridges.
+- [During And Post Call Actions](salesforce-voice/during-and-post-call-actions.md) *(note)* — Queue/group sync, pending status changes, real-time transcription and signals, supervisor listen/barge, recordings, ACW, MOS, desk phones, headsets, and call replay.
+- [Links](salesforce-voice/links.md) *(bookmark)* — Primary documentation, companion guides, and GitHub repositories for Salesforce Voice with Partner Telephony.
+- [Overview And Architecture](salesforce-voice/overview-and-architecture.md) *(note)* — Architecture, editions, Voice Resiliency, and release highlights for Salesforce Voice with Partner Telephony.
+- [Package And Org Setup](salesforce-voice/package-and-org-setup.md) *(runbook)* — Step-by-step setup for Dev Hub, scratch orgs, 2GP managed packages, Quick Start, certificates, and production orgs.
+- [Routing And Transfers](salesforce-voice/routing-and-transfers.md) *(note)* — Omni-Channel flows, queue/rep mapping, rep status syncing, missed/error call handling, Unified Routing, and call transfers.
+- [Troubleshooting](salesforce-voice/troubleshooting.md) *(runbook)* — Troubleshooting guide and connector debug logging for Salesforce Voice with Partner Telephony.
+
 ## Security
-- [Bug Bounty Cheatsheet](security/bug-bounty-cheatsheet.md)
-- [Ctf Cheatsheet](security/ctf-cheatsheet.md)
-- [Kali Linux Tools](security/kali-linux-tools.md)
-- [Etasploit](security/metasploit.md)
-- [Osint Checklist](security/osint-checklist.md)
-- [Recon Ng](security/recon-ng.md)
-- [Sqlmap](security/sqlmap.md)
-- [Ssl Certificates](security/ssl_certificates.md)
-- [Wget](security/wget.md)
-- [Zap Proxy](security/Zap-Proxy.md)
-- [Zap Proxy](security/zap_proxy.md)
+- [Bug Bounty Cheatsheet](security/bug-bounty-cheatsheet.md) *(runbook)* — Bug bounty VM provisioning, tool installation, and Azure DNS setup notes.
+- [Bug Bounty Hunter Helpers](security/bug-bounty-hunter-helpers.md) *(note)* — Shell helper snippets for bug bounty notifications and subdomain reconnaissance.
+- [Ctf Cheatsheet](security/ctf-cheatsheet.md) *(note)* — CTF web enumeration and proxy setup checklist.
+- [Hacking Tools In Container](security/hacking-tools-in-container.md) *(note)* — Docker Compose reference for running Kali Linux tools in a browser-accessible container.
+- [Kali Linux Tools](security/kali-linux-tools.md) *(note)* — Kali Linux CLI tool usage and wordlists for dirb and related utilities.
+- [Metasploit](security/metasploit.md) *(runbook)* — Building and installing Metasploit Framework from source on Ubuntu.
+- [Osint Checklist](security/osint-checklist.md) *(note)* — OSINT reconnaissance checklist covering ASN/IP space, acquisitions, and domain data.
+- [Recon Ng](security/recon-ng.md) *(note)* — Installing and launching recon-ng marketplace modules.
+- [Sqlmap](security/sqlmap.md) *(note)* — Installing and running sqlmap for SQL injection scanning.
+- [Ssl Certificates](security/ssl-certificates.md) *(note)* — Formatting a PEM certificate from a single-line string in bash.
+- [Zap Proxy](security/zap-proxy.md) *(runbook)* — OWASP ZAP Proxy Java prerequisites and installation notes.
+
 ## Shell
-- [Cli Tools](shell/cli_tools.md)
-- [Ip Comman](shell/ip_command.md)
-- [Shell Cli Tools](shell/Shell-cli-tools.md)
-- [Shell Ip Comman](shell/Shell-ip-command.md)
-- [Ssh](shell/ssh.md)
-- [Tmux](shell/Tmux.md)
-- [Wget](shell/Wget.md)
+- [Bash Snippets](shell/bash-snippets.md) *(note)* — Bash one-liners and CLI snippets covering curl, text processing, and shell utilities.
+- [Cli Tools](shell/cli-tools.md) *(bookmark)* — Modern CLI tools and command-line data science references.
+- [Dot Http Files](shell/dot-http-files.md) *(note)* — Using .http request files in VS Code with the REST Client extension.
+- [Http Load Test Tools](shell/http-load-test-tools.md) *(note)* — HTTP load testing with hey and reference list of load test tools.
+- [Ip Command](shell/ip-command.md) *(note)* — Linux ip command cheatsheet for addresses, routes, and link inspection.
+- [Ssh](shell/ssh.md) *(note)* — Generating SSH keys and configuring ~/.ssh/config for legacy algorithms.
+- [Tmux](shell/tmux.md) *(note)* — tmux pane, window, and session management cheatsheet.
+- [Wget](shell/wget.md) *(note)* — Downloading authenticated sites, resuming cookies, and spidering URLs with wget.
+
 ## Sites
-- [Interesting Sites](sites/interesting_sites.md)
-## Software_Architecture
-- [Clean Architecture](software_architecture/Clean_Architecture.md)
-- [Graphql](software_architecture/graphql.md)
-- [Grpc](software_architecture/grpc.md)
-## This-Week-In-Podcasting
-- [2023 02 03](this-week-in-podcasting/2023-02-03.md)
+- [Interesting Sites](sites/interesting-sites.md) *(bookmark)* — Curated directory of developer tools, templates, and educational sites.
+
+## Software Architecture
+- [Clean Architecture](software-architecture/clean-architecture.md) *(note)* — Notes and Python references on Robert Martin's Clean Architecture.
+- [Data Structures And Algorithms](software-architecture/data-structures-and-algorithms.md) *(note)* — Summary of linear and non-linear data structures and algorithm concepts.
+- [Dijkstras Algorithm](software-architecture/dijkstras-algorithm.md) *(note)* — Notes and Python reference on Dijkstra's shortest-path algorithm.
+- [Graphql](software-architecture/graphql.md) *(note)* — GraphQL overview and official reference link.
+- [Grpc](software-architecture/grpc.md) *(bookmark)* — gRPC history milestones and introductory video/documentation links.
+- [Links](software-architecture/links.md) *(bookmark)* — Software architecture and platform engineering reading links.
+
+## This Week In Podcasting
+- [2023 02 03](this-week-in-podcasting/2023-02-03.md) *(note)* — Podcast episode notes from Talk Python and Python Bytes (2023-02-03).
+
 ## Tools
-- [Ventoy](tools/ventoy.md)
+- [Cheatsheets](tools/cheatsheets.md) *(bookmark)* — Directory of CLI cheatsheet projects including tldr, cheat.sh, eg, and navi.
+- [Cloud Vps Free Tiers](tools/cloud-vps-free-tiers.md) *(bookmark)* — Oracle Cloud Always Free tier and community cloud free-tier comparison links.
+- [Docker](tools/docker.md) *(runbook)* — Docker Compose commands, third-party tools, and Docker Desktop on Windows troubleshooting.
+- [Hurl For Curl](tools/hurl-for-curl.md) *(note)* — Installing and using Hurl for HTTP testing on Windows and Cargo.
+- [Links](tools/links.md) *(bookmark)* — Tooling and reference bookmarks (public APIs, Amazon 6-pager memo format).
+- [Netboot Xyz](tools/netboot-xyz.md) *(note)* — PXE network booting overview and links for netboot.xyz.
+- [Ntfy](tools/ntfy.md) *(bookmark)* — ntfy open-source push notification service links.
+- [Opensource Saas](tools/opensource-saas.md) *(note)* — Mapping of commercial SaaS tools to open-source self-hosted alternatives.
+- [Ventoy](tools/ventoy.md) *(bookmark)* — Ventoy bootable USB documentation link.
+- [Visual Studio Code](tools/visual-studio-code.md) *(runbook)* — VS Code profile extensions and workstation sync setup notes.
+
 ## Virtualization
-- [Virtualbox](virtualization/virtualbox.md)
+- [Virtualbox](virtualization/virtualbox.md) *(runbook)* — Fixing missing sudo privileges after Ubuntu unattended install in VirtualBox.
+
 ## Windows
-- [New Windows Setup](windows/new_windows_setup.md)
-- [Wsl Windows Subsystem For Linux](windows/WSL-Windows-SubSystem-for-Linux.md)
+- [New Windows Setup](windows/new-windows-setup.md) *(bookmark)* — New Windows 11 setup reference linking to Chris Titus Tech WinUtil.
+- [Wsl Windows Subsystem For Linux](windows/wsl-windows-subsystem-for-linux.md) *(bookmark)* — WSL environment setup and awesome-wsl resource links.

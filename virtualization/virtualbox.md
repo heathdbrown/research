@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Fixing missing sudo privileges after Ubuntu unattended install in VirtualBox.
+---
+
 # Virtualbox
 
 ## Unattended Install for ubuntu does not put user in the sudo user group

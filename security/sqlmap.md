@@ -1,3 +1,8 @@
+---
+type: note
+summary: Installing and running sqlmap for SQL injection scanning.
+---
+
 # sqlmap
 SQL injection scanner
 

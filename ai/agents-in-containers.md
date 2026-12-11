@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Running opencode in Docker/Podman containers and troubleshooting initialization issues.
+---
+
 # Overview
 I like opencode for a coding agent. I wanted to attempt to run opencode in a container, these are the notes.
 

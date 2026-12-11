@@ -1,6 +1,0 @@
-requests
-urllib3
-aiohttp
-grequests
-httpx
-uplink

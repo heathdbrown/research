@@ -1,3 +1,8 @@
+---
+type: note
+summary: Generating SSH keys and configuring ~/.ssh/config for legacy algorithms.
+---
+
 # Generating the ssh keys
 
 ```bash

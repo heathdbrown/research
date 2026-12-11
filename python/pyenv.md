@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Ubuntu build prerequisites and setup notes for pyenv.
+---
+
 # pyenv
 
 ## Install build requirements

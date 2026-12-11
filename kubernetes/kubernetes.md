@@ -1,3 +1,8 @@
+---
+type: note
+summary: Common kubeadm and kubectl cluster initialization and management commands.
+---
+
 # Kubernetes 
 
 # common commands

@@ -1,3 +1,8 @@
+---
+type: bookmark
+summary: Akvorado NetFlow visualization repository and demo links.
+---
+
 # Akvorado
 
 - https://github.com/akvorado/akvorado

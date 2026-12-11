@@ -1,3 +1,8 @@
+---
+type: note
+summary: CTF web enumeration and proxy setup checklist.
+---
+
 # install tools
 - git clone <sec-tools>
 - cd sec-tools

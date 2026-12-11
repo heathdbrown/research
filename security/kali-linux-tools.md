@@ -1,3 +1,8 @@
+---
+type: note
+summary: Kali Linux CLI tool usage and wordlists for dirb and related utilities.
+---
+
 https://kali.org/tools
 
 # dirb 

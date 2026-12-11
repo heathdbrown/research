@@ -1,3 +1,8 @@
+---
+type: runbook
+summary: Installing pipx and managing isolated Python CLI tool environments.
+---
+
 # Pipx
 > https://pypa.github.io/pipx/installation/?msclkid=1828077bb44611ec8cc75565fc24fd5e
 
