@@ -4,6 +4,7 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 
 ## Ai
 - [Agents In Containers](ai/agents-in-containers.md) *(runbook)* — Running opencode in Docker/Podman containers and troubleshooting initialization issues.
+- [Interpretable Context Methodology](ai/interpretable-context-methodology.md) *(note)* — Summary of Interpretable Context Methodology (ICM, arXiv:2603.16021), using folder structure as agentic architecture.
 - [Links](ai/links.md) *(bookmark)* — AI agent, Copilot skill, and prompt engineering links.
 - [Prompts](ai/prompts.md) *(note)* — Reusable prompt templates for prompt generation and Python software development.
 - [Svsystem Spec](ai/svsystem-spec.md) *(spec)* — Hybrid cloud/on-premises technical specification for managing ~140 meeting rooms of AV equipment.
@@ -72,6 +73,17 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 
 ### Python Code Profiling
 - [Pyinstrument](python/python-code-profiling/pyinstrument.md) *(note)* — Profiling Python modules and reloading reports with pyinstrument.
+
+## Salesforce Voice
+- [Apex And Connector Api Reference](salesforce-voice/apex-and-connector-api-reference.md) *(note)* — Catalog of service_cloud_voice Apex interfaces, ConversationVendorInfo flags, Connector API pointers, ECI requirements, and call scenario diagrams.
+- [Call Start And Dialing](salesforce-voice/call-start-and-dialing.md) *(note)* — Inbound call creation, record linking, callbacks, dialers, phone book, voicemails, call control visibility, outbound errors, and multiparty/consult calls.
+- [Connector And Authentication](salesforce-voice/connector-and-authentication.md) *(note)* — Demo connector, Connector API, Voice Call Simulator, SSO/login page, key provisioning, Partner Settings UI, multi-URL config, custom errors, and LMS/Toolkit bridges.
+- [During And Post Call Actions](salesforce-voice/during-and-post-call-actions.md) *(note)* — Queue/group sync, pending status changes, real-time transcription and signals, supervisor listen/barge, recordings, ACW, MOS, desk phones, headsets, and call replay.
+- [Links](salesforce-voice/links.md) *(bookmark)* — Primary documentation, companion guides, and GitHub repositories for Salesforce Voice with Partner Telephony.
+- [Overview And Architecture](salesforce-voice/overview-and-architecture.md) *(note)* — Architecture, editions, Voice Resiliency, and release highlights for Salesforce Voice with Partner Telephony.
+- [Package And Org Setup](salesforce-voice/package-and-org-setup.md) *(runbook)* — Step-by-step setup for Dev Hub, scratch orgs, 2GP managed packages, Quick Start, certificates, and production orgs.
+- [Routing And Transfers](salesforce-voice/routing-and-transfers.md) *(note)* — Omni-Channel flows, queue/rep mapping, rep status syncing, missed/error call handling, Unified Routing, and call transfers.
+- [Troubleshooting](salesforce-voice/troubleshooting.md) *(runbook)* — Troubleshooting guide and connector debug logging for Salesforce Voice with Partner Telephony.
 
 ## Security
 - [Bug Bounty Cheatsheet](security/bug-bounty-cheatsheet.md) *(runbook)* — Bug bounty VM provisioning, tool installation, and Azure DNS setup notes.
