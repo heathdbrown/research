@@ -2,6 +2,9 @@
 
 Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules and [GLOSSARY.md](GLOSSARY.md) for canonical terms.
 
+## Agile
+- [Andy Hunt Interview](agile/andy-hunt-interview.md) *(note)* — Andy Hunt on Scrum, principles turned dogma, mindful learning, LLMs as autocomplete, and users versus engagement — from a Book Overflow interview.
+
 ## Ai
 - [Agents In Containers](ai/agents-in-containers.md) *(runbook)* — Running opencode in Docker/Podman containers and troubleshooting initialization issues.
 - [Interpretable Context Methodology](ai/interpretable-context-methodology.md) *(note)* — Summary of Interpretable Context Methodology (ICM, arXiv:2603.16021), using folder structure as agentic architecture.

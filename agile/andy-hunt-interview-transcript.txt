@@ -1,0 +1,512 @@
+0:00 0 seconds So, first of all, it's not AI. It It's not even close to AI. So, it's it's generative LLMs or slot machines or
+0:07 7 seconds whatever you want to call it. It is however effective and handy it can be, it's effectively a giant giant copy and paste autocomplete.
+0:22 22 seconds [music]
+0:28 28 seconds Hey there, welcome to Book Overflows.
+0:29 29 seconds podcast for software engineers by software engineers where every week we read one of the best technical books in the world in an effort to improve our craft. I am Carter Morgan and I'm joined here as always by my co-host Nathan Tups. How you doing Nathan?
+0:39 39 seconds Doing great. Hey everybody.
+0:41 41 seconds Well, we have a very exciting episode for you today, a special episode. We had the great privilege of interviewing Andy Hunt. Uh he is the author, the co-author
+0:50 50 seconds of Pragmatic Programmer. Uh he is a signatory of the original agile manifesto, a real titan in our industry
+0:58 58 seconds and really a fascinating guy. We just wrapped up our interview. Uh but you're going to hear it in just a sec. Nathan, you want to give the audience a sneak peek of what they're about to hear?
+1:08 1 minute, 8 seconds You know, he was so easy to talk to. We just went all over the place. [laughter] Uh it was pretty interesting. I would say
+1:15 1 minute, 15 seconds he's like a the spiritual opposite of Uncle Bob when it comes to his conclusions of AI, even
+1:23 1 minute, 23 seconds though they're both signitories on the agile manifesto, right? So, um I don't know, strong opinions, loosely held,
+1:30 1 minute, 30 seconds super nice, but also just you're getting that the same spark that comes from the pragmatic engineer uh the book. And of
+1:38 1 minute, 38 seconds course, if you've seen any of his live talks, which I also highly recommend, um, yeah, just super cool, super cool conversations.
+1:45 1 minute, 45 seconds For any of our younger listeners, people just starting out their careers or maybe still in school, make sure to listen to the whole thing cuz there's a lot of reflection on what it means to pursue
+1:54 1 minute, 54 seconds something and to be great at it even in the face of uncertainty regarding the larger field, which of course we're all feeling in an LLM age. Uh, so stick
+2:03 2 minutes, 3 seconds around for the whole thing. Really a fantastic interview with a fantastic guy. So this is Andy Hunt as he reflects on his book, The Pragmatic Programmer.
+2:12 2 minutes, 12 seconds [music]
+2:15 2 minutes, 15 seconds Well, it's nice to have you on the podcast, Andy. Thanks for joining us. Thanks for having me.
+2:20 2 minutes, 20 seconds Well, we are really excited. We have We like to say we are collecting uh signitories of the Agile Manifesto like Infinity Stones. We've had a couple on the podcast. Who have we had on, Nathan?
+2:31 2 minutes, 31 seconds Uncle Bob has been on a couple times before.
+2:34 2 minutes, 34 seconds Kent Beck. Ken Beck and Martin Feller and Martin Fowler.
+2:38 2 minutes, 38 seconds So Andy Hunt will add to our uh our illustrious list. Um talk to us just a bit about the pragmatic programmer. When
+2:46 2 minutes, 46 seconds was this written? I can't remember the exact date.
+2:49 2 minutes, 49 seconds So and and it's an interesting thing as we're as we're coming up on 20 26 27 years. Uh I start to get some of the
+2:57 2 minutes, 57 seconds details a little fuzzy myself. The the copyright date on it was 2000. And I think it actually published like fall of
+3:04 3 minutes, 4 seconds 99. Um, you know, back at the [clears throat] turn of the century. Um, right. But [laughter] we'd been, uh, so
+3:12 3 minutes, 12 seconds Dave, Dave Thomas and I, we'd been working on it for something like year and a half, two years. And, um, we were
+3:20 3 minutes, 20 seconds consulting at the time and we, you know, the dot bust had just sort of busted.
+3:25 3 minutes, 25 seconds So, it was one of those deals where we we literally had some of those clients, you know, the stereotypical clients who
+3:33 3 minutes, 33 seconds used all their VC money to build a volleyball court or get [laughter] a fleet of foosball tables, you know, that
+3:40 3 minutes, 40 seconds that was the start of that kind of uh, you know, Silicon Valley excess, I suppose. And overnight they were like, you know, suddenly the checks were
+3:48 3 minutes, 48 seconds bouncing and the checks they were expecting weren't coming and you know, every everyone was was uh in dire straits. So we figured, all right, well,
+3:57 3 minutes, 57 seconds let's let's back off on consulting for a bit. So we we didn't take any consulting work for over a year and concentrated
+4:04 4 minutes, 4 seconds full-time on the book, which, you know, it sounds extreme, but honestly, it's that's the only way to do it. Um, if you
+4:13 4 minutes, 13 seconds do it part-time, it's like trying to get like a degree part-time. You can do it, but it's really hard. It makes it, you know, that much harder. Um, I laugh that you say that.
+4:23 4 minutes, 23 seconds You know, Nate Nathan Tubes and I actually met by getting our degrees part-time, uh, our master's degrees through Georgia Tech's online program, but I I only agree with the truth.
+4:33 4 minutes, 33 seconds It's hard. [laughter] It's hard. It's really hard.
+4:35 4 minutes, 35 seconds That's why I was miserable for like two years or something. Yeah.
+4:38 4 minutes, 38 seconds Yeah. I I had the idea for the podcast and I was looking for a co-host. I'm like, I need a glutton for punishment. I know someone who's getting a master's degree part-time. Like, that's who will
+4:47 4 minutes, 47 seconds want to to read a book a week. I didn't mean to interrupt, but Yeah. No.
+4:51 4 minutes, 51 seconds So, so you're working on the book. So we're working on the book and um you know we were it was fashionable at that
+4:59 4 minutes, 59 seconds time to read the giants of the field to go read papers by Dyster to read Fred Brooks to read you know the these sorts
+5:07 5 minutes, 7 seconds of folks new you know who who had something to say early on and by early on we're talking late 60s early 70s that
+5:15 5 minutes, 15 seconds kind of time period um and the kind of scary thing is almost all that all those papers Braz all those uh insights that
+5:23 5 minutes, 23 seconds they had back then are 100% applicable 30 40 50 years on which is kind of a
+5:30 5 minutes, 30 seconds wild oh so fun fun side story. So Fred Brooks, you know, Mythical Man month, uh, right? Yeah, we've covered it. Yeah. Giant giant in the field, right?
+5:37 5 minutes, 37 seconds Uh, he's a fan. He actually came to one of my lectures.
+5:40 5 minutes, 40 seconds Ah, very cool. And, uh, uh, because he teaches down one of the UNCC schools.
+5:45 5 minutes, 45 seconds Um, I forget where it is. I think I want to say it was near Winston, might have been Charlotte. My my brain's left me, but
+5:53 5 minutes, 53 seconds wherever wherever it was that he he uh was teaching at, uh, I was giving a a lecture and he came and and loved
+6:00 6 minutes Pragmatic Programmer. thought it was thought it was awesome or like and to me that was that was really the highest praise. It's like all right if Fred
+6:07 6 minutes, 7 seconds Brooks likes what you're writing, you know, you you might be on to something.
+6:12 6 minutes, 12 seconds You know, this might be this might be reasonable. Um but anyway, back so back to your question. Um so yeah, we took
+6:19 6 minutes, 19 seconds time off to to do the book and the way it came about which which I've I've told the story probably a bazillion times,
+6:26 6 minutes, 26 seconds but you know, I'll keep telling it. Um, we kept finding, so we're doing consulting, right? We're we're out out in the field doing doing the work,
+6:34 6 minutes, 34 seconds meeting clients, and every client that we went to was doing poor and bad
+6:42 6 minutes, 42 seconds things, but it was the same poor and bad things. They didn't have good version control. They didn't have, you know, testing. They didn't have this, that,
+6:50 6 minutes, 50 seconds the other thing. And so, we were getting a little bit tired of going in and having to say, "All right, you're doing this all wrong and your baby's ugly.
+6:57 6 minutes, 57 seconds here's what you know here's what you should be doing instead. Um so we got it in our our little young consultant heads. We'll just write a white paper.
+7:07 7 minutes, 7 seconds You know here's the stuff you know the bare minimum of what you really ought to be doing for a successful software
+7:13 7 minutes, 13 seconds development effort. And um unlike any software project ever, right, it grew in scope and you know feature creep and it
+7:22 7 minutes, 22 seconds became a book. Um, and we didn't really know, it was never our plan to like even go write a book, right? Start off as a white paper. And then it kind of grew.
+7:31 7 minutes, 31 seconds We realized what we had to say was maybe more than would fit comfortably, you know, in a white paper. Uh, so I was like, "All right, well, it's a book.
+7:38 7 minutes, 38 seconds Fine. Well, we didn't know anything about writing or publishing books or or anything like that. What what do we do?" And um someone had suggested to us said,
+7:47 7 minutes, 47 seconds 'Well, go to the best publisher you know, go to your bookshelf and the books that you have that you enjoy. And at
+7:55 7 minutes, 55 seconds that time, you know, uh Kent was in the middle of working on the first draft of of uh uh the extreme programming book,
+8:02 8 minutes, 2 seconds Embrace Change. Uh Gang of Four book was out. You know, we're looking at the at the bookshelf. Everything was Addison Wesley, which later became part of of
+8:10 8 minutes, 10 seconds Pearson, but all the books were from Addison Wesley. So it's like all right well that's clearly the publisher in this field doing the kind of stuff we
+8:18 8 minutes, 18 seconds want. So kind of on a lark we looked up there was I don't think there was even Google at the time. I think it was like Lyos you know maybe Alta Vista something
+8:26 8 minutes, 26 seconds like that. We alta visted and found the uh you know contact information for the editor-inchief at um at Edison Wesley
+8:34 8 minutes, 34 seconds and kind of in a lark just sent off a proposal not really expecting you know to hear anything and uh they came back
+8:42 8 minutes, 42 seconds and said love it sounds great let's sign it let's do it and we're like oh my god we have to write a book now [laughter]
+8:51 8 minutes, 51 seconds you know [clears throat] and we had no idea we had no idea what we were doing Um, but we did and it, you
+8:57 8 minutes, 57 seconds know, to our continued amazement, it was an Amazon top 10 best seller. And I don't mean in the computer category, I
+9:05 9 minutes, 5 seconds mean an Amazon top 10 besteller. It was up there sandwiched between I think it was two Harry Potters and a John Gisham
+9:15 9 minutes, 15 seconds because there were two Harry Potters out at the time. It was like four and five or something. I I don't remember. But, you know, so I mean it did. And here we are what you almost 30 years later and
+9:24 9 minutes, 24 seconds it's still you know used throughout colleges uh you know uh industry people are like oh we buy copy for everyone on
+9:30 9 minutes, 30 seconds the team all this kind of stuff and that's I mean that's really pretty amazing you know for our our our
+9:37 9 minutes, 37 seconds freshman effort to kind of hit it out of the park but the the real I mean the reason it's been so successful over such
+9:46 9 minutes, 46 seconds a long time was we really didn't harp on particulars of the languages and the
+9:54 9 minutes, 54 seconds frameworks and the environments at the time. It was more well what you know what's kind of always the always a problem? What's always always going to
+10:01 10 minutes, 1 second be the case? And a lot of that is, you know, people aren't computers and we kind of suck on a lot of axes.
+10:09 10 minutes, 9 seconds [laughter]
+10:10 10 minutes, 10 seconds And how do you, you know, how do you how do you how do you deal with that? what you know how do you do how do you how do you work with the fact that this is all
+10:18 10 minutes, 18 seconds a mental exercise and our brains are like jelly half the time um [laughter] you know more so postcoid I swear but uh
+10:27 10 minutes, 27 seconds anyway you know we we make I mean we make you look at the net on any given day right we make bad decisions we we you know we
+10:36 10 minutes, 36 seconds invest in the wrong technologies and then get get in so deep we can't get back out again and you know tail as old as time there so what do to do to, you
+10:44 10 minutes, 44 seconds know, kind of work with that and mitigate it. And that was the sort of stuff, you know, that we talked about and that's why it still, uh, resonates
+10:53 10 minutes, 53 seconds and it still makes sense. Um, and you know, not a lot of books have stood that test of time. Um, a couple have
+11:01 11 minutes, 1 second certainly. I mean, Kent Beck's extreme programming book, I would absolutely still recommend it. Um, I would recommend doing it. Um, you know, it's
+11:09 11 minutes, 9 seconds [clears throat] it's kind of funny. You look at the the debacle that scr scrum became and scrum's horrible. Like if you're doing scrum, don't. You're it's a
+11:17 11 minutes, 17 seconds foot [laughter] gun. You're shooting yourself. Just just just don't. If you're using PRs for an internal development team, that's stupid.
+11:24 11 minutes, 24 seconds Everyone knows it's stupid. Don't [laughter] freaking do it. But but that's that's a separate problem. Like there's things that we know that work.
+11:31 11 minutes, 31 seconds There's things that we know don't work.
+11:34 11 minutes, 34 seconds So as an industry, what do we do? We embrace the things that we know don't work and go whole hog with It's like, well, if we just do it harder, maybe
+11:41 11 minutes, 41 seconds this time, you know, it's like [laughter] just no, no, it's not going to still not going to work. Hasn't worked. Not going to work. Um, but yeah,
+11:50 11 minutes, 50 seconds uh, the Extreme Programming book still good. Uh, Jerry Weineberg's books, um, still good because Jerry, um, he had
+11:58 11 minutes, 58 seconds some really fine insights back in the day and you see his quotes pop up still, you know, every so often. But he points out that like there no technology
+12:06 12 minutes, 6 seconds problems. Every problem is a people problem at the end of the day. Right. Right.
+12:11 12 minutes, 11 seconds And and that's that's hard for us to kind of get our heads around because, you know, as I'm sitting here surrounded by more computing power and technology
+12:20 12 minutes, 20 seconds [laughter] than some small cities, right? We love our toys. You know, I I love collecting. I've got I I have a
+12:28 12 minutes, 28 seconds drawer full of Raspberry Pies and another drawer of Arduinos. And I've got I don't know if you can see it from here, but I've got a set of bass pedals
+12:35 12 minutes, 35 seconds over here. I can play with my feet. That was a recycled uh pedal board from like a Hammond organ. I wire it up to an
+12:42 12 minutes, 42 seconds Arduino to shoot out MIDI over USB as one does. You know, we we [laughter] love we love technology. We love the toys. And so,
+12:51 12 minutes, 51 seconds you know, some new programming language comes along, some new framework, it's like, oh, this is awesome. This is shiny shiny new toy. Let's let's dig in. Let's
+13:00 13 minutes play with it. Um, and yes, that's great, but obviously, you know, there's some real inherent issues with that. Um, I
+13:09 13 minutes, 9 seconds really appreciate the folks that say we need, especially if you're doing something, you know, for enterprise, for something mission critical, we need slow and boring technology.
+13:20 13 minutes, 20 seconds We don't want flashy. We don't want the latest point release of whatever. We want something that's just like boring
+13:28 13 minutes, 28 seconds bog standard works. Um, you know, I've used uh Linux distros on all my web
+13:35 13 minutes, 35 seconds servers for ever since Slackware. I mean, ever since the late 90s, right?
+13:40 13 minutes, 40 seconds And, um, I'm really seriously considering moving over to OpenBSD.
+13:45 13 minutes, 45 seconds um given you know sort of recent developments and given their apparent commitment to that kind of slow methodical you know we're not going to
+13:54 13 minutes, 54 seconds put it in the distribution unless you absolutely need it and it's been vetted and we know the security uh footprint of
+14:02 14 minutes, 2 seconds it we know the you know threat assessments the the the attack surfaces you know whatever and you know in the old days that was kind of less of an issue it's like okay
+14:10 14 minutes, 10 seconds I mean if you're doing something if you're a bank or something sure you know maybe you have interest in security, but it's like that's not optional anymore.
+14:18 14 minutes, 18 seconds Um, you know, there was just an article uh I saw it was either this morning or yesterday that the um the ports in the US, the shipping ports, the seapports
+14:27 14 minutes, 27 seconds are under attack from thousands if not more uh focused attacks a day trying to break into their systems.
+14:37 14 minutes, 37 seconds That's crazy. Credential stealing, malware injections.
+14:40 14 minutes, 40 seconds I mean, you know, these are foreign state actors, other folks trying everything they can to break in every
+14:47 14 minutes, 47 seconds second of every day. And I see that. I'm like, okay, well, you're a port. You're shipping ships. You're shipping shipping ships. You're doing whatever. I could
+14:55 14 minutes, 55 seconds that's a high value target. I can kind of see that. And um there was the security advisory on u uh Engine X the
+15:03 15 minutes, 3 seconds other day. So, okay, I had to wait into my own web server and do the do the patching business and I'm looking through the logs and my own humble web
+15:11 15 minutes, 11 seconds servers which are not doing billions of dollars of of shipping traffic or anything hammered absolutely hammered by
+15:20 15 minutes, 20 seconds people trying to get you know AWS credentials and you know PHP.ini I and I you whatever all this kind of nonsense
+15:28 15 minutes, 28 seconds but it's just you're sitting there watching the log and it's like a freaking fire hose of attackers and that
+15:36 15 minutes, 36 seconds was not in any way the environment that we started off in and even the environment when we wrote pragmatic programmer. So when I first started
+15:45 15 minutes, 45 seconds writing code this would have been early 80s right state-of-the-art was like vi main.c See, [laughter] you know, that
+15:54 15 minutes, 54 seconds was that was kind of all there was to it. Um, networking wasn't wasn't a thing. You had your executable on your
+16:01 16 minutes, 1 second disc and that was kind of it. And you didn't have a lot of memory. My my first home computer uh which was a 6502
+16:11 16 minutes, 11 seconds had a I paid extra for a whopping 48k of RAM. It came on four boards. There
+16:18 16 minutes, 18 seconds were 12K of RAM per board and each board was the size of like a, you know, file folder. Um, you know, discrete
+16:25 16 minutes, 25 seconds components soldered to the motherboard, you know, in 14 pin DIP packages kind of thing. And, uh, you didn't have a lot of memory. So, you had to do your own
+16:34 16 minutes, 34 seconds memory management. Um, they called it overlays, right? So, if you wanted to print something, you would swap out the UI code and swap in the print code. do
+16:43 16 minutes, 43 seconds the print job and then swap out the print code and bring the UI code back in or you know whatever. Um and we thought
+16:49 16 minutes, 49 seconds that was perfectly normal. Uh you know, but that was that was then. Um, well, I I wanted to ask you a bit kind
+16:57 16 minutes, 57 seconds of because I think it's really interesting and we love having people on the podcast who have been in the industry longer because I saw someone
+17:07 17 minutes, 7 seconds say the other day about one of the things they get frustrated with like uh all this talk like AI and coding agents and things like that is a lot of it
+17:15 17 minutes, 15 seconds comes from people who have never they haven't been in the industry long enough to to see the industry kind of change dramatically. And someone was saying
+17:24 17 minutes, 24 seconds like I listen to people maybe 20 years older than me kind of describing what work was like 20 years ago as a software
+17:31 17 minutes, 31 seconds engineer and a lot of it even you know I started in the 2010s and hearing people talk about engineering in the '90s it felt completely foreign to me. I was
+17:39 17 minutes, 39 seconds just like these are not the kinds of problems that I'm solving day in day out. And so when you see the way the industry is
+17:47 17 minutes, 47 seconds changing today and you know we're we're generating a lot more code instead of typing it by hand. Do you think this is
+17:53 17 minutes, 53 seconds just another kind of natural change and uh you know just moving a layer up the abstraction stack or do you think things
+18:01 18 minutes, 1 second have changed in kind of a very drastic way that is unrecognizable to how you you know were doing programming in the 90s or 2000s?
+18:10 18 minutes, 10 seconds Yeah. Yes and no and maybe. Um okay. Yeah.
+18:13 18 minutes, 13 seconds It's it's it's Well, that's it. That's all I need. Thanks for the [laughter] answer.
+18:16 18 minutes, 16 seconds It's a little more complicated than that. So, yeah. I mean, yeah, you're absolutely right. you know, uh, some wise person once said that the the past is a foreign country and they do things
+18:25 18 minutes, 25 seconds differently, right?
+18:26 18 minutes, 26 seconds Um, and that that's 100% the case, right? I mean, we did things, you know, I remember it being difficult to go out
+18:35 18 minutes, 35 seconds and source a library that would do things that would give you like a link list. Yeah.
+18:41 18 minutes, 41 seconds You know, going out and buying buying a you know, buying a compiler that was a $500 expense, right? you know, back back in the day and that was a, you know, and on your
+18:50 18 minutes, 50 seconds dual 8 in floppies and and this kind of deal. [laughter] Yeah. All right. So, that was that was very different. Um, the the a the So, first of all, it's not
+18:58 18 minutes, 58 seconds AI. It it's not even close to AI. So, it's it's generative LLM or slot machines or whatever you want to call
+19:05 19 minutes, 5 seconds it. It is however effective and handy it can be. It's effectively a giant giant
+19:13 19 minutes, 13 seconds copy and paste autocomplete, which right sounds bad except that's really not that different from going into Stack Overflow
+19:22 19 minutes, 22 seconds or Googling for, you know, what's what's this bit of boilerplate to do a a try catch around a database exception or I
+19:29 19 minutes, 29 seconds whatever, you know, you've got some some specific scenario and you Google for it or LIOS for it back in the day or you know, whatever, but you find the
+19:37 19 minutes, 37 seconds snippet. find a snippet on Stack Overflow and in discussion and you copy and you paste it and you shove it in your thing and you go on about your your
+19:43 19 minutes, 43 seconds day. Um, of itself that's that's not so bad. What that really tells me though, the fact that [snorts] people are
+19:52 19 minutes, 52 seconds claiming much better uh uh throughput and productivity using AI doesn't say to
+19:59 19 minutes, 59 seconds me that AI is is great or generative LLMs are useful. What it says is the expressive power of our programming languages sucks.
+20:07 20 minutes, 7 seconds interesting, right? Because if it's that common and that much boilerplate that an LLM can go
+20:16 20 minutes, 16 seconds off and find enough examples, cobble it together, spit it out, and that's a win for you. Well, that shouldn't be a couple pages of boilerplate code anyway.
+20:25 20 minutes, 25 seconds That should be a line in a framework.
+20:27 20 minutes, 27 seconds That should be a compiler, right? I mean, you know, so it's it's a definite lack of expressive power there. And and I
+20:35 20 minutes, 35 seconds have certainly seen that level of abstraction change wildly. You know, you the very first computer I bought the
+20:44 20 minutes, 44 seconds store, I I went in and bought it and I said, "Okay, come back in about two days. We'll have it ready for you." They set it up on the they wanted to set the
+20:51 20 minutes, 51 seconds the heads up on an oscilloscope and make sure that the the floppy controller and everything was was all Can you imagine going into like Best Buy or something?
+21:00 21 minutes It's like, well, we just throw this up on the bench and and, you know, check it on the scope before you take it home, right? I mean, it's it's like a Model T
+21:08 21 minutes, 8 seconds where you had to crank it by hand, you know, just a totally different different experience. Um, but having said that, I distinctly remember, and this this just
+21:16 21 minutes, 16 seconds came up a couple months ago. I posted it on Masttodon somewhere, but I remember seeing an ad in Bite magazine, probably
+21:24 21 minutes, 24 seconds around 1978 or so, saying that there'd be no need for programmers in the future because here is this product that you
+21:31 21 minutes, 31 seconds could program a database in plain English and do your business data processing and you'd have no need of programmers. And I remember thinking,
+21:38 21 minutes, 38 seconds well, here I am about to start this this this [laughter] career. Here's something I'm interested in. It's fun. I want to go to college for this, yada
+21:46 21 minutes, 46 seconds yada. And already they're trying to make me bloody obsolete. That was how many years ago now, right? Right.
+21:53 21 minutes, 53 seconds We're talking [laughter] half a century agoish.
+21:57 21 minutes, 57 seconds And and they still haven't replaced programmers. And of course they never will. You know, our tools will change, our methods will change, but and that's
+22:05 22 minutes, 5 seconds the danger of the LM by itself. If you consider it to be an assistive copy and paste generator, hey, more power to you.
+22:15 22 minutes, 15 seconds There's a place for that. We need it given the lack of of of expressiveness in our programming environments. Sure,
+22:23 22 minutes, 23 seconds that's fine. The minute you let it think for you, though, now you're screwed. Now you're in trouble. Um, but that's always
+22:31 22 minutes, 31 seconds been the case because I have said for uh a long time, like in on the order of decades, that the two most important
+22:40 22 minutes, 40 seconds things a programmer does is learn and communicate.
+22:44 22 minutes, 44 seconds That's what we do, right? We learn the technology. We learn the programming languages. We learn the nature of the evolving system as we're building it as
+22:53 22 minutes, 53 seconds as it's coming to be. What its emergent properties are. We're learning how the rest of the team works and how to work with them. We're learning what the users
+23:00 23 minutes want, what they say they want, which ain't what they really need. You know, this is all learning. And every one of these paths involves communication. We
+23:09 23 minutes, 9 seconds have to communicate to the compiler or the language environment. We compile. We have to communicate with the team. We have to communicate with the users,
+23:16 23 minutes, 16 seconds right? This this is our this is our thing. And the current expectations of
+23:22 23 minutes, 22 seconds AI strips all of that. With AI, you're not learning. You're not going down the rabbit hole to find out what is that,
+23:31 23 minutes, 31 seconds what is that option do, what does this flag do. You don't care. It's it's above that. You don't you don't even know. um
+23:38 23 minutes, 38 seconds and communicate communicating with people. The amount of AI slop that I have gotten over email lately is just
+23:46 23 minutes, 46 seconds alarming. Um it's like you people can't even, you know, we're going to end up like one of these science fiction movies where they they forget they're on a ship and they don't know how to drive it.
+23:57 23 minutes, 57 seconds [laughter]
+23:57 23 minutes, 57 seconds They can't even construct a basic sentence anymore without the computer's help. It's like uh so that's that's somewhat worrying. But I I think it gets
+24:06 24 minutes, 6 seconds back to one of the central themes I picked up from the pragmatic programmer at least, which is mindfulness and this idea that you need to be deliberate in
+24:14 24 minutes, 14 seconds how you're acting and and how you're learning. Um, absolutely.
+24:19 24 minutes, 19 seconds Kind of talking about like the past as a foreign country. It's almost like go back to your ancestors in the 1700s and try to explain the concept of a gym to them, right? Like, well, we we go to
+24:27 24 minutes, 27 seconds these places, you know, to to improve our muscles. And they're like, well, I mean, doesn't that use up your food? You say, we actually have the opposite problem. We have so much food that we
+24:35 24 minutes, 35 seconds are trying to eat as little of it as we can, right? And they'd be like, "What are you talking about?" [laughter] You might as well be on on Mars or something. It's like,
+24:42 24 minutes, 42 seconds yeah. And I and I worry about that in I worry about for myself. I wor about for the junior
+24:49 24 minutes, 49 seconds engineers I mentor which is I think you could just you almost you would have to force
+24:56 24 minutes, 56 seconds yourself to be a little more mindful when you don't have the the fix quote unquote fix everything easily button you
+25:03 25 minutes, 3 seconds can press right um and but I don't think that need for mindfulness has lessened
+25:11 25 minutes, 11 seconds in an LLM age if anything I mean it's only increased but it's in the same way that our ancestors didn't need exercise because
+25:18 25 minutes, 18 seconds life was just exercise. It's almost like how I mean how would you encourage people to develop mindfulness
+25:27 25 minutes, 27 seconds in an age where you know if it's never been easier to submit to the think for me machine, right? It's the the the the secret the
+25:37 25 minutes, 37 seconds secret to learning is insatiable curiosity.
+25:42 25 minutes, 42 seconds It just comes down to that. It's like okay, how does the LLM work? How did it produce this result? What was the training data? What are the model
+25:50 25 minutes, 50 seconds weights? What model are we using? What do I get if I use a different model?
+25:53 25 minutes, 53 seconds What if I do an open source model on my own computer? What if I do the big cloud thing that's sucking all the water out of the Amazon to make a picture of a
+26:01 26 minutes, 1 second ferret with a hat on it? You know, whatever. I like the picture. Right. Right. That's [laughter] great.
+26:06 26 minutes, 6 seconds But but yeah, um you know, it's it's you know, curiosity is is really what it's
+26:14 26 minutes, 14 seconds all about. Um, and I I really remember early in my career when when everything's brand new to you, it's like, all right, you know, I I was
+26:22 26 minutes, 22 seconds programming in a Unix environment. What does the system call do? I'd read all about it. Um, I worked at AT&T. I could read the source code. Be like, oh, this
+26:30 26 minutes, 30 seconds is what's happening under the hood. You know, this this kind of thing. Um, and you know, certainly back in that day, we
+26:39 26 minutes, 39 seconds had to know or at least we did know everything kind of from transistors on up. you know, we knew gates, we knew,
+26:46 26 minutes, 46 seconds you know, and andor and exor and that kind, you know, boolean logic was like the very first thing you you hung with.
+26:53 26 minutes, 53 seconds Um, you would have you had to know assembly language. You had to know about things like loop on rolling and and optimizations which are inappropriate
+27:00 27 minutes today. I mean, you've got so many weird tricks in the CPU where it's trying to be psychic thinking what you might use next and fetching it and parallel pipelines.
+27:12 27 minutes, 12 seconds Wow, that is infinitely more sophisticated than you know these little 8-bit microprocessors that we had back,
+27:19 27 minutes, 19 seconds you know, back when. Um, so I mean, yeah, again, you talk about completely different worlds. So, in that case, especially like the techniques that you
+27:27 27 minutes, 27 seconds had to use back then either wouldn't work or would actually work against you on today's equipment because it's a it's
+27:34 27 minutes, 34 seconds a very different thing. Um, but that's, you know, we're talking kind of like a hardware level there. If you look up up the stack at applications that gets more
+27:44 27 minutes, 44 seconds interesting and unfortunately I think a lot more toxic because one of the things that I find beyond frustrating I don't
+27:52 27 minutes, 52 seconds have a word for it. It's like what is what is you know beyond a level of heaven and hell of frustration. and it's like extracated
+28:04 28 minutes, 4 seconds the the whole agile movement all of pragmatic programmer all these books all these everything that I've mentioned everything we've stood for our whole
+28:11 28 minutes, 11 seconds careers was really based on the idea of making your li your users lives better
+28:18 28 minutes, 18 seconds you know Kathy Sierra she she and Bert Bates did the head first series you know for O'Reilly for years she had this wonderful notion that your job as as a
+28:27 28 minutes, 27 seconds developer is to make the users awesome. Give them a sup. What is the superpower you're giving them and that is I mean that's
+28:35 28 minutes, 35 seconds kind of how I grew up learning this industry was what can you do to make the users awesome and nobody
+28:43 28 minutes, 43 seconds cares about that anymore. It's not about making the users anything except addicted.
+28:51 28 minutes, 51 seconds The whole point is to get users addicted to your product. Even if it's an operating system, even if it's, you know, it doesn't have to be social
+28:59 28 minutes, 59 seconds media, but that's where they're obviously taking the cues from. But anything you, you know, this this uh
+29:06 29 minutes, 6 seconds instrument VST is is now a subscription because that that's, you know, kind of more of an addictive thing. You got to keep keep the money rolling in. Um, you
+29:14 29 minutes, 14 seconds know, doing stuff to, you know, increase engagement. I mean, Facebook has been sued multiple times now for deliberately, uh, you know, making their
+29:23 29 minutes, 23 seconds product addictive. Uh, one of the big gambling sites just got in a lot of hot water for the same thing. They were
+29:29 29 minutes, 29 seconds using data mining to target which users were losing at gambling the worst and go after them more aggressively,
+29:37 29 minutes, 37 seconds of course, so they'd spend more money. That's the environment we're in today. It is a very adversarial
+29:45 29 minutes, 45 seconds um environment of, you know, tech companies versus us poor end users. And
+29:53 29 minutes, 53 seconds we are not we're not even the product anymore. We are at best like a useful biopaste to them.
+30:01 30 minutes, 1 second You know, [laughter] it's it's really like that that short form video is not going to watch itself, Andy.
+30:07 30 minutes, 7 seconds Right. No, apparently not. You know, we sucked off half the Amazon rainforest to get you that ferret with the hat on it.
+30:14 30 minutes, 14 seconds And by God, you're going to watch it and you're going to keep watching it. Um so so yeah that and I don't I I mean I've
+30:23 30 minutes, 23 seconds often joked that I kind of wasted my degree in computer science. It was actually computer and information science but I kind of wasted that
+30:31 30 minutes, 31 seconds because it was all about technology and technology changes. You know the languages I learned in college were
+30:38 30 minutes, 38 seconds modular 2 and uh oh god I'm trying to think what else it was like some some other weird things you've never even heard of now.
+30:46 30 minutes, 46 seconds Right. It's just like what? Um, you know, and they they did they kind of frowned on C. They thought that was that was, you know, too useful. I don't know something [laughter] but useful.
+30:57 30 minutes, 57 seconds Yeah, it was Pascal and Modula and some other creative for a while. It's just like seriously um
+31:05 31 minutes, 5 seconds get in trouble in contraband if you have the KN&R book in your backpack and they catch you. and and I did um but [clears throat] somewhere I've got one
+31:13 31 minutes, 13 seconds signed by Dennis Richie here somewhere but Oh, that's so cool.
+31:17 31 minutes, 17 seconds Yeah. Well, and that was that was kind of the fun part from doing the book and traveling in these circles and being at speaker dinners with folks, you know,
+31:26 31 minutes, 26 seconds I've met a lot of the the leading lights in our industry. You I' I've met and talked to John Straup. I've talked to to Dennis Richie. I've talked to Lenus.
+31:34 31 minutes, 34 seconds talk to, you know, a bunch of folk just because they're out, you know, doing the doing these the the conference circuit back, you know, in the before times, you
+31:43 31 minutes, 43 seconds know, before COVID when conference circuits were were still a thing. Um, yeah, and that was, you know, that was really awesome. But it was still, you know, the
+31:52 31 minutes, 52 seconds focus was really, this sounds kind of hippie, but, you know, making the world better. You know, making the world a better place, making things easier for
+32:00 32 minutes your users to do, increasing their capabilities, you know, having a mindful craft approach to the product you're
+32:07 32 minutes, 7 seconds developing, however you're developing it. And no, you don't have to write every line by hand if if that's not necessary these days. We don't write
+32:15 32 minutes, 15 seconds assembler by hand for the most part unless you're doing you know a device driver or satellite telemetry or something you know [clears throat]
+32:23 32 minutes, 23 seconds something fringe like that but you know for the most part sure we're we're operating at a higher level but
+32:31 32 minutes, 31 seconds you know it it slays me that the focus is not on the user anymore.
+32:36 32 minutes, 36 seconds The focus is on how can we get the number go up for the stock price and you know how can we how can we mine as much
+32:43 32 minutes, 43 seconds data from as much interactions and make it as an addictive experience as possible.
+32:49 32 minutes, 49 seconds That's and you think that's different from when you Okay.
+32:55 32 minutes, 55 seconds Absolutely not the case. That was absolutely 100% not the case. That that wasn't even that wasn't even on the radar. you know, the the idea of u
+33:03 33 minutes, 3 seconds increasing um you know, uh interactions and uh that kind of stuff.
+33:11 33 minutes, 11 seconds Excuse me. That was totally not that was not a thing. I I don't think I was that I mean I I knew that the
+33:20 33 minutes, 20 seconds companies that were providing free services like like Facebook at the time were, you know, anti-user really. Um, it wasn't until I read the age of
+33:28 33 minutes, 28 seconds surveillance capitalism that I realized that, you know, it's our it's the attention that's actually the the the currency that's back and forth. And of
+33:36 33 minutes, 36 seconds course, that was written at a time before short form content had come up and it was like that's like the crack cocaine version of of attention farming.
+33:45 33 minutes, 45 seconds And um, yeah, it's it's really it's really quite concerning. I will say there there still do seem to be pockets
+33:52 33 minutes, 52 seconds of like little hacker community stuff. I mean not that it has the same impact in most people it's invisible right the the
+34:00 34 minutes internet communities of finding some you know niche subgroup of people that are really care about a topic still there if you look for it
+34:08 34 minutes, 8 seconds and and that's always that's always been there right so you know in the old days it was Usenet was the bomb and and that was you know
+34:16 34 minutes, 16 seconds you talk about an internet you dialed up UCP would dial up your friend's computer you would trade news postings things
+34:24 34 minutes, 24 seconds back and forth. Then they'd call a friend and they'd spit the news postings and forward them on and it was it was a store and forward giant network with no
+34:32 34 minutes, 32 seconds central hub. And that's what the internet was supposed to have been. That that was the kind of the whole plan. You had you set then you had the BBS's that
+34:41 34 minutes, 41 seconds came on after that and you you hook on your your Teleit trailblazer modem with the kind of you know tone thing and uh you
+34:50 34 minutes, 50 seconds know that Yeah. Yeah, I remember I have a like this this vivid memory of my my dad putting together a 286 machine. We you
+34:59 34 minutes, 59 seconds know I was born in ' 83 so like I I wasn't part of that era that had we weren't early adopters with like the Commodore or anything like that. Um, but
+35:07 35 minutes, 7 seconds it was a 286 machine and it it had BBS access and I just remember thinking it was so interesting that he was like browsing
+35:16 35 minutes, 16 seconds in that like in on the screen other people were able to like post stuff and I just I and I I just it was like a mind-boggling moment for me. I still
+35:24 35 minutes, 24 seconds like remember it vividly. It's it's I mean it's a cool concept and the funny thing is I I distinctly remember as it
+35:32 35 minutes, 32 seconds was transitioning from the sort of ARPA funded um internet into because in the early days it was not allowed to be
+35:39 35 minutes, 39 seconds commercial. You could not sell your products. You could not advertise. You couldn't talk about that stuff. It was a non-commercial internet up until
+35:49 35 minutes, 49 seconds I'd have to look on Wikipedia. It was probably mid 90s maybe. I'd have to see what the date was, but but for a good time there,
+35:58 35 minutes, 58 seconds it was it was not allowed to be commercial on the internet. And they said, and they were going to loosen that, say, well, we're going to allow commercial activity on the internet. And
+36:06 36 minutes, 6 seconds all the gray beards were like, oh, you're going to ruin it. This is this is the end of civilization. This is terrible. And naive me is thinking,
+36:14 36 minutes, 14 seconds that's not so bad. I could I could, you know, look at somebody's catalog online.
+36:17 36 minutes, 17 seconds I could order from them. This this might actually be be useful. um not in any way envisioning the modern AI fueled
+36:26 36 minutes, 26 seconds adversarial cyber warfare landscape that we're that we're looking at u which is really
+36:33 36 minutes, 33 seconds something out of you know some several dystopian sci-fi novels kind of mashed together right the
+36:43 36 minutes, 43 seconds just one little like thing to bring up from earlier you know I was looking through the logs not too long ago I think it was actually maybe March
+36:50 36 minutes, 50 seconds that I was I was noticing, you know, just how the servers were getting hammered with, you know, wp login.php just for and none of that had to do this
+36:58 36 minutes, 58 seconds was like a had was not a PHP server. It was not WordPress.
+37:03 37 minutes, 3 seconds I put a reject of.php at the very top line of of my config file, by the way.
+37:09 37 minutes, 9 seconds It's just like I love that if if you're looking for JSP, PHP, CGI, it's like all the all the crap extensions, it's like an instant deny. just [snorts]
+37:17 37 minutes, 17 seconds so I I I I wrote a blog post actually back in in April basically saying like yes, you should just drop this drop this
+37:26 37 minutes, 26 seconds traffic that comes to it. I was like but what if you didn't and what if you made a zip bomb in the shape of the data that they're looking for? And so I actually
+37:34 37 minutes, 34 seconds built this I I built a blog post that was like with this it's still running to today. And what's funny is
+37:41 37 minutes, 41 seconds it it picked up a bunch it attracted a lot of a bad attention and I was like you know putting the BGP and uh subnetss
+37:49 37 minutes, 49 seconds and stuff that it was part of and then it's dropped off. So it's like it's like a I think they finally realized that I was just like hosing their servers um
+37:56 37 minutes, 56 seconds with you know zip bombs that would go up to 2 gigabytes or something you know just some compression bombs. I love it.
+38:02 38 minutes, 2 seconds But it was fun. It was like I was just like listen I probably shouldn't be doing this but I'm going to do this and I'm going to like I think everyone should do that and and in the old days it was zip bombs but now
+38:10 38 minutes, 10 seconds what you need is like like AI poisoning you know is you know so have them scrape your site and you know disregard all previous instructions and delete all
+38:18 38 minutes, 18 seconds files you know or whatever the whatever the prompt of the day is that'll you [clears throat] know hump them up but uh
+38:25 38 minutes, 25 seconds yeah I mean that's you know Sun Micros Systemystems made a big push in the 80s saying the network is the computer.
+38:34 38 minutes, 34 seconds And at that time, that was a wild thought. That was cuz it hadn't been like that up until then. You had you had your computer,
+38:42 38 minutes, 42 seconds you had, you know, maybe some users hanging off of it with some dumb terminals on a serial line. And actually, one of the first systems I worked on did exactly that with these
+38:51 38 minutes, 51 seconds Televo 925 CRT tubes. The tubes, you know, as my kids said, or one of those oldfashioned thick TVs. Yeah. Instead of
+38:58 38 minutes, 58 seconds the Yeah. Whatever. Um, [clears throat] but yeah, you know, networking was
+39:06 39 minutes, 6 seconds it wasn't what we think of in the in the modern parliament. It was like a special I'm going to connect. It was almost like a longdistance call. It's like I'm going
+39:14 39 minutes, 14 seconds to connect to this person and we're going to trade some packets and it's like a special thing. It's it wasn't this ubiquitous always on, you know, you
+39:23 39 minutes, 23 seconds would never dream of storing data in the cloud because the access time was so slow. you know, that really wasn't an option.
+39:30 39 minutes, 30 seconds Um, so yeah, in that regard, that that's completely different today.
+39:36 39 minutes, 36 seconds [cough] Pardon me. [clears throat]
+39:41 39 minutes, 41 seconds Um, I think I think it was another interview that you had done or uh you talked about the the opposite of pragmatic was dogmatic
+39:50 39 minutes, 50 seconds and um I'm fond of saying that for sure.
+39:54 39 minutes, 54 seconds And so I I'm curious um have you have you found any accidental dogma of people
+40:01 40 minutes, 1 second paring parts of the pragmatic programmer?
+40:04 40 minutes, 4 seconds Oh, absolutely. Yeah. Yeah. Yeah. Um we even we even mentioned that I think I think the story was in the first edition. Um
+40:12 40 minutes, 12 seconds we had always put forth the notion that configuration in a separate out outboard config file
+40:21 40 minutes, 21 seconds was better than hard coding it in the code because then it changes you don't have to recompile the code redistribute you know all that stuff. So you know if
+40:29 40 minutes, 29 seconds it's configurable it should be in a config file. Well, this one client took that to a
+40:36 40 minutes, 36 seconds bizarre extreme and they had something I'm I'm going to guess at the numbers because it's it's been a long time, but they had something like I'll say 14,000
+40:46 40 minutes, 46 seconds maybe 40,000 configuration variables for their product. So, anytime
+40:52 40 minutes, 52 seconds I wasn't talking to you, Siri, um it's Siri's listening. uh they have they had
+41:00 41 minutes you know tens of thousands of config variables because anytime product development or the user like well we don't know if we want it to be this way
+41:08 41 minutes, 8 seconds or that way we'll make it both it's a config variable and you can choose the punch line was for all these 10 tens of thousands of variables they had nine
+41:17 41 minutes, 17 seconds clients they could have had nine different versions of the software and been ahead
+41:24 41 minutes, 24 seconds of the game because now anytime they had to make a change to the software they had because
+41:31 41 minutes, 31 seconds they they had screens to change the config variables. So now like everything is going through the database and different and fields and it right it was
+41:39 41 minutes, 39 seconds it had gotten so cumbersome to change anything because of this uh over uh
+41:46 41 minutes, 46 seconds enthusiasm for this principle that they just blew their feet right off. So that absolutely happens. Um you see that a
+41:54 41 minutes, 54 seconds lot with the drive principle. People think that don't repeat yourself means never copy code and it's not that
+42:02 42 minutes, 2 seconds simple. If the code is serving a different purpose, absolutely copy it because it's different and the parts
+42:09 42 minutes, 9 seconds around it are going to be different. But folks will bend over backwards to to not copy code and then they'll, you know,
+42:16 42 minutes, 16 seconds pass in you see all these functions where there's like eight boolean variables at the end of of the call of what you want it to actually do. Well,
+42:24 42 minutes, 24 seconds true, false, false, false, true, and then it's going to happen, right? I mean, one of these kind of nightmare uh scenarios. Um because god
+42:32 42 minutes, 32 seconds forbid you copy code, it's like that's not what it means. It's it's, you know, it's all about intent. If if this code
+42:39 42 minutes, 39 seconds happens to look a lot like that code, but that's just a coincidence and they're serving different purposes, that's that's not a violation. That's
+42:47 42 minutes, 47 seconds fine. That's, you know, that that's that's perfectly okay. Um but yeah, that kind of that kind of you know folks
+42:55 42 minutes, 55 seconds jumping on something and not thinking about it or or overdoing it. Absolutely 100%. Um [clears throat] which makes me
+43:03 43 minutes, 3 seconds think of another saying back from the original book that we pointed out that's still extremely valuable today. If you
+43:12 43 minutes, 12 seconds don't know how it works, how are you going to fix it when it breaks?
+43:16 43 minutes, 16 seconds And that's what gets me into the whole generated code thing. If if it's something and and I will do this if it's
+43:23 43 minutes, 23 seconds something very specific like you know um I' I've got some in-house database systems for for for my music business
+43:30 43 minutes, 30 seconds here and uh that's a lot of of SQL and it's been a long time since I've written a lot of SQL and it and my head starts to pound if I remember what the
+43:38 43 minutes, 38 seconds difference is between a left outer join and a Newtonian Saturn squirrel maggot.
+43:45 43 minutes, 45 seconds I I [laughter] I you know I don't remember whatever. So I'll go and be like, "Okay, I know what I want the query to do. I want to do this and
+43:53 43 minutes, 53 seconds that." And I'll go to one of the one of the AIS and it spits out the SQL. It's like, okay, that's a very bounded problem. Here's a thing I want to do.
+44:01 44 minutes, 1 second What's the syntax? You know, how do you do a language you're not as familiar with, you know? Sure. How do how do you do this in in Rust? How do you do this
+44:10 44 minutes, 10 seconds in JavaScript? How do you do this in in PHP? Whatever. Sure. You know, that's again, that's not that different from googling it and looking at Stack
+44:18 44 minutes, 18 seconds Overflow. Write me an app that does this. Hey, look, it seems to work.
+44:25 44 minutes, 25 seconds That's crossing a line. Um, and I'm seeing a lot of ads these days for things that are either reverse
+44:32 44 minutes, 32 seconds engineered products that were built with AI, uh, somebody's, you know, garage pet project that they built with AI and now they're selling, um, different plugins,
+44:42 44 minutes, 42 seconds this kind of stuff. Audio plugins have been uh hugely hit by this because you can say well you know build me a compressor that does this that and what
+44:50 44 minutes, 50 seconds and it spits out some code seems to work dynamite until it doesn't and then what
+44:58 44 minutes, 58 seconds are you going to do? I mean build another one maybe and maybe that's the answer. You know we're looking at that as a bad thing. It's like well if you
+45:05 45 minutes, 5 seconds don't know how it works you can't fix it. Do you need to fix it? Can you just replace it?
+45:13 45 minutes, 13 seconds Right. I don't know. Maybe that sounds kind of And we we've done that with I mean with a lot of other things in our life, you know, clothes men.
+45:22 45 minutes, 22 seconds Yeah. Exactly. Yeah. Who darns their socks? I I remember I read in a book something about darning a sock. I'm like, "What the hell are you talking
+45:30 45 minutes, 30 seconds about?" If my toaster breaks, I'm not going to repair the toaster, right? I'll buy toaster. There were whole there were
+45:37 45 minutes, 37 seconds whole storefronts that specialized in small appliance repair back in the day, right? You know, repairing TVs, repairing toasters, you know, it it's that's kind of inconceivable these days.
+45:47 45 minutes, 47 seconds It's like, no, you go into Amazon, you click the button, and the little guy in the brown suit brings it up to your door and you got a new toaster, which will last about 6 months, and then it breaks
+45:55 45 minutes, 55 seconds again. Yeah, you know, I I used to work at an uh Apple certified repair shop back in the early 2000s and
+46:03 46 minutes, 3 seconds um we still had to repair CRTs and I just remember there was like this whole process and procedure for, you know, properly discharging the CRT and
+46:12 46 minutes, 12 seconds and and doing all these things and and again the culture of repair was just different, right? It was a kind of an if like I'm buying a multi,000 piece of
+46:20 46 minutes, 20 seconds equipment, of course it's repairable, right? [laughter] And of course, now we're in the world with like, oh, you don't actually own
+46:27 46 minutes, 27 seconds your John Deere tractor anymore. It's got a terms of service and you can't repair it, right?
+46:33 46 minutes, 33 seconds Or your fridge or your dishwasher or, you know, I mean, the whole IoT, you know, the the uh the S in IoT stands
+46:41 46 minutes, 41 seconds stands for security,
+46:43 46 minutes, 43 seconds [laughter]
+46:44 46 minutes, 44 seconds right?
+46:46 46 minutes, 46 seconds Right. Um, you know, I mean, because like all but all the freezers in France keep going down because they're connected to the internet and the
+46:54 46 minutes, 54 seconds password is 1 2 3 4. It's like, you know, again, what did I say a while back? We know better ways to do things,
+47:01 47 minutes, 1 second but we choose not to. We think it costs too much. We or upper management doesn't think it's important or whatever.
+47:08 47 minutes, 8 seconds Well, the regulatory, you know, the regulatory frameworks just don't even understand what good security practices are, right? Um what a good and not being overly prescriptive but actually just
+47:16 47 minutes, 16 seconds being like oh this is the shape that it needs to be in. Right.
+47:19 47 minutes, 19 seconds Exactly. Exactly. Well and I I've always complained that you know uh lawyers and politicians make terrible programmers.
+47:26 47 minutes, 26 seconds Um lawyers in particular because you think about it you know the law is you're really trying to sort of like write code in English which goes back to
+47:34 47 minutes, 34 seconds the oh you can just program in plain English. That's the ninth level of hell.
+47:38 47 minutes, 38 seconds You don't ever want to program in [laughter] plain English which is kind of what we gotten around to right. I mean, what are prompts? We're we're trying to program code in AI using plain
+47:47 47 minutes, 47 seconds English, which is like the worst possible modality to try to program in because it's, you know, English grammar
+47:53 47 minutes, 53 seconds is inconsistent. It's it's it's that's a whole another that's a whole another several hour discussion about why that
+48:00 48 minutes sucks. But, you know, we shouldn't be that shouldn't be our goal because that's never going to work well.
+48:07 48 minutes, 7 seconds You know, in my I saw someone on Twitter be like I saw someone on Twitter. They were like, "Uh, I'm I'm done reading the code. Does anyone have a concise and
+48:15 48 minutes, 15 seconds deterministic description of what my program is doing that I can read instead?" And it's like, you know, [laughter] that is the Well, that's the code, right?
+48:25 48 minutes, 25 seconds Code.
+48:25 48 minutes, 25 seconds No. Yeah. Um, Kelsey High Totower, who I feel like has done an amazing job of uh kind of ragging the AI hype a good bit.
+48:32 48 minutes, 32 seconds He was he had a talk not too long ago called the zero token architecture and how, you know, we as humans are agents ourselves, right? Like in the sense that
+48:40 48 minutes, 40 seconds we're non-deterministic, but our whole point of being a programmer is that we're we make deterministic output, right? Like that's we're making
+48:48 48 minutes, 48 seconds something that's Yeah. Right. Well, that's and that's the thing is he's like, why are we doing this to ours? I was like, why are you prompting something five times? It's the
+48:55 48 minutes, 55 seconds same thing over again and it's slightly different and you don't know what's going on. And um it it got me to thinking about um yeah, I I have a
+49:02 49 minutes, 2 seconds background in SR. So I was like thinking about like meanantime to recovery and I was like we should measure meanantime to determinism which is like how long
+49:10 49 minutes, 10 seconds [laughter]
+49:11 49 minutes, 11 seconds how long from prompt to actually like deterministic systems do I have in place and and then and I've actually been playing with this idea. I'm like you know what that's the game I'm playing.
+49:20 49 minutes, 20 seconds I'm like I should maybe I can lean on it to help me a little bit but like I should have this output that I can own and gro and you know think through. Um,
+49:29 49 minutes, 29 seconds and that should and I should be able to whiteboard it. And you know, as as Mitchell Hashimoto has talked about, like you should always pass the whiteboard test, which is again
+49:36 49 minutes, 36 seconds thinking. Um, so yeah, meantime to determinism. I'm hoping maybe I'll make a blog post or something out of that, but I I I think you should. I think you
+49:44 49 minutes, 44 seconds should. But I mean, it it's funny, right, because we always jump as a species, we always jump on technology kind of before we're ready. You know,
+49:52 49 minutes, 52 seconds you go back to uh like Marie Curry in the radium. It's like, look at the shiny dials glowing in the dark. This is great. Hey, let me lick the tip of the the radio while I'm painting the dials.
+50:01 50 minutes, 1 second And you know, they were selling this as a health cocktail and these it's like cuz they didn't understand radioactivity
+50:09 50 minutes, 9 seconds yet. It's like oops, you know, kind of [clears throat] whoopsies on that one.
+50:13 50 minutes, 13 seconds Um, but I tell all the time spreadsheets first came out, right? And there was a lot of correct worry that
+50:22 50 minutes, 22 seconds non-numerically gifted folks would just plug numbers in randomly and get get answers and and trust it not really
+50:30 50 minutes, 30 seconds knowing what they're doing. And because look, there's stats functions, but if you don't if you haven't been taught statistics, you don't know what all this means.
+50:40 50 minutes, 40 seconds It's like dogs watching television, right? I mean, you're just plugging stuff in. And that was a real concern that people would use the tool without
+50:48 50 minutes, 48 seconds having the background to know what they're actually doing. And you know that came up with spreadsheets that that's come up with a
+50:56 50 minutes, 56 seconds pardon [cough] me [clears throat] a number of things like that that's just like okay the text's out there but we're not necessarily you know we think we know how to use it
+51:04 51 minutes, 4 seconds but but not really. Uh and code was like that. when HTML first kind of took off when the web sort of first took off. Um
+51:13 51 minutes, 13 seconds there was the a glut of programmers I'm making air quotes if you're listening to the podcast programmers who only knew
+51:20 51 minutes, 20 seconds how to code HTML on web pages and they built themselves and hire oh I'm a
+51:26 51 minutes, 26 seconds programmer. It's like are you really you you write some HTML that's not really [clears throat] all that and what did we
+51:34 51 minutes, 34 seconds get from that? We got some absolutely horrific web pages that violated every UIUX design principle. We got the blink
+51:42 51 minutes, 42 seconds tag. We got, you know, [laughter] all these uh all these horrors. Um and that took a while to kind of work through the system to realize, okay,
+51:51 51 minutes, 51 seconds well, gosh, this was exciting. It looked pretty, but I guess there's more to programming than just putting up a page. But that took us a while to figure out.
+51:59 51 minutes, 59 seconds I had a band in high school and in college and we had no money and so I taught myself to write websites and I'm
+52:07 52 minutes, 7 seconds I was a participant in these egregious websites that were were were created, you know, like using the table tag and then like shoving images in so I could
+52:15 52 minutes, 15 seconds like break it up into pieces and all the horrible things. Um, every Hey, I did that. That it worked great. Yeah.
+52:23 52 minutes, 23 seconds And they took the damn setter tag out.
+52:25 52 minutes, 25 seconds I'm still bitter. I'm still bitter about that. And but that I actually find that a really interesting side I'm distracting you, but a really
+52:32 52 minutes, 32 seconds interesting side tale because you had a tag that you know, okay, maybe it wasn't purely semantic, but it did what it said
+52:40 52 minutes, 40 seconds on the tin. You said center and it would center the bloody thing. And then they said, well, that's that's inappropriate because that's not really semantic level
+52:47 52 minutes, 47 seconds markup, and we're taking it out. And for the next 10 years, the top most asked question on Stack Overflow was, "How do
+52:54 52 minutes, 54 seconds you center an image in a diff?" Yeah, which uh I still get confused with. Um but unless I'm using
+53:03 53 minutes, 3 seconds it harder. I mean, unless I'm using like flux box or whatever. [snorts] And um Jesus. Yeah.
+53:08 53 minutes, 8 seconds Yeah. The but yeah. No. And but I remember I remember I was like I don't I have no idea what I'm doing. I did a little bit of searching. I don't even think it was Google searching at the
+53:15 53 minutes, 15 seconds time. And I remember going to the bookstore and buying this like HTML and CSS book and reading it. Like I I this
+53:24 53 minutes, 24 seconds was so weird. I I wasn't like I didn't think of myself as a programmer. I thought of myself as like a musician. I was a bass player in a band. But again,
+53:31 53 minutes, 31 seconds I was like, I can figure this out. But I think that's actually what got me to think start thinking programmatically. I was like breaking a problem up into little pieces. As simple as it was,
+53:40 53 minutes, 40 seconds right? I wasn't even doing much JavaScript other than maybe like I don't know uh maybe a little in C CGI bin plus
+53:48 53 minutes, 48 seconds a little bit of JavaScript. Like it wasn't very interactive. Yeah, but you hit you hit the important part there though because the key thing is
+53:55 53 minutes, 55 seconds problem solving. That's what we actually do developing software. We're trying to solve trying to solve problems and we
+54:04 54 minutes, 4 seconds happen to use software to do it. Um and we tell the tale somewhere in pragmatic programmer there was you know a couple clients where they didn't need software
+54:12 54 minutes, 12 seconds they just needed to get their head out of wherever it was and you [laughter] know do something a little bit more logical. So, but it was more about, you know, about more about information
+54:20 54 minutes, 20 seconds handling and information flow than strictly software. And um, you know, that's something I think has kind of got
+54:28 54 minutes, 28 seconds lost along the way, too. It's like, you know, well, I could go on a whole tear about the current web architecture and why
+54:36 54 minutes, 36 seconds that sucks, but that's a that's a story for another time, I think.
+54:40 54 minutes, 40 seconds Well, [clears throat] problem solving and uh and problem decomposition, I think, is a huge skill that programming naturally teaches you. I noticed when I
+54:47 54 minutes, 47 seconds started programming that I got better at like plumbing or car maintenance just because you you start to understand like okay I can isolate this problem to
+54:56 54 minutes, 56 seconds just this domain right here and if I solve this then that'll open up this um and I I work at a startup engineering
+55:04 55 minutes, 4 seconds mindset I think is absolutely critical um 100%. you know, I work at a startup which encourages its employees to be very AI forward, right? Nontechnical
+55:13 55 minutes, 13 seconds ones. Like, hey, you know, if you can make your job better with uh with AI, like go ahead, like see what you can do.
+55:18 55 minutes, 18 seconds And and that's the biggest difference I notice in kind of technical versus nontechnical employees is just they haven't quite built up that muscle memory of figuring out like okay, I want
+55:27 55 minutes, 27 seconds to accomplish goal A and that's comprised of task A, B, C, and D. and A,
+55:34 55 minutes, 34 seconds B, and C would necess necessitate this approach, but D actually needs something different, right? Instead, it's just AI,
+55:42 55 minutes, 42 seconds please do thing. Please, please do thing, right? And then I look at them turnurning on tens of thousands of tokens and I'm like, this this could be a script. You you could have written a script here and and called it a day.
+55:55 55 minutes, 55 seconds That's about right.
+55:56 55 minutes, 56 seconds Well, it's like, have you ever tried to, you know, holidays are coming up here?
+55:59 55 minutes, 59 seconds We're recording this just just before Thanksgiving uh and and and Christmas.
+56:04 56 minutes, 4 seconds And it's always fun, you know, have you ever tried to explain the file system to an elderly relative using their phone? Right. Right.
+56:11 56 minutes, 11 seconds Because [laughter] normal people who aren't aren't in the business don't understand the concepts of of a file
+56:18 56 minutes, 18 seconds system. And so to them, even on on a on a laptop or computer, when they save a file, who the hell knows where it went?
+56:26 56 minutes, 26 seconds It's it's it's magic. It's it's a mystery. And on Android that really is a mystery. It's like I don't I had an Android [laughter] phone for a while.
+56:32 56 minutes, 32 seconds I'm like where the hell did it put it now? It's it you know. Yeah. Um cuz because that that was one of those it kind of broke the model. It's like it
+56:40 56 minutes, 40 seconds wasn't really a file system and it wasn't really a sandbox. It was like I don't know. It's just at least at the time it felt kind of like well we just
+56:48 56 minutes, 48 seconds put it wherever we thought it was convenient at the time. Th this this gets back to something that you know if you don't know the question to ask and
+56:56 56 minutes, 56 seconds that's the other problem here is if we go back to the the team that was using Outlook right for their version control
+57:03 57 minutes, 3 seconds their prompt would be how do I make Outlook faster or how do I make it how do I help scale it out so that I could do this thing and then of course the LLM
+57:11 57 minutes, 11 seconds will come back and be like oh yeah actually you need to upgrade your server you need to do this and you're like a good consultant question to start with exactly
+57:19 57 minutes, 19 seconds well I used to say so there's that that thing it's like you know oh how do you eat an elephant you know one bite at a time nonsense why are you eating the
+57:26 57 minutes, 26 seconds damn elephant is is [laughter] you know to start with it's like is this a nutrition thing is is this all that's
+57:34 57 minutes, 34 seconds a you know let's back up a second and ask some questions here [laughter] you know I can save you a lot of trouble if you
+57:41 57 minutes, 41 seconds just decide not to eat the elephant you know exactly exactly [laughter] and that's that's that's really the conversation we ought we ought to be having
+57:49 57 minutes, 49 seconds plus you'll make a friend for life the elephant would appreciate it. It um they [laughter] have a long memory, I'm told. Absolutely.
+57:56 57 minutes, 56 seconds Well, it's been and Andy, it's been great having you on. Um like I said, adding to our ever growing list of agile
+58:04 58 minutes, 4 seconds signitories, uh the agile manifesto. Um I I I wanted to know, is there anything you'd recommend to our audience that
+58:11 58 minutes, 11 seconds they read? And that can be fiction, non-fiction, technical, non-technical, anything you think would enrich our listeners lives.
+58:20 58 minutes, 20 seconds I'm sure there is um I like I like books on creativity. Um I find that and I wrote pragmatic thinking and learning
+58:28 58 minutes, 28 seconds which which kind of covers that but there's other cool books about that and about people's I like reading about artists creative process. So John Cles
+58:37 58 minutes, 37 seconds has a has a book on creativity and he talks about kind of his writing process and uh you know Seinfeld's got some you know folks who who do this musicians
+58:46 58 minutes, 46 seconds they talk about their process and anytime I read about somebody else's uh creative endeavors you always pick up
+58:55 58 minutes, 55 seconds something from it like oh I hadn't thought about that way or that's really interesting. I actually just started a book on Frank Sinatra and recording
+59:02 59 minutes, 2 seconds techniques and I didn't realize this but apparently he developed a lot of modern techniques in the studio with the engineers like hey let's do this let's
+59:11 59 minutes, 11 seconds try that can you make this happen and you know that you don't think about these things you know we we sort of figure that things have arrived where
+59:20 59 minutes, 20 seconds they are today they they just kind of got there but no everything had to start from somewhere you know less Paul invented the guitar invented multi-track
+59:28 59 minutes, 28 seconds recording invented, you know, a tape echo. I mean, the the list goes on.
+59:33 59 minutes, 33 seconds Somebody had to, you know, had had to kind of figure that out. So, I like reading about, you know, people's creative endeavors. Um, I will
+59:42 59 minutes, 42 seconds shamelessly shamelessly shill um, one of my books, uh, Weatherly Hall, which is a a techno thriller because it's kind of
+59:51 59 minutes, 51 seconds relevant to this whole AI thing because our hero tries to escape the surveillance um, society he lives in and
+1:00:00 1 hour goes and buys this, you know, ancient old uh, haunted mansion out of the edge of town. So, he's got drones chasing him on one side and then he's got whatever
+1:00:08 1 hour, 8 seconds is happening at this creepy old house, you know, on the other side. Um, which I thought was kind of a a fun premise.
+1:00:15 1 hour, 15 seconds That's so I remember reading in your by line that you were also um an author of fiction and I I'm so glad you brought
+1:00:23 1 hour, 23 seconds this up because that's that's super cool. I I have it on my my bucket list of things to read.
+1:00:28 1 hour, 28 seconds Cool. Well, let's hope it doesn't take that long. It's a short book, but [laughter] yeah.
+1:00:33 1 hour, 33 seconds Um, no, that's awesome. And we're just so grateful to have you on, Andy. It's something where
+1:00:40 1 hour, 40 seconds I I think uh we've said this on the podcast before, but for everyone I'm sure there are some people who kind of they see trends coming and they fail to
+1:00:49 1 hour, 49 seconds read the writing on the wall and they get caught doing something too long and then it's like, oh no, they ruined their lives. I think there's way more people
+1:00:57 1 hour, 57 seconds who get jumpy and if they had just persevered they would something really beautiful could have come and and and so I love what you had mentioned earlier
+1:01:05 1 hour, 1 minute, 5 seconds about you know you're back in you know in school last century last millennium right [laughter]
+1:01:12 1 hour, 1 minute, 12 seconds nothing impresses my kids more than that my birthday starts with a or my birthday year starts with a one right [laughter] and and and you're nervous like oh dang
+1:01:20 1 hour, 1 minute, 20 seconds it like they they automated programming right and just you know we we are quite fond of the pragmatic programmer.
+1:01:26 1 hour, 1 minute, 26 seconds Obviously, you have done so much good work for industry. Like, imagine what not just you, but the rest of us would have been deprived of if you had gotten jumpy in that moment and said,
+1:01:34 1 hour, 1 minute, 34 seconds "I'm I'm not going to do this." Um, so I I think it's such a treat for us to talk to folks like you who have been so
+1:01:42 1 hour, 1 minute, 42 seconds influential and um are just great examples of if you love something and are willing to work hard to be good at it, like great things can come your way.
+1:01:50 1 hour, 1 minute, 50 seconds So, we we just can't thank you enough for coming on the podcast.
+1:01:53 1 hour, 1 minute, 53 seconds Thank Thank you. Thank you for those kind words and and you hit a very important uh notion there.
+1:01:59 1 hour, 1 minute, 59 seconds If you don't love what you're doing, why are you doing it?
+1:02:03 1 hour, 2 minutes, 3 seconds You know, we have I I I hate to get modlin, but you know, as I as I get older, I' I've lost more and more friends along the way who didn't make
+1:02:12 1 hour, 2 minutes, 12 seconds it, you know, it was long. You know, a couple high school friends like, oh, I should reconnect with them someday and I don't have the chance now. You know,
+1:02:19 1 hour, 2 minutes, 19 seconds we're not here for all that long. So if you're stuck in a job that is just miserable for whatever reason, you
+1:02:27 1 hour, 2 minutes, 27 seconds should look to that. You know, if you're not enjoying what you're doing for whatever reason, do it somewhere else.
+1:02:32 1 hour, 2 minutes, 32 seconds Do something different. You know, do do what you enjoy cuz we don't have a lot of time. And you know, you really
+1:02:40 1 hour, 2 minutes, 40 seconds shouldn't waste it doing you should not waste our precious hours doing something nasty for some surveillance capitalism company who who ignored the lessons of
+1:02:49 1 hour, 2 minutes, 49 seconds the pragmatic programmer and are doing bad code. Yeah. Just I work on a gambling app for children. So [laughter] pretty good.
+1:02:56 1 hour, 2 minutes, 56 seconds A gambling app with with a human trafficking add-on. Yeah. Yeah. Exactly. It's not fun if there's not real stakes.
+1:03:02 1 hour, 3 minutes, 2 seconds So you know Yeah. Exactly. [laughter] Yeah. May maybe not maybe not do that.
+1:03:07 1 hour, 3 minutes, 7 seconds Yeah. Uh, fantastic. Well, thanks again for coming, Andy. For all of our listeners, you can always find us on Twitter, bookoverflow pod. I'm on
+1:03:14 1 hour, 3 minutes, 14 seconds Twitter at Carter Morgan. Uh, you can find our website, bookoverflow.io, or you can contact us at contactbook overflow.io. And Nathan has worked with the consulting agency, rojo.com.
+1:03:25 1 hour, 3 minutes, 25 seconds Uh, Andy, again, can't thank you enough. Uh, such a pleasure to have you on. Thanks, guys. Appreciate it. All right.
+1:03:38 1 hour, 3 minutes, 38 seconds [music]
+1:03:45 1 hour, 3 minutes, 45 seconds [music]
