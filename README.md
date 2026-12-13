@@ -7,10 +7,19 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 
 ## Ai
 - [Agents In Containers](ai/agents-in-containers.md) *(runbook)* — Running opencode in Docker/Podman containers and troubleshooting initialization issues.
+- [Home Repo Pattern](ai/home-repo-pattern.md) *(note)* — The Home Repo pattern — one repo holding shared skills, AGENTS.md and docs, with navigation pointers to every other repo.
 - [Interpretable Context Methodology](ai/interpretable-context-methodology.md) *(note)* — Summary of Interpretable Context Methodology (ICM, arXiv:2603.16021), using folder structure as agentic architecture.
 - [Links](ai/links.md) *(bookmark)* — AI agent, Copilot skill, and prompt engineering links.
 - [Prompts](ai/prompts.md) *(note)* — Reusable prompt templates for prompt generation and Python software development.
 - [Svsystem Spec](ai/svsystem-spec.md) *(spec)* — Hybrid cloud/on-premises technical specification for managing ~140 meeting rooms of AV equipment.
+
+## Ai Hero Skills
+- [In Progress](ai-hero-skills/in-progress.md) *(note)* — Public-beta bucket in mattpocock/skills - nine in-progress skills, including a writing pipeline, and how to install one directly.
+- [Links](ai-hero-skills/links.md) *(bookmark)* — AI Hero skill catalog, source repository, install docs, individual skill pages, and changelog.
+- [Main Flow](ai-hero-skills/main-flow.md) *(note)* — The ordered AI Hero build chain - grilling, spec, tickets, implement, review, retro - with each stage's product, stop point, and known failure.
+- [Misc](ai-hero-skills/misc.md) *(note)* — Frozen misc bucket in mattpocock/skills - four unmaintained tools kept for reference and excluded from the plugin.
+- [Overview](ai-hero-skills/overview.md) *(note)* — Matt Pocock's AI Skills for Real Engineers - a composable agent-skill set, its install paths, and the four failure modes it targets.
+- [Skill Map](ai-hero-skills/skill-map.md) *(note)* — Catalog of every AI Hero skill by role - setup, shaping, turning decisions into work, building, upkeep, and reference discipline.
 
 ## Aws
 - [Aws](aws/aws.md) *(bookmark)* — AWS CDK v2 and AWS Toolkit for Visual Studio Code documentation links.

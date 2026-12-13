@@ -23,6 +23,8 @@ ICM replaces code-heavy multi-agent orchestration frameworks (such as CrewAI, La
 ## Related in This Repo
 
 - [Workspace Context](../CONTEXT.md) — Uses ICM Topic shelves as a knowledge-bundle layout.
+- [The Home Repo Pattern](home-repo-pattern.md) — Applies the same "small routing file points down" idea across repos instead of folders.
+- [Matt Pocock Skills](../ai-hero-skills/overview.md) — An agent-skills repo read through ICM: per-skill contracts, catalog READMEs, factory reference, and a router in place of numbered stages.
 
 ## References
 
