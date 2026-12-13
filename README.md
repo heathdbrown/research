@@ -67,6 +67,11 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 - [Optics](network/cisco/optics.md) *(bookmark)* — Cisco SFP Twinax copper cable datasheet reference link.
 - [Overview](network/cisco/overview.md) *(bookmark)* — Entry point for Cisco optics, IOS, ACI, and data center licensing notes.
 
+## Platform Engineering
+- [Infrastructure As Code Options](platform-engineering/infrastructure-as-code-options.md) *(note)* — Terraform vs OpenTofu vs Pulumi vs Crossplane, and how to choose between them.
+- [Links](platform-engineering/links.md) *(bookmark)* — Curated platform engineering links for tooling landscapes, developer portals, IaC, and control planes.
+- [Platform Tooling Landscape](platform-engineering/platform-tooling-landscape.md) *(note)* — How the Platform Engineering tooling landscape is organized, and where portals, IaC, and control planes fit.
+
 ## Python
 - [Cli Parsing Libraries](python/cli-parsing-libraries.md) *(note)* — Comparison of Python CLI parsing libraries including argparse, DocOpt, Click, and Invoke.
 - [Click](python/click.md) *(note)* — Python Click shared command options pattern and example.
