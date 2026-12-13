@@ -13,6 +13,7 @@ Personal technical knowledge base structured with ICM (Interpretable Context Met
 | [_templates/](_templates/) | Copyable starters for entries and Topic `CONTEXT.md` files |
 | [_tools/links.py](_tools/links.py) | Verifies relative links and contract `## Inputs` paths |
 | [build_toc.py](build_toc.py) | Regenerates and verifies [README.md](README.md) |
+| [_intake/](_intake/CONTEXT.md) | Issue-to-Topic pipeline: brief, research, file, publish |
 | `<topic>/` | Root-level Topic shelves, each with a `CONTEXT.md` contract |
 
 ## Route by Task
@@ -22,6 +23,7 @@ Personal technical knowledge base structured with ICM (Interpretable Context Met
 | Look up a topic or note | [README.md](README.md), then `<topic>/CONTEXT.md` | Open only the matching entry |
 | Add or edit an entry | `<topic>/CONTEXT.md` and copy from [_templates/](_templates/) | Run `build_toc.py --check` & `links.py` |
 | Create a new Topic | Copy [_templates/topic-CONTEXT.md](_templates/topic-CONTEXT.md) to `<topic>/CONTEXT.md` | Add entry, rebuild Index, run checks |
+| Research a topic from a GitHub Issue | [_intake/CONTEXT.md](_intake/CONTEXT.md) | Draft approved, then publish checks exit `0` |
 | Verify workspace integrity | [build_toc.py](build_toc.py) and [_tools/links.py](_tools/links.py) | Both commands exit `0` |
 
 ## Rules
