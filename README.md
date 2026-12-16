@@ -154,6 +154,7 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 - [Python Bytes 506 Raft Rust And Release Day](this-week-in-podcasting/python-bytes-506-raft-rust-and-release-day.md) *(note)* — Topics include De-fanging dangerous triggers in GitHub Actions across an organization, RQlite - The fault-tolerant relational database built on SQLite., diskcache-oxide now supp...
 - [Python Bytes 507 Something About Security](this-week-in-podcasting/python-bytes-507-something-about-security.md) *(note)* — Topics include AI agents model CPython in Lean and produce 415 bug reports, Amazon Athena powered by DuckDB, now available in preview, Citry, and PSF announces a Security Roadmap.
 - [Python Bytes 508 It S Not Theft](this-week-in-podcasting/python-bytes-508-it-s-not-theft.md) *(note)* — Topics include The PyLadiesCon Speaker Portal, ty 1.0 is ready for production, with smarter inference and migration tools, and The Last Human Release of SQLite.
+- [Python Bytes 509 Patch Some Things](this-week-in-podcasting/python-bytes-509-patch-some-things.md) *(note)* — Topics include orjson has unpatched code-execution and JSON cache-poisoning flaws, , OpenAI and Cisco introduce Shirudo, and Ned Batchelder: How coverage.py is going.
 
 ## Tools
 - [Cheatsheets](tools/cheatsheets.md) *(bookmark)* — Directory of CLI cheatsheet projects including tldr, cheat.sh, eg, and navi.
