@@ -1,0 +1,922 @@
+0:03 [music]
+0:05 Hey everyone. Um as mentioned, my name
+0:07 is Ryan Booth. Um, my topic today: I'm,
+0:10 I'm discussing a lot of the research
+0:12 I've been doing over the X number of
+0:14 years around how I've approached AI, um,
+0:18 how I've experienced and tried to dig
+0:21 into the capabilities of AI, and what it
+0:24 means for us, um, as integrators, as
+0:28 middleware developers, and even as
+0:29 network infrastructure engineers and
+0:32 teams. And so a little bit about myself,
+0:35 um I've been in this industry about 20
+0:37 years now, give or take. First 10 years
+0:40 of those were mostly spent in the
+0:42 trenches building infrastructures,
+0:44 financial institutions, healthcare
+0:46 systems, a couple government agencies in
+0:49 there, and anything kind of in between,
+0:51 I saw it.
+0:52 Um later half of my years, I moved over
+0:55 into the vendor lands. Um if you're
+0:57 familiar with Apstra, I did a lot of
+0:59 work around helping people discover how
+1:02 we do intent-based networking, the value
+1:04 of abstraction and intent-based
+1:06 networking, and helping people find
+1:08 their journey with automation in the
+1:12 networking space.
+1:14 [clears throat] About 5 years ago, um I
+1:17 shifted focus completely into AI. Um
+1:21 right around the time it was landing,
+1:22 ChatGPT was hitting the market was when
+1:25 I started sinking my teeth in.
+1:27 And I happened to be in a fortunate
+1:29 position where I was able to put
+1:30 extremely large amounts of my time both
+1:34 personal and professional into this. And
+1:36 so for the past 5 years, I've I've been
+1:39 blowing and going through as much as I
+1:40 can. And within the past few years, it
+1:44 has been AI-driven development for me
+1:47 and figuring out how we can get as much,
+1:50 not necessarily as much, but how we can
+1:52 reliably build software solutions,
+1:54 middleware solutions, workflow solutions
+1:57 that we can trust and on. This talk
+2:01 itself is specifically around driving it
+2:04 from a human perspective. And I I bring
+2:07 that up because that was my approach
+2:09 when I jumped into um AI driven
+2:12 developments. Um
+2:15 It was around the notion that when I
+2:17 started working with it, I was 100%
+2:20 hands off. And this was this was three
+2:23 years ago or so. Chat GPT three, three,
+2:26 three five and then three seven is kind
+2:28 of when this type of work started.
+2:31 And I I took a very hands off approach.
+2:33 I'm I'm building applications, I'm
+2:35 building services. I'm even going to go
+2:37 out and promote these as tools that I
+2:39 want to sell or get on the market. Um
+2:42 and I took the approach that I'm only
+2:44 going to do the interaction, the
+2:46 building, anything with this project
+2:48 through the prompt.
+2:50 AI does the rest. AI builds everything.
+2:52 AI smooths over as much as it can. And
+2:56 the value that came out of this for me
+2:58 was the notion that I understood how far
+3:01 I could go. I understood how far these
+3:04 models could take workflows. How it can
+3:07 manage complex
+3:09 um environments, large repos, you name
+3:12 it. How how does it handle those? And
+3:14 then more importantly, what are the
+3:15 sharp edges? Where does it fall short?
+3:18 Um there's a ton of hype. There's a ton
+3:20 of ton of excitement around everything
+3:23 AI can do. But in the reality of where
+3:25 we work and the reality of where our
+3:28 environments are, we have to understand
+3:30 where the sharp edges are. We have to
+3:32 understand where this is going to fail
+3:33 and this is where this is going to fall
+3:34 short.
+3:36 [clears throat]
+3:40 So, before I get into that, I I really
+3:42 want to step back um and and we we see
+3:45 all these tools, we see all these
+3:47 excitement and we see all this
+3:48 potential, but we really got to
+3:50 understand what are we doing? What are
+3:53 we actually affecting? What are we
+3:54 building? And it's a lot of the exact
+3:57 same conversations as network automation
+3:59 went through and has been going through.
+4:02 Um [clears throat]
+4:04 And so I I I want to call out first, you
+4:07 know, the the slow adoption rate um of
+4:11 network automation in our community and
+4:13 I I want to call out some of the core
+4:14 things that I see and I talk to and I
+4:17 experience when I work with customers or
+4:19 I work with vendors or anybody in
+4:21 between.
+4:22 And we we've gone through a few traps
+4:25 that have really slowed us down, stalled
+4:28 us, delayed us. First thing right out of
+4:31 the bait um gate is is one we all kind
+4:33 of know.
+4:34 We we all tend as an industry to
+4:37 gravitate towards how the the big three,
+4:40 big four, however vendors are doing
+4:42 their work, the hyper scalers. Um and we
+4:46 follow suit with the workflows, with the
+4:48 tools, with the processes, with the
+4:49 frameworks that they use without
+4:52 understanding that there's a ton of
+4:54 technical that comes with that.
+4:57 Um and I'm sure everybody can start
+4:58 thinking of examples around that right
+5:00 now. Kubernetes.
+5:03 Um but this this is the type of stuff we
+5:06 need to pay attention to is when we're
+5:08 adding AI into our systems or when we're
+5:10 adding network automation into our
+5:12 systems, what is it bringing to the
+5:14 business? What value is it adding to our
+5:16 team or is it just giving us more work
+5:20 to maintain?
+5:22 [clears throat] On top of that, the
+5:23 other area that I see that we constantly
+5:26 seem to fall short on is we've built all
+5:30 these tools.
+5:31 Um vendors have automation tools that
+5:34 deploy complex fabrics. More and more
+5:37 complexity smooths it over, simplifies
+5:40 it, makes it easy for us to work with,
+5:43 okay? Deployments get faster.
+5:46 Everything goes good, but the problem is
+5:49 is we now take that complexity of
+5:52 understanding as as a network engineer,
+5:55 as an operations manager, um as a
+5:58 project executive, all of the complexity
+6:01 that we have to understand and keep in
+6:02 our head to both run a network, but then
+6:05 also troubleshoot it and maintain it
+6:08 when when shit's hit the fan. And so
+6:11 that complexity still stays. Whatever
+6:14 tools you're building underneath it,
+6:16 it'll help smooth out all the
+6:18 operational work. It'll help your teams
+6:20 do things better, faster, but it never
+6:23 does simplify the the need for the
+6:26 complex knowledge. Um basically what
+6:29 we've done is we've taken and simplified
+6:31 everything underneath and we can build
+6:34 and go and blow and run as fast as we
+6:37 want, but that that context gets pushed
+6:40 up and that complexity moves up the
+6:42 stack and it's in our team and it's in
+6:45 our heads.
+6:46 And then on top of that, we now have to
+6:48 take these tools, these complex vendor
+6:51 tools, these these complex open source
+6:54 tools, and we have to put those in our
+6:56 head as well.
+6:57 And so you don't just have to
+6:58 troubleshoot a BGP outage, you have to
+7:01 understand how to troubleshoot that BGP
+7:03 outage inside the platform you use to
+7:05 build it. And if your team doesn't have
+7:08 the ability to do both of those, you're
+7:10 going to fall short somewhere.
+7:12 So I bring these points up because it's
+7:15 no different with AI. There is tons of
+7:18 amazing tools out there. There's a lot
+7:20 of great products. I'm a huge fan of a
+7:22 number of them, but if we don't address
+7:25 these or you don't take these into
+7:27 consideration, AI will just exacerbate
+7:30 the problem. It'll make it worse and
+7:32 it'll push it further. And so I want to
+7:34 bring that up right out of the gate so
+7:36 we can kind of have some framing around
+7:38 what we're going through.
+7:40 Um so
+7:43 the very first topic I'm going to bring
+7:44 up because this is absolutely the most
+7:46 critical one to me, that's burnout. All
+7:49 right? We're all seeing it right now.
+7:51 We're all feeling it, okay? Everybody
+7:53 out there who's been playing with AI,
+7:55 everybody who's grabbing a shovel shovel
+7:57 and trying to dig for gold, we're all
+7:59 there.
+8:00 Um I want to call this out very
+8:02 specifically because in my time of doing
+8:05 research, all that read only mode, it
+8:08 was two to three years of
+8:11 full-on project management. I had at any
+8:14 given time that whole time at least four
+8:16 projects going at any given moment.
+8:19 Inside those projects were at least two
+8:22 to three sessions each and I ran these
+8:25 nonstop for two years. I have a
+8:27 graveyard of somewhere between 20 to 30
+8:30 applications, workflows, orchestration
+8:33 platforms, whatever you want to call it.
+8:36 And all of this was in in in my head.
+8:38 This was all in my effort to research
+8:41 how far I could push this. How far could
+8:44 I take these bots before they fall over
+8:46 and don't want anymore.
+8:47 Um with that, this is where human driven
+8:50 development came from. As I start
+8:52 screaming at my AI, as I start cussing
+8:55 it out. Does anybody out else out there
+8:57 cussed out their bot before? Oh yeah. Oh
+9:00 yeah, it's very, very hollow. It doesn't
+9:02 feel right at all. Um I started learning
+9:05 that there's there's different methods
+9:06 to this. And especially early days when
+9:09 um models were first coming out,
+9:12 there wasn't as much um the spec driven
+9:15 development still wasn't in place yet.
+9:18 Early adopters, we knew that we needed
+9:20 to spit stick project files in there. We
+9:22 we picked up relatively quickly that
+9:24 this is just like running a software
+9:27 engineering team. So we need to do the
+9:29 full Kanban board, the full project, all
+9:32 that fun jazz with it. And that's where
+9:35 spec driven development started from. Um
+9:38 is taking those same practices, building
+9:40 it into your AI workflows.
+9:42 And so I saw a number of companies come
+9:44 up, they build great products, and then
+9:46 all of the the major vendors like
+9:48 OpenAI, um Anthropic started building
+9:51 the planning session straight into it.
+9:53 But early days, we definitely had to do
+9:55 that. And I I noticed that as burnout
+9:59 started kicking in for myself and as I
+10:02 started noticing it hitting the
+10:03 communities that I was in more, it was
+10:06 the irritation of interacting with the
+10:09 AIs. It was the
+10:12 the inability to sit down with a prompt
+10:16 or a response from an AI and read
+10:19 through it in full.
+10:20 It was the aggravation of the
+10:22 conversations that I used to enjoy with
+10:24 AI now being I just need you to deliver
+10:28 this for me, please.
+10:29 I'm I'm tired of not having this API
+10:31 endpoint. So those are the things that I
+10:33 started picking up myself. And it wasn't
+10:36 until one day that I pretty close to
+10:38 lost it. I was coming in on a project.
+10:41 Don't really remember specifics of it,
+10:43 but it was one of four or five projects.
+10:45 It was a prompt that had been or a
+10:47 response from AI that had been sitting
+10:48 there for however long.
+10:50 And I started reading through it. It was
+10:52 like three quarters of a page and it
+10:54 just started getting frustrated. It
+10:55 started asking me all the questions
+10:58 about what we need to do here, what we
+10:59 need to do there. And I'm like, I don't
+11:00 even understand what you're asking me.
+11:03 The questions about the tickets and the
+11:05 specifics you're getting into, I can't
+11:07 even comprehend. I need to stop and go
+11:10 look up this. And that's where the
+11:12 frustration came from is I don't want to
+11:14 do that.
+11:16 Um that very quickly I took a step back
+11:19 from that and recognized that it's the
+11:21 same type of patterns that I experienced
+11:24 in leadership. Um I've experienced in
+11:26 management and I've even experienced in
+11:28 parenting. It it's this context
+11:31 switching that we're putting ourselves
+11:33 through right now that is driving the
+11:35 burnout.
+11:36 Um it's not the only thing driving
+11:38 burnout, but it's a big one. And so I
+11:40 come up here, I bring this with um a
+11:44 voice to say that there's burnout out
+11:47 there. There's tons of people going
+11:48 through it right now. We all are. Take a
+11:51 step back, breathe. But also with human
+11:54 driven development, it's not just about
+11:56 getting output from your AI.
+11:58 You're expecting your teams now. You're
+12:01 expecting the individuals that work
+12:03 underneath you within your
+12:04 organizations, your peers, the guy
+12:06 helping you with your open source
+12:08 project. We all have a ton of context
+12:11 switching happening right now. So make
+12:13 sure in your skills, make sure in your
+12:15 setup, make sure in your environment,
+12:18 stuff like the prompts and the responses
+12:20 you get back from your AI, tailor those
+12:23 to yourself.
+12:24 Myself, it was right out of the gate
+12:25 with that project. It was like, yeah, I
+12:27 now need executive briefings from you.
+12:29 Don't just stop. Just don't dump random
+12:32 text at me. The other part with it as
+12:34 well is I noticed that it will throw
+12:36 questions at me all day long that it
+12:37 just should be answering.
+12:39 Um, as it's working through whatever
+12:41 it's working through, it it picks up
+12:42 notes, it takes information, and then it
+12:44 passes those on. So very quickly it was
+12:46 like, yeah, stop that. If you can't
+12:48 answer the question, then you can bring
+12:49 it to my attention, but don't even try
+12:51 until you've tried one or two times.
+12:54 Same type of stuff we see within our
+12:56 teams. And this is kind of what I want
+12:58 to reiterate on is that a lot of what we
+13:02 need to start looking at here is
+13:04 managing AI very, very similar to how we
+13:07 manage our teams. And especially if it's
+13:09 going to become a big part of our teams,
+13:12 AI needs to be treated as well as the
+13:16 individuals on the team.
+13:18 And we also need to be protecting our
+13:20 individuals from AI burning them out,
+13:24 driving them down into the ground.
+13:26 [clears throat]
+13:27 So when when I started digging through
+13:30 this, I come back to the swoosh um slide
+13:32 now.
+13:34 A lot of us really didn't understand
+13:35 what we were getting into, but then all
+13:37 the studies started coming out.
+13:39 Um, there's countless studies out there
+13:41 that have shown the brain fog, have
+13:43 shown the the the lack of um
+13:48 focus in those types of areas. And it
+13:51 it's very much needing to be paid
+13:54 attention to.
+13:56 And so I I leave that one with basically
+13:58 we now have a complete fleet of people
+14:02 that are managing 10 times the project,
+14:05 the workload, the efforts across work,
+14:08 life, everywhere than we did before. But
+14:11 we're not building up the system to
+14:12 support these people. And we need to do
+14:15 that. We need to focus on that as
+14:16 leaders. We need to focus on that as
+14:18 teams. And if we're serious about AI,
+14:20 you need to start protecting your people
+14:22 from the burnout, from the constant
+14:24 drag, or you're going to start seeing
+14:26 suffering from your team.
+14:28 So, um moving on from burnout. One of
+14:32 the very first things that I talk with
+14:35 with customers or with teams that are
+14:38 trying to um to to
+14:41 to get into AI is I I like to remind you
+14:44 you need to understand what type of
+14:46 environment you're in. And going back to
+14:48 that very first point,
+14:50 you don't need to be deploying a hyper
+14:53 scalar solution inside of a healthcare
+14:55 facility.
+14:56 They're two completely different
+14:57 infrastructures. They're two completely
+15:00 different goals. And so we need to step
+15:02 back and we need to understand
+15:04 what AI needs to be applied where. And
+15:06 these are the same conversations we've
+15:08 had for the past 10 15 years in network
+15:10 infrastructure.
+15:12 What's what software, what automation,
+15:15 what scripts are worth putting in our
+15:16 infrastructure?
+15:18 We don't just want to go fully automate
+15:19 everything and then we don't have the
+15:21 skill set and the teams to actually be
+15:23 able to maintain it. And so this is one
+15:26 of the first things that I say is is
+15:28 understand, classify your workflows, um
+15:31 whatever's within your blast radius and
+15:33 line those up with what the business
+15:35 need, what the infrastructure is
+15:37 supposed to provide, and what you're
+15:39 bringing to the party.
+15:42 [clears throat]
+15:43 And back to what I said, you you're not
+15:44 going to get the same environment. You
+15:46 should not be using the same strategy
+15:47 for both.
+15:49 So, what I like to do, the second part
+15:52 of the conversation is is when we start
+15:54 talking about solutions, when we start
+15:56 working through workflows, when we start
+15:58 talking about we need to develop this
+15:59 application that'll provide this
+16:01 feature,
+16:03 one of the first things that I I
+16:04 recognize is we have a really hard time
+16:06 still separating what the various types
+16:10 of AI are.
+16:11 And it's rightfully so. We all kind of
+16:13 started in different areas and they all
+16:15 kind of came up differently. Um chatbots
+16:18 and assistants were one of the very
+16:19 first things that came around. We all
+16:21 know what Chat GDT looked like in the
+16:23 early days. Um it was very basic. It
+16:26 still kind of is.
+16:27 And the point of this is is you really
+16:30 want to start thinking about
+16:33 how is the human controlling authority
+16:37 and how is it controlling intent and
+16:40 then policy, okay? If the human is not
+16:43 keeping on top of these, you're going to
+16:46 get a product that you don't necessarily
+16:48 you didn't necessarily ask for. And so I
+16:50 I use this slide to help to help
+16:53 separate the two.
+16:54 Um but assistance started off early. Um
+16:57 very straightforward. It was a chatbot.
+16:59 If anybody can remember back to the
+17:01 early days, um the the biggest complaint
+17:04 at the time was that you ask it a
+17:07 question on current events and the model
+17:10 knows nothing about it cuz it was after
+17:12 the model released or was trained.
+17:15 Um and so it was like, great, we can't
+17:16 ask any questions that are newer than
+17:18 two years or whatever it was at the
+17:20 time. And a lot of this was because the
+17:22 model lived in isolation.
+17:25 And in inside isolation, it only had the
+17:27 model to reference. And what happened is
+17:33 tool calling came about.
+17:35 And cool tool calling is what caused all
+17:37 these problems. Everything we're facing
+17:38 right now, we can all blame it on tool
+17:40 calling. Everything would have been good
+17:41 if we didn't bring tool calling in. But
+17:43 basically, tool calling allowed the
+17:44 model to reach out and search the
+17:47 internet, grab data from another source,
+17:50 look up information before it builds its
+17:52 answer.
+17:54 This was the rise of rag or retrieval
+17:56 augmented generation. And that was
+17:58 basically taking this type of logic and
+18:00 slapping it on the side of assistance.
+18:03 Um you still drive it. You still push
+18:05 assistance forward. It's you doing
+18:07 everything. The AI just kind of helps
+18:09 you where you're weak. Copilots were
+18:12 kind of the next step up.
+18:14 Once we started getting tool calling,
+18:16 those of us that were building
+18:17 workflows, it was it was simple
+18:19 decorators inside Python scripts or
+18:21 however you initiate a tool calling, and
+18:23 then you write a script that does
+18:24 whatever you want it to do. And the
+18:27 problem was is taking the input and
+18:29 output to those scripts and moving them
+18:31 between logic like JSON and REST APIs
+18:35 and back and forth into models. And it
+18:37 was very messy. It was very horrible to
+18:40 deal with. All of us absolutely hated it
+18:42 that went through it. But that is what
+18:45 built us into the need for MCP.
+18:48 MCP gave us a standard. It gave us that
+18:51 communication channel. And so when that
+18:53 started coming about is when it started
+18:55 making sense to move into a more copilot
+18:57 style environment for more intense
+19:00 workloads.
+19:01 Um copilots basically it does the heavy
+19:04 lifting, um but you sit back and you
+19:07 point it in the right direction. So the
+19:09 best way to think about the copilots
+19:11 right now is the IDE based tool. You
+19:13 jump in VS code, you you pull in um
+19:17 Claude code with it or whatever models.
+19:19 But you essentially drop you and the AI
+19:22 inside of an environment, inside of a
+19:24 repo, inside of a set of context,
+19:28 and you have it build out everything you
+19:30 need.
+19:31 Spec driven development is what came out
+19:32 of this space. As we started noticing
+19:35 that we were able to handle larger
+19:37 projects, we can jump into a product
+19:39 repo at work.
+19:41 We we started noticing that um we
+19:43 couldn't handle context as well. The
+19:45 context windows were horrible back in
+19:47 the day as John mentioned earlier. Um
+19:50 and also it's it would not stay on
+19:52 track. It still will not stay on track.
+19:55 It has its own intent. It has its own
+19:57 function that it wants to do and it's
+19:59 going to run and do that. And so the the
+20:01 notion of keeping it on rails um to
+20:04 controlling how it works through the
+20:06 process.
+20:07 The early days, we knew the value of
+20:11 controlling the context, not just the
+20:13 user context, but the tool context and
+20:16 the system context.
+20:18 Um more so when you needed to start
+20:20 refreshing token windows, how do we
+20:22 transition knowledge from one session to
+20:24 another? This is really what generated
+20:27 and pushed up spec driven development.
+20:31 Um next you get into delegation.
+20:34 Okay. Um with co-pilot, you're in the
+20:36 middle of the environment with it.
+20:37 You're looking at files. You're doing
+20:39 some sort of work. It's doing some sort
+20:41 of other work. Um but delegation is
+20:44 really about taking that spec driven
+20:46 development, handing it off and then
+20:50 watching it work as you provide it in
+20:51 the right context.
+20:53 And then it [clears throat] goes one
+20:54 step further with the autonomous runs.
+20:57 Um delegation, I'm going to say is more
+20:59 around what you see with Claude code
+21:01 from terminal tools. This was that shift
+21:03 from IDE based development tools, IDE
+21:07 IDE based workflows into a TUI or um
+21:11 terminal user interface. And this is
+21:13 where you you basically take that step
+21:16 back from I don't really care what all
+21:18 these files are.
+21:19 I don't really care what's happening in
+21:21 the background with the work. I just
+21:23 care about what's getting delivered,
+21:24 what's getting validated, and what's
+21:26 getting produced.
+21:28 The TUI um or the terminal basically
+21:30 hides everything that the IDE would
+21:33 present.
+21:34 Um but you're still in the middle of it.
+21:36 You're in your Claude session. You're
+21:38 you're pushing it along. You're asking
+21:40 for validation. You're you're you're
+21:41 providing more project status, stuff
+21:43 like that.
+21:44 Um and then you move into full on
+21:46 autonomous and that is what Openclaw
+21:49 introduced. Um the concept to just push
+21:53 a task to an AI through a prompt and
+21:57 then walk away from it. That that is
+21:59 where we got with autonomous. The thing
+22:01 with autonomous is you are taking an AI
+22:04 of any sorts. It could be a very simple
+22:06 CNN um model from the most machine
+22:09 learning space or it can be as complex
+22:11 as, you know, a full on harness like Pi
+22:14 or Hermes.
+22:15 Um but the notion is is you're giving it
+22:17 the work and then you're sending it off
+22:19 into the corner to do its thing.
+22:22 The one use case that I've had pretty
+22:24 much this entire time that I've been in
+22:26 the focus of AI is the notion of
+22:30 technical debt. Technical debt's a big
+22:32 deal for every organization.
+22:35 Um, it's inevitable no matter where you
+22:37 go, but it still has to be maintained.
+22:40 And to maintain technical debt means you
+22:43 have to pull people off of work from
+22:46 production work or from application
+22:49 development. And these these hit
+22:50 deadlines, these he- hit tension and
+22:52 delivery.
+22:53 And so one of the things that I always
+22:55 kick around for the autonomous workflow
+22:58 is start pointing it at technical debt.
+23:01 Take a Hermes agent, take a um a pie
+23:04 harness.
+23:05 Build it up, point it to the repos,
+23:07 point it to the solutions of technical
+23:09 debt, and in a safe environment, just
+23:11 let it spin. And then you go back and
+23:13 you do your work.
+23:14 While it's over there operating and
+23:16 doing its thing, it might not produce
+23:18 any type of results, but if all your
+23:21 team's focused on production, you're not
+23:24 reduce reducing technical debt either.
+23:26 So at least it could help drive
+23:28 something forward. And what I see is as
+23:31 it's chipping away at technical debt, um
+23:33 it can save those first first 20 25% of
+23:37 the time spent ramping up on whatever
+23:40 the technical debt is, discovering
+23:42 what's going on, finding out some of the
+23:44 deeper issues, um really trying to root
+23:46 cause stuff, determining now that we
+23:48 have a solution, what's the best
+23:50 architecture.
+23:51 As it's churning through all of this and
+23:53 you're doing your own thing, that's when
+23:55 this can become valuable.
+23:59 And so those are basically the the the
+24:01 different approaches and the different
+24:03 tooling.
+24:06 And one of the things that I also like
+24:09 to say with this is
+24:13 AI isn't just another script or just
+24:15 another application that you can build,
+24:19 validate, and then just continuously
+24:21 run. These agents think for themselves,
+24:24 um especially when you're using the the
+24:27 cloud or the um the frontier models via
+24:30 API and the the cloud solutions, they
+24:34 could be interacting in any given way
+24:36 depending on what those vendors put into
+24:39 the product that week.
+24:41 Um they could make changes, they could
+24:43 update which model it actually is, they
+24:45 get a brand new model that comes out.
+24:47 All of these things change how your
+24:50 workflows and how your work is going to
+24:53 um walk through what it does.
+24:56 And so we can't take approach take an
+24:59 approach of once we test it, it's done
+25:01 and validated and it's in production. We
+25:04 have to build trust in this stuff. So
+25:06 just just like a lot of us in this room,
+25:09 we started out early with um with AI. We
+25:13 did simple work. We started building
+25:15 simple workflows and this is also the
+25:17 same thing we've been promoting in
+25:19 network automation for some time.
+25:21 Start low, start with the low hanging
+25:23 fruits. Start in read only mode. Don't
+25:25 don't be doing um SNMP pushes. Um don't
+25:29 be doing config changes on the fly.
+25:31 Start low, start simple, build trust.
+25:34 And that's exactly what I promote here
+25:36 as well. Any of these workflows you're
+25:38 building,
+25:40 um any one of these steps you start at,
+25:42 even if you start at um starting a
+25:44 workflow with with Chat GTP and you
+25:48 discover what the workflow needs to be.
+25:50 It's a back and forth, but then you take
+25:52 that that spec that comes out of it, you
+25:54 can't those details, you push it into a
+25:56 higher level workflow or an orchestrator
+25:59 um that can take it one step further or
+26:01 it can actually take it out of your
+26:03 hands and provide it to your entire
+26:04 team.
+26:06 As you move along these steps up, that's
+26:08 when you want to be promoting what
+26:11 works, what doesn't. Um it's not one of
+26:13 those where you just spend two to three
+26:15 months building out something or two to
+26:16 three weeks and then go throw it in
+26:18 production that does absolutely
+26:20 everything.
+26:21 Um that's that is definitely a Ralph
+26:23 Wiggum moment where you're in danger. Um
+26:27 so so I I highly encourage as as you see
+26:29 workflows, as see steps that actually
+26:33 make meaningful movement forward, those
+26:36 are where you need to provide focus.
+26:37 Those are where you need to go in and
+26:39 start adding more improvements, taking
+26:42 it to the next level.
+26:43 Um and then as it moves up the chain, it
+26:46 should increase with how well it
+26:48 operates.
+26:50 [clears throat] Um so basically around
+26:54 those same concepts, um is is you got to
+26:57 package what you want
+27:01 of an intent of policy with the rest of
+27:04 the environment.
+27:08 So, um
+27:16 All right. That's that's pretty much
+27:17 what I want to cover today. I got about
+27:19 eight minutes left. Um
+27:22 Any questions out there?
+27:24 >> Yep, we don't have
+27:26 Yeah.
+27:29 I'm sure I don't get in front of the
+27:30 speakers. Uh we don't have any stand
+27:33 mics set up, so if you have anybody has
+27:34 questions, raise your hand. I'll come
+27:36 bring a mic to you.
+27:37 >> Thank you for the presentation,
+27:38 especially about the burnout stuff. Now,
+27:40 uh what where do you come down on the
+27:43 raw dogging AI directly into your
+27:45 production network for event driven
+27:48 changes? Like are you in the
+27:49 deterministic camp? I'm allowed to have
+27:51 AI on top of it, or are you in the YOLO
+27:54 swag 9000?
+27:58 >> It's the same approach we've been taking
+27:59 this entire time with network
+28:01 automation. AI is just another tool.
+28:03 That's it. Um it it it has a lot of cool
+28:06 things it can do, but it also needs to
+28:09 be built into the the ecosystem of where
+28:11 it lives.
+28:12 And if you try to just cram it in there,
+28:14 just like we've tried to cram Python
+28:16 scripts in the past or orchestration
+28:18 platforms or Ansible workflows we found
+28:22 on YouTube, you know, those types of
+28:23 things, you try to put those in and it
+28:25 doesn't work.
+28:26 The the approach that I mentioned was,
+28:28 you know, you build trust at every
+28:30 layer. And so as you start working
+28:32 through these tools and start building
+28:34 out what they can do, you're not
+28:36 throwing it in production straight away.
+28:38 You're you're using your test
+28:39 environments, you're using UAT, you're
+28:41 using the environments that can be
+28:43 trusted to to to have something like
+28:45 this at it. And as you build trust in
+28:47 that, then you start promoting it. Um I
+28:49 I like to use the analogy of you you
+28:53 want to treat the AI in whatever persona
+28:56 it was in just like you would that got
+28:59 new guy that you hired, new guy, new
+29:01 gal, um that you hired last week.
+29:03 You don't want to just throw them the
+29:04 keys to the production core environment
+29:06 so they can start making MPLS changes.
+29:08 No, no, no, no, no. Um same thing with
+29:10 your junior and entry level engineers.
+29:12 You you want to give them easy work. You
+29:15 want to give them quick successes that
+29:17 that don't have a lot of sharp edges,
+29:19 and that's what helps build the trust in
+29:21 those individuals. See exact same thing
+29:24 with AI. Good question.
+29:27 >> Terrific talk. Um wonder if you can talk
+29:29 a little bit about your use of like
+29:32 private models on prem versus the
+29:35 frontier models and, you know, versus
+29:37 open weight. What are your thoughts
+29:39 there?
+29:39 >> Yeah, yeah. So I've made over the past
+29:43 four years four separate attempts to
+29:46 build up a stable local environment of
+29:49 my own, um which was basically at some
+29:51 point in time I saw my Claude bill or I
+29:53 saw my Mac subscription or I saw my bank
+29:55 account going down. I was like, I don't
+29:57 want to do this anymore. And so it it
+30:00 came back to me trying to pull those in
+30:02 locally. Open claw was the first project
+30:04 that really forced me to want to do that
+30:07 because seeing what people were spending
+30:08 on open claw with frontier models was
+30:10 no.
+30:12 Um it's been a very rough journey. And I
+30:15 would I would encourage absolutely
+30:17 everybody um to get out there and start
+30:20 building local only because that is when
+30:24 all of the features that you pay for
+30:26 with Claude code and Code X, Pi, all of
+30:30 these services, they smooth that out.
+30:32 They smooth out all those rough edges
+30:34 for you, and that's what you pay for.
+30:36 you start pulling these models locally,
+30:38 you got to start building all of that
+30:39 stuff yourself. Um it gets even more
+30:42 complex and and some of some
+30:45 some of the conversations I have are
+30:47 around how do you do that with inside of
+30:49 an organization? Um how do you do that
+30:51 within a development team that has 40
+30:54 people hitting one repo at once that are
+30:56 globally distributed?
+30:58 All these things that have been smoothed
+30:59 over inside of copilot and inside of
+31:01 these other tools, you have to now start
+31:03 addressing. Um models are a little you
+31:07 you definitely notice a performance hit
+31:09 um in in in the type of quality you get
+31:12 back.
+31:13 I don't think what it was 2 years ago is
+31:18 is
+31:20 way better now. Way, way better. All
+31:22 these all these open source models
+31:24 coming out um are getting way better. I
+31:26 also feel
+31:28 that open source is where we need to be
+31:31 focusing our energy with these. Um we we
+31:33 need to start pushing workloads. I I
+31:35 think it falls into the same argument
+31:37 and the same business use case as cloud
+31:40 versus on-prem.
+31:42 And and where do you use each? And it's
+31:44 that exact same conversation. But you
+31:46 just got to understand it's going to
+31:47 take a team to run it.
+31:49 >> Yeah, I guess my question is um around
+31:51 the AI burnout, like those are good tips
+31:54 with the uh you know, having it not ask
+31:57 you so many questions and and all that.
+31:58 And I I get that a lot. Um I'm just
+32:00 wondering if you had any other
+32:01 strategies for how you kind of avoid too
+32:03 much context switching or just the
+32:05 temptation like
+32:06 >> Yeah.
+32:07 >> going to take 45 minutes, let me go
+32:08 start another thing and then, you know,
+32:10 pretty soon you're juggling like three
+32:12 or four sessions and
+32:14 >> If
+32:15 if you have the luxury and the
+32:18 capability to do it, don't have three or
+32:20 four things going at once. I I we're
+32:23 especially myself and especially as hard
+32:26 pressed as I've been pushing through
+32:27 this over the past year, I've really
+32:30 seen especially how the industry has
+32:32 come up around it.
+32:33 The software developer community has
+32:35 really taken it on. Game development
+32:37 communities are now starting to take it
+32:39 on.
+32:40 Just don't do as much. Just stop doing
+32:43 as much. Back off, you know. We we we
+32:45 there's there's there's a really high
+32:47 temperature in the room right now across
+32:49 the world.
+32:50 And just stepping back and and pulling
+32:52 that stuff down into one or two
+32:54 projects, that's what I've done. Um that
+32:56 was one of my bigger things that I had
+32:58 to do. Um I I made all those changes and
+33:00 they they they helped in their areas,
+33:03 but you got to just slow down. That's
+33:05 that's the end. Um the other areas are
+33:07 find those those tasks that you don't
+33:10 need to be working yourself. Anybody
+33:13 could be working for you.
+33:15 And and get those into a workflow. Get
+33:18 those into a system that you build out
+33:21 that does the work for you and it just
+33:23 hands off the last results or it hands
+33:25 off, hey, here's what we're thinking,
+33:26 you should probably go that direction.
+33:29 Reducing that type of work is also
+33:31 allowing you to focus in your areas. Um
+33:34 I'll also pull another one from the
+33:36 leadership camp and that is build out
+33:39 your schedule with intent.
+33:41 Your weekly and your day-to-day schedule
+33:43 and you want to build it out in a in a
+33:45 way where you are not process switching.
+33:47 So if you do have four projects going
+33:49 on, maybe you focus on one project per
+33:51 day of the week.
+33:53 Maybe you get morning time that is only
+33:55 focused on doing bug or code reviews and
+33:57 you get afternoon time that's exploring.
+34:00 Okay? So techniques like that, um I
+34:03 highly encourage on the burnout stuff.
+34:05 Managers that have been around, VPs,
+34:08 executives, anybody, product managers
+34:10 who've had to deal with this type of
+34:12 stuff, they know it intimately. They
+34:14 know how to handle it. They know how to
+34:16 manage it uh manage it because they
+34:18 would have burned themselves out a long
+34:19 time ago if if if they didn't. So
+34:22 they're good people to talk to about
+34:23 this type of stuff. And as engineers, as
+34:26 individual contributors, we've never
+34:28 really had to face this one straight on.
+34:30 Um
+34:32 so those are the people to talk to.
+34:34 >> Do you think we're going to shift away
+34:35 from the 40-hour work week?
+34:37 >> Asking the hard questions there. Ho.
+34:42 Um I don't know.
+34:45 I I I think we're at a precipice where
+34:50 we now as individuals have a lot more
+34:52 opportunity to find where we can make a
+34:55 bigger play uh dent in this world
+34:58 besides going to work for a larger
+35:00 organization.
+35:02 Um I have a hard time thinking that we
+35:05 will. I hope so. I'm optimistic that we
+35:10 should be and I that's why I give this
+35:12 presentation is because I don't I don't
+35:13 want us to do more with less.
+35:16 I want us to start doing less with more.
+35:19 And that means top down within our
+35:21 organizations and that means within our
+35:23 personal lives as well. So I hope we get
+35:26 there.
+35:27 That's my response.
+35:29 Thank you.
+35:30 >> All right. Thanks, Ry.
+35:31 >> Absolutely.

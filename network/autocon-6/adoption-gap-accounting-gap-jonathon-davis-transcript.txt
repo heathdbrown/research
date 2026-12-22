@@ -1,0 +1,759 @@
+0:03 [music]
+0:05 So a few years ago, I worked at an ISP
+0:09 and every month somebody in the NOC
+0:11 would sit down with a list of about 50
+0:15 out of band modems, one per router site.
+0:18 They dialed each one in turn, wait for
+0:21 the handshake, log in, confirm the
+0:24 router on the other side picked up and
+0:27 move on to the next one.
+0:30 The point of the exercise was simple.
+0:32 The night that you lose the primary path
+0:34 into a site, you need that router to
+0:38 answer. So once a month, somebody
+0:41 checked.
+0:41 My job title at the time was Network
+0:44 Automation Engineer. And some of you may
+0:46 have this book on your bookshelf. It's
+0:49 Al Sweigart's, sorry, it's Al Sweigart's
+0:52 Automate the Boring Stuff with Python.
+0:55 And the book's premise is simple. Find
+0:58 the boring thing and automate it. And
+1:01 that was my job description.
+1:03 Dialing 50 modems by hand every month is
+1:07 about as boring as a task gets.
+1:09 So that's why I started. And if you
+1:12 haven't read this book, it's free at
+1:14 automatetheboringstuff.com.
+1:18 So I wrote a script that dialed all 50
+1:21 modems and anything that didn't answer,
+1:23 it opened a ticket.
+1:26 It took me a few hours on an afternoon
+1:28 and it changed two things.
+1:31 First, the task left the NOC completely.
+1:35 Nobody sat down with the list anymore.
+1:37 And second, the check went from monthly
+1:41 to weekly. We could have gone daily. By
+1:45 any measure, that was a success and
+1:48 everyone agreed.
+1:50 But when my leadership asked me what it
+1:52 was worth, I told them nothing because I
+1:56 couldn't put a number on it.
+1:58 I felt the savings.
+2:00 The NOC felt the savings. And when it
+2:03 came time to argue for more investment
+2:05 into network automation,
+2:07 all I had was a script and a gut
+2:10 feeling.
+2:12 I couldn't tell leadership what it was
+2:13 worth, which is what this talk is about.
+2:19 The modem script is the normal case.
+2:21 I would argue that it's the
+2:23 overwhelmingly normal case. Most of the
+2:26 automation value in our industry is
+2:29 never measured at all. The part that
+2:32 does get measured gets measured by the
+2:34 platform that did the work.
+2:36 Your orchestration tool has a time saved
+2:40 dashboard.
+2:41 And that dashboard tells you how much
+2:44 time it saved you. And that number is
+2:47 usually made of four things.
+2:50 Keep them in mind because they're going
+2:52 to come back up later as the four
+2:54 questions for auditing a number.
+2:57 Minutes.
+2:59 Somebody typed in an estimate, usually
+3:02 whoever built the workflow.
+3:04 Nobody measured it, and nobody
+3:06 subtracted the time that a human still
+3:09 spends on it.
+3:11 Runs.
+3:13 Only the platforms runs and only the
+3:15 successful ones.
+3:17 Nothing from your scripts or your cron
+3:19 jobs or the other tools in your network
+3:22 automation portfolio.
+3:24 And nothing from the runs that failed.
+3:28 Cost. As far as the dashboard is
+3:31 concerned, automation is free.
+3:34 A run that burns 20 minutes to compute
+3:37 and a pile of tokens and then dies is
+3:41 invisible or in some cases
+3:44 counted as time saved.
+3:48 And the window is whatever makes the
+3:50 number look biggest. A good week times
+3:53 52.
+3:55 And none of that is fraud, but it is a
+3:58 platform grading its own homework.
+4:02 That's what you'd expect.
+4:06 Oops, it's not going.
+4:08 Oh, wait, it is. Hold on. Here we go.
+4:11 Okay. So, Autocon
+4:14 Oops. Okay. Autocon asked the same
+4:16 question every year. Why haven't we seen
+4:19 full adoption of network automation yet?
+4:24 And there are good answers.
+4:27 Sorry, this is uh Okay.
+4:30 There are good answers about skills,
+4:33 about culture, about tooling.
+4:36 And I don't think that any of them are
+4:37 wrong.
+4:39 But my answer is money.
+4:43 And I came to that answer while sitting
+4:44 in the audience of Autocon 2 in November
+4:48 of 2024 in Denver.
+4:52 If something makes financial sense, it
+4:55 usually happens.
+4:57 So, I sat there picturing a platform
+5:00 that models and records what network
+5:02 automation returns,
+5:04 the time and the money in a format that
+5:07 people can act on.
+5:09 And that's where this talk started.
+5:12 The people who fund the business can't
+5:15 see the value in terms they understand.
+5:18 Engineers feel the savings.
+5:21 We're in this room because we feel them.
+5:24 But the people who approve budgets and
+5:26 headcount have seen the vendor
+5:28 dashboard, and they discount it on site.
+5:31 And rightly so.
+5:35 Nobody has ever shown them the return on
+5:37 investment in a form that they could
+5:40 take to their own boss.
+5:43 So, why would finance keep funding
+5:47 something when nobody can tell them what
+5:49 it's worth?
+5:54 They don't. At least not for long. Or if
+5:56 they do, they do so blindly.
+5:59 So, part of the adoption ceiling is an
+6:03 accounting ceiling.
+6:05 And accounting
+6:07 is something we can change.
+6:10 So that's what this talk is about.
+6:12 Measuring the return on investment for
+6:15 of network automation in a way that
+6:18 finance will accept.
+6:20 And there are three parts. A six-step
+6:22 method for pricing what one automation
+6:25 actually returned.
+6:27 An open source jar kit to continuously
+6:30 record automation value.
+6:33 And four questions that you can use to
+6:36 check anyone anyone's numbers including
+6:38 mine.
+6:40 And before I get into how, quick
+6:42 housekeeping on who I am.
+6:44 I have over 20 years of experience in
+6:47 network operations and engineering. And
+6:49 I've been automating the boring parts of
+6:51 the boring parts of it the whole time.
+6:55 My day job is Solutions Architecture at
+6:57 Arkinets.
+6:59 And the street creds on this slide
+7:00 mostly just prove that I have sat for a
+7:02 lot of exams.
+7:04 And I should say up front that I'm
+7:05 building a commercial product in this
+7:07 space. It's not in this talk and there
+7:09 are no slides on it. Everything I show
+7:12 you today is an open source kit that you
+7:14 can fork this afternoon.
+7:16 If you know if you want to know what I
+7:17 sell, come find me at the break.
+7:21 This is a process talk. Six steps.
+7:25 And every step comes with the way it
+7:27 goes wrong because I've done this I've
+7:29 done these wrong and so is every
+7:31 dashboard that you've ever looked at.
+7:35 Pick the unit and get a baseline from a
+7:37 human. Subtract the overside that
+7:39 stayed. Charge the real costs.
+7:42 Price the failures.
+7:45 Separate what financial credit and take
+7:48 payback from trailing actuals, the runs
+7:51 that actually happened.
+7:53 These six steps are how you work out the
+7:56 return on one network automation.
+7:59 We're going to run through all six over
+8:01 the modem script from numbers that I
+8:02 reconstructed from memory.
+8:05 So step one asks what the unit of work
+8:09 is and how long it took a human to do
+8:11 one. For the modems, the unit is one
+8:15 monthly check pass over 50 modems.
+8:18 The baseline is minutes per modem, and
+8:21 the only person that knows what that is
+8:24 is the person that did the task.
+8:27 It's roughly four minutes each.
+8:30 So we'll call it 200 minutes to pass, a
+8:32 bit over three hours.
+8:34 And how it goes wrong is when the
+8:36 baseline is a guess. The durations and
+8:40 run counts you can pull out of history
+8:42 anytime, but how long it took to do by
+8:44 hand lives in one person's head, and
+8:46 when they leave, it leaves with them. So
+8:48 get it first and write it down.
+8:52 And there's a trap inside step one that
+8:54 I want to spend a minute on because it's
+8:55 where the modem number stops being
+8:58 accurate.
+9:00 The script runs weekly. The tech did it
+9:04 monthly. So the script does 52 passes a
+9:07 year and the tech did 12.
+9:10 The extra 40 passes have no manual
+9:13 counterpart.
+9:15 Nobody was ever going to dial 50 modems
+9:18 every week.
+9:20 So those runs carry no labor value.
+9:24 They are real and they are useful, and
+9:27 they do not represent hours that anybody
+9:30 got back.
+9:32 So only the runs that a human would have
+9:34 otherwise done get the baseline.
+9:39 Step two.
+9:41 The task left the NOC, although some of
+9:44 it stayed behind.
+9:46 Somebody still reads the tickets that
+9:48 the script opens and somebody still
+9:50 checks the script to make sure it runs.
+9:53 We'll call it 10 minutes to pass, so the
+9:55 net is about 190 minutes.
+9:58 And how it goes wrong is when oversight
+10:00 is booked to zero because the automation
+10:02 runs itself. If a human still babysits
+10:05 it, that time comes off the top.
+10:10 Step three is what it costs. The
+10:12 one-time cost was a few hours of my
+10:14 time. We'll call it four. And the
+10:16 recurring monthly costs was zero because
+10:19 it ran on a box that we already had.
+10:22 And it's fine to book a zero when it's
+10:24 actually true.
+10:26 The per run cost was a modem call, so
+10:28 that to be nothing.
+10:31 And if you're using AI in your
+10:32 automations, this is where you book your
+10:35 token costs.
+10:37 And how it goes wrong is you say the
+10:39 bill is free because it happened on a
+10:41 Friday afternoon and nobody filed a
+10:43 ticket for it, so nobody tracked the
+10:45 time.
+10:47 How uh So engineering time is the most
+10:51 expensive
+10:53 cost that get that goes into things and
+10:56 it's the one that is most often left
+10:58 off.
+11:00 Step four. Every run pays its per run
+11:03 cost, but only successful runs earn
+11:07 anything.
+11:08 For the modem script, this is small, but
+11:11 the principle scales.
+11:13 A run that died halfway through and
+11:16 burned tokens or compute took someone's
+11:18 attention for oversight and returned
+11:21 nothing.
+11:23 And how it goes wrong is when the
+11:25 dashboard counts successes and not the
+11:26 failures.
+11:29 Step five, and this is the one that most
+11:31 engineers skip because it's the one that
+11:33 makes the number look smaller.
+11:35 A tech 3 hours a month went to other
+11:37 work.
+11:38 Nobody left payroll. That's
+11:40 productivity.
+11:42 Hard savings are different. A freed hour
+11:45 turns into hard savings when actual
+11:48 spend goes down, like overtime that
+11:50 stopped.
+11:52 And if it lets you defer a planned hire,
+11:54 that's cost avoidance.
+11:56 Spend that was going to happen, but
+11:58 didn't.
+12:00 So hard savings, cost avoidance, and
+12:03 productivity gains are treated
+12:05 differently, which is why they must be
+12:07 separated.
+12:08 And how it goes wrong is when you count
+12:10 productivity gains as hard savings.
+12:15 So there are two claims on the table. We
+12:18 returned about 38 hours a year to the
+12:21 NOC
+12:23 to do other work.
+12:24 That claim survives review.
+12:28 The other claim is that we saved $2,850.
+12:32 And that claim dies in review because
+12:34 the first question back is, which line
+12:36 of the budget went down? And the answer
+12:38 is none of them.
+12:41 At the loaded rate, that time is worth
+12:43 about $2,850.
+12:47 And you can use that number to compute
+12:49 payback and to compare automations, but
+12:51 you just can't call it hard savings.
+12:54 So make the smaller claim because that's
+12:56 the one that people will believe.
+13:00 Step six is payback. And the phrase I
+13:03 want you to take home is trailing
+13:05 actuals.
+13:07 You count the runs that actually
+13:08 happened over a window that you pick
+13:12 before you look at the numbers.
+13:14 90 days is a good place to start.
+13:18 The length matters less than the rule,
+13:20 so pick it first and don't move it to
+13:22 make the numbers look better.
+13:25 And payback is the build cost divided by
+13:28 what it returns every month.
+13:31 A pay any payback looks forward. So the
+13:34 question is what you base it on.
+13:37 The vendor dashboard uses one good week.
+13:40 The trailing version uses the pace of
+13:42 the automation actually ran at, slow
+13:45 weeks included.
+13:47 And how this goes wrong is when the
+13:49 when the window is too short and the
+13:51 automation doesn't run on a schedule,
+13:53 you can make your numbers look better
+13:54 than they actually are.
+13:58 Now the modem script runs through all
+13:59 six steps.
+14:02 200 minutes of pass
+14:04 by hand, 10 minutes of oversight
+14:06 leftover, so 190 net. 12 of the 52
+14:10 passes have a manual counterpart. So
+14:13 that's about 38 hours a year returned
+14:15 back to the NOC.
+14:18 The loaded NOC rate is a stand in here.
+14:20 I'm calling it $75 an hour.
+14:23 And at that rate, it's roughly $2,850
+14:26 worth of productivity.
+14:29 That's not hard savings because no one
+14:30 left payroll and no one's budget line
+14:33 went down. And the bill is about $400 in
+14:36 labor
+14:37 with nothing recurring, nothing per run.
+14:41 Payback is about 1.7 months and that
+14:44 projection is fair here because the
+14:46 script runs on a fixed schedule.
+14:48 And every input on this slide is written
+14:50 down where someone can argue with it.
+14:53 And I had nothing like it at the time.
+14:56 But there's one more thing that this
+14:59 number leaves out.
+15:01 Checking weekly instead of monthly
+15:04 means that we can find the dead backup
+15:05 path faster.
+15:07 And that is risk reduction. But this
+15:10 formula doesn't price risk, it prices
+15:12 labor. So knowing what your number
+15:15 leaves out is most of what lets it
+15:17 survive scrutiny.
+15:19 The person across the table from you is
+15:21 going to find that weakness anyways. So
+15:23 if you point it out first, it stops
+15:25 being a hole in your argument.
+15:28 And I wouldn't be a good CISSP if I
+15:30 didn't give you the formula for
+15:32 calculating the return on investment of
+15:34 risk reduction.
+15:35 I'm not going to walk through it here,
+15:38 so grab a photo if you want to get it.
+15:45 So doing this once on a whiteboard is
+15:47 the easy part. The hard part is
+15:50 recording it in a way that you can come
+15:52 back to next year and still have it be
+15:54 accurate.
+15:57 This is how you run the formula in
+16:00 production on tools that you probably
+16:02 already have. Everything in this section
+16:05 is an open source Docker kit.
+16:06 The QR code is up there in the corner if
+16:08 you want to grab it. And don't worry if
+16:10 you miss it because I'll show it again
+16:11 at the end.
+16:13 It runs on your own machines.
+16:15 There's no signup and no vendor in your
+16:17 data path. And if you have Docker
+16:19 installed already, it's just a few
+16:21 minutes from clone to a full dashboard.
+16:24 The next few slides are going to walk
+16:26 through how it works using modem script
+16:27 as an example.
+16:30 So the platform emits a run event and a
+16:33 small exporter turns that into
+16:35 Prometheus counters.
+16:37 Recording rules carry the formula and
+16:39 Grafana renders it in dollars or
+16:41 whatever currency you choose.
+16:43 You add no new system record.
+16:46 And if you already run Prometheus and
+16:47 Grafana today, as this room largely
+16:50 does, then the marginal infrastructure
+16:52 is one stateless Python file.
+16:56 And the whole the whole thing runs on a
+16:58 contract with four fields.
+17:00 Identity, which automation,
+17:04 outcome, success or failure, duration,
+17:08 and timestamp.
+17:10 And here's what the modem script sends
+17:13 after every pass. Its name, whether it
+17:17 worked,
+17:19 how long the pass took,
+17:21 and when it finished.
+17:24 Show of hands, how many of you could
+17:26 send these four fields from your
+17:28 automation platform today?
+17:32 So even if you don't think so, you
+17:34 probably already can send these four
+17:35 fields.
+17:37 Most platforms already emit something.
+17:39 ADX sends a notification.
+17:43 NAN has an HTTP node.
+17:47 Bash and Cron have curl and an exit
+17:49 code.
+17:50 And Python Go have HTTP libraries.
+17:54 The actual work is mapping whatever your
+17:57 platform sends onto these four fields.
+18:01 So here's how it would work on some
+18:02 common types of automation platforms.
+18:05 ADX and Ansible automation platform can
+18:07 send a webhook notification.
+18:10 Workflow engines, you can drop an HTTP
+18:12 node on the canvas.
+18:16 For Cron and Shell, you can use a 20
+18:18 line wrapper that times the command,
+18:21 reads the exit code, and then posts the
+18:23 event with curl. And then if your
+18:25 platform already emits some webhooks,
+18:28 then it's just payload mapping.
+18:32 And here's the formula that Prometheus
+18:34 uses as the recording rule. Success is
+18:38 earned value.
+18:40 Every run pays its cost, and the
+18:43 recurring cost is prorated across the
+18:44 month whether it runs or not.
+18:48 That's steps two, three, and four in a
+18:50 few lines of YAML.
+18:53 And because it's a recording rule, it
+18:54 doesn't drift.
+18:56 Six months from now, it's still
+18:58 recording the same way.
+19:01 And five rules are built in, and they're
+19:03 there to protect you from yourself.
+19:06 There's no default for manual minutes.
+19:08 The exporter refuses to to invent one,
+19:11 so you have to stop watching human.
+19:14 Oversight is a field on every automation
+19:17 in an economics file that your
+19:19 colleagues can argue with. And a run
+19:22 with no baseline gets no dollar value.
+19:25 It shows up as a count until someone
+19:28 measures it. Runs past the manual
+19:31 cadence are counted and costed, but they
+19:34 earn nothing.
+19:35 That's the cadence trap from step one.
+19:39 And productivity gains and hard savings
+19:41 live in separate fields, and the two are
+19:43 never added together.
+19:46 And this is what the Grafana dashboard
+19:48 looks like inside the kit with some
+19:50 sample data.
+19:52 Net value, time returned, runs, costs of
+19:56 failed runs, and unmodel runs, which is
+19:59 the we counted it and refused to value
+20:02 it tile.
+20:05 So look at the alarm summarizer on the
+20:08 bottom left. It's an AI automation that
+20:11 writes the handoff note from alarm
+20:12 burst.
+20:14 And it books a negative.
+20:16 The token costs more than the 90 seconds
+20:18 of time that it would take for a human
+20:21 to actually do the work.
+20:23 So if your dashboard always shows
+20:27 positive numbers
+20:30 in the ROI section, maybe you shouldn't
+20:33 trust it.
+20:34 Cuz showing the successful and
+20:36 unsuccessful
+20:38 automations in your portfolio is most of
+20:42 the reason why we want to record these
+20:45 things.
+20:47 So here's the modem script again,
+20:49 applied by the kit this time on 90 days
+20:51 of sample run history.
+20:54 The kit ships with the modem script as
+20:57 one of its sample automations.
+20:59 It's entry This is its entry in its
+21:01 economics file.
+21:03 And it holds the same inputs as the
+21:04 whiteboard slide we saw earlier. 200
+21:07 minutes to pass, 10 of oversight, $75 an
+21:11 hour, 400 build, and a manual cadence of
+21:14 once a month.
+21:16 The run history is seated and you can
+21:19 clone it and produce this on your own
+21:21 systems.
+21:24 13 passes in the 90-day window, and a
+21:27 tech would have done about three of
+21:28 them.
+21:29 So only three carry labor value.
+21:32 The other 10 are counted and are
+21:35 nothing.
+21:37 That's the cadence rule.
+21:39 Three passes at 190 net minutes
+21:43 at at $75 an hour come to $703 for the
+21:46 window. And that's the whiteboards 2850
+21:49 a year prorated to 90 days.
+21:53 Payback is 1.7 months, same as the
+21:55 whiteboard. And the dashboard worked
+21:58 this out from the run events and the
+22:00 economics file with nobody having to do
+22:02 math.
+22:04 And it recomputes as new runs arrive.
+22:08 So quick show of hands. Who uses a
+22:11 platform that shows a time saved number?
+22:16 And keep your hands up if you know how
+22:18 it's calculated.
+22:20 Okay? So sooner or later, someone's
+22:23 going to hand you a time saved number
+22:26 a vendor, a colleague or me 10 minutes
+22:30 ago. And this is how you audit it. And
+22:33 these are the same four questions from
+22:35 the vendor slide earlier turned into
+22:37 questions that you can ask of any
+22:39 number.
+22:40 Whose minutes? Was the baseline measured
+22:44 or did someone type in a guess? And did
+22:47 did anyone subtract the time that a
+22:49 human still spends on them?
+22:52 Which runs? Just this platforms, just
+22:55 the ones that worked.
+22:57 What did it cost?
+22:59 Build recurring per run and the failures
+23:03 priced.
+23:05 In what window?
+23:07 The runs that actually happened or a
+23:09 good week times 52.
+23:12 Most of the numbers I've seen fail at
+23:14 these two of these.
+23:17 And this is a popular workflow platforms
+23:19 built-in time save metric.
+23:23 The metric is honest about what it is
+23:25 and it still fails the checklist.
+23:28 Whose minutes? A per workflow estimate
+23:30 the author typed in with no field for
+23:32 oversight. Which runs?
+23:35 This platforms only and only successes.
+23:39 What did it cost? It has no rate and no
+23:43 cost side and failures don't appear.
+23:47 What window?
+23:48 A one week period total which is easy to
+23:51 annualize.
+23:54 Now the same four questions that I'm
+23:56 from the kit I'm handing you because
+23:57 it'd be unfair for me to audit a
+23:59 vendor's number and skip my own.
+24:02 Whose minutes?
+24:05 Yours. The kit forces you to write them
+24:08 down where colleagues can see and argue
+24:10 with them.
+24:12 Which runs?
+24:14 Every run that you report.
+24:16 Unmodeled runs and runs past the manual
+24:19 cadence are counted and left unvalued.
+24:24 What did it cost?
+24:26 Build recurring per run failures priced.
+24:31 Include your AI token costs here.
+24:34 What window? This will be whatever your
+24:36 Prometheus retains. By default, that's
+24:38 15 days. The Docker Compose file in the
+24:41 kit sets it to 120 days, but you can set
+24:43 it to whatever you like.
+24:46 And for the modem script, these numbers
+24:49 came from my memory to task, but in your
+24:51 estate, they're going to come from you
+24:53 actually stopwatching and measuring the
+24:55 task it takes the humans to do these
+24:57 tasks.
+24:59 And that's the version to take to
+25:00 finance.
+25:03 So remember this slide.
+25:05 When leadership asked me what the modem
+25:08 script was worth, I had nothing to bet
+25:11 here.
+25:12 And this is what I'll tell them now.
+25:15 About 38 knock hours a year back to
+25:18 other work.
+25:20 At the loaded rate, that's worth about
+25:22 $2,850
+25:25 worth of productivity,
+25:26 which is what the payback is based on.
+25:29 Paid back in under two months
+25:32 on a $400 build.
+25:35 And the risk reduction, finding the dead
+25:38 backup path faster is not in that
+25:40 number.
+25:42 It's a small number and every input
+25:45 behind it is written down where someone
+25:47 can argue with it. That's what the kit's
+25:49 for.
+25:52 And that's network automation ROI.
+25:55 Hours you can defend from what from
+25:57 payback built from runs that actually
+25:59 happened and a clear statement of what
+26:03 it leaves out.
+26:05 So take one automation home and run the
+26:08 six steps. Then run the four questions
+26:11 over your own number if for someone else
+26:14 does.
+26:17 The automation ROI starter kit is at
+26:19 this link. MIT license and open source.
+26:23 You can scan the QR code or go to the
+26:25 link on the top of the slide to grab it.
+26:27 Fork it and put your own numbers in and
+26:31 report every automation run, including
+26:33 the failures, because if you only report
+26:35 the successes, then it's just marketing.
+26:39 You can find me on LinkedIn. I'd love to
+26:41 hear from anyone that uses the starter
+26:42 kit or any other tool that helps them
+26:45 measure network automation ROI.
+26:48 Thank you. Any questions?
+26:50 >> I work in a professional services
+26:51 company and um we measure our automated
+26:56 fixed price deliveries very closely. So
+26:59 we have this thing figured out with uh
+27:02 you know, time is money and what did we
+27:04 save? Um but the value of automation is
+27:07 more than just
+27:09 hours that we save and time time we
+27:11 save.
+27:12 So there's uh there's quality and the
+27:15 ability to be more agile and uh and
+27:18 adapt to future requirements and so on.
+27:21 Do we have any um suggestions on how to
+27:25 measure that?
+27:27 Because we haven't figured out that
+27:28 part.
+27:30 >> I feel like the language of people that
+27:33 make those business decisions is money.
+27:36 So if you can put some sort of monetary
+27:38 value on things, it becomes a lot easier
+27:41 to translate those things to those
+27:44 business makers, those those business uh
+27:46 decision makers.
+27:48 Um so those those sort of things are a
+27:50 little bit of kind of what I touched on
+27:52 as far as the risk reduction. Those
+27:53 could be kind of be created, maybe not
+27:55 exactly what the risk reduction is, but,
+27:57 you know, if you reduce um a certain
+28:00 event from happening or something like
+28:02 that, then that event happening has a
+28:04 cost to the business.
+28:06 And if you can determine how much that
+28:08 your automation or your workflow reduces
+28:11 that, you can translate that into some
+28:13 sort of monetary value.
+28:15 >> And
+28:16 and and that gets a bit difficult
+28:18 because you are then speculating what is
+28:21 the potential uh downside of not having.
+28:25 >> Yeah, that that's where you get into
+28:26 the, you know, what is this actually
+28:27 worth and something like that. And then
+28:28 in that case, sometimes you have to
+28:30 actually have to discount, you know,
+28:32 maybe it's it it saves the the business
+28:35 amount this amount, but they won't
+28:39 really give you credit for that full
+28:40 amount because that doesn't really
+28:41 equate to the equivalent in other work.
+28:45 >> Yeah, so um I guess that you you
+28:47 answered a little bit of my question
+28:48 when you were speaking with him, but it
+28:49 was it was uh it would be more around
+28:51 like uh calculating that that risk
+28:54 reduction that you can do with the
+28:55 company and understanding where um the
+28:59 actual savings can come from. Maybe
+29:01 they're not seeing savings upfront by,
+29:03 you know, time, but um I think it's
+29:06 really important to be able to take um
+29:09 that that measurement of automation
+29:12 against what's actually impacting the
+29:16 business and not just time savings from
+29:19 an engineering point standpoint.
+29:22 Um there's a lot of times, you know,
+29:23 that they'll look at that and say, yes,
+29:26 you're working faster, you should be
+29:28 working faster. Good job. But if you can
+29:31 say show it correlate that to a business
+29:33 impact that can show the savings that
+29:36 the actual the company's actually saving
+29:38 money now, um which unfortunately
+29:40 usually get those numbers from something
+29:42 bad happening first.
+29:44 Um with a a large outage or some some
+29:47 change that went wrong and now you can
+29:49 actually see the monetary value of that
+29:53 mistake.
+29:54 So if something's down for an hour and
+29:56 the company couldn't make credit card
+29:58 transactions for um uh you know, 6 hours
+30:02 and they've lost, you know, $20 million
+30:05 in transactions, right? That's a
+30:07 monetary, you know, you know, that you
+30:09 can take now back and say, because I've
+30:12 automated this process, I'm going to
+30:13 reduce the risk of that happening again
+30:15 by this amount. And that could be
+30:17 something you calculate into that as
+30:20 well.
+30:20 So then maybe it's another field in
+30:22 there that if there's a measurable
+30:25 impact that already happened, we could
+30:27 start calculating that into it as well.
+30:29 I think that would be show a real a real
+30:31 value to monetary that that money value
+30:34 to the actual company.
+30:36 >> Yeah,
+30:36 >> absolutely. So what what I call that is
+30:39 value streams. So, something that you've
+30:41 automated might have those auxiliary
+30:44 benefits that add value to the business,
+30:46 either by uh reducing hard, you know,
+30:49 increasing hard savings or some sort of
+30:51 soft savings. Which is why I kind of I
+30:53 had that in the kit as far as uh, you
+30:56 know, what what actually budget went
+30:57 down for like a hard savings. And then
+31:00 soft savings is like a separate category
+31:02 because, you know, it doesn't always
+31:03 equate to like a a specific actual
+31:06 dollar value that the business actually
+31:08 saved, but it's been like money that
+31:10 they didn't actually have to shell out
+31:12 to to pay for a truck roll or something
+31:14 like that. But um the kit is open
+31:16 source, so if if you want to add
+31:18 something like that, that'd be great.
+31:19 And you know, you could kind of make it
+31:20 your own and and add those sort of value
+31:22 those value streams and add your savings
+31:24 into that.
+31:25 >> On your I I think it was your uh Grafana
+31:28 dashboard formula slide, you had monthly
+31:32 monthly cost dollars divided by 730.
+31:36 What's the 730?
+31:37 >> That is the average number of hours in a
+31:39 month.
+31:40 >> Thank you. I couldn't I couldn't figure
+31:42 out where it was coming from.
+31:42 >> Yeah.

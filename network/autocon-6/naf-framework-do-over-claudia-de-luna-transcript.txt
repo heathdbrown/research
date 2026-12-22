@@ -1,0 +1,912 @@
+0:03 [music]
+0:04 蛟 All right. Afternoon. I realize I
+0:08 stand between you and another beautiful
+0:11 Sonoran sunset. So let's get to it. When
+0:14 Chris and Scott uh said okay to this
+0:18 idea, uh I knew
+0:21 it's an AF tradition, right? To learn
+0:24 from our mistakes, but this is for me
+0:27 kind of a do-over. How could I do things
+0:30 with the NAF framework back then?
+0:33 And they said okay.
+0:35 And you might say
+0:38 that this is Monday morning
+0:40 quarterbacking.
+0:42 You betcha.
+0:44 It is an AF tradition.
+0:46 So
+0:48 the NAF framework, I think has been
+0:50 mentioned a lot. Um I'm so happy to say.
+0:54 And I want to show you kind of what my
+0:57 early automation efforts, which I think
+0:59 are fairly typical, because by way of
+1:02 introduction,
+1:04 I'm my name is Claudia De Luna, and I'm
+1:06 a typical network engineer.
+1:08 I've been at it for a while. Uh I've
+1:11 been through a number of verticals,
+1:14 government,
+1:15 pharma, financial, uh sled.
+1:20 Uh wound up uh kind of in a subsidiary
+1:24 of Joseph's company um as a Cisco VAR.
+1:28 And so I've kind of, you know, seen a
+1:31 lot of problems that that people had to
+1:32 solve, both from the enterprise
+1:34 perspective as well as clients.
+1:38 And I'm telling you this because
+1:42 this is why I think my experience might
+1:44 be relevant, especially to people just
+1:46 starting out.
+1:49 So why a do-over? Well, obvious, right?
+1:53 First of all, my take from talking to
+1:56 many of the people in the community is
+1:58 that your
+2:00 automation effort winds up being very
+2:02 tactical. It It is shaped by the problem
+2:04 you are trying to solve right now. And
+2:07 And that's how you define success,
+2:08 actually.
+2:10 It's shaped by the devices you need to
+2:11 talk to and by the tooling that you have
+2:14 available at that time. I am not going
+2:17 to practice presentism here.
+2:20 Um I'm not going to I would do things
+2:23 very differently with the tooling that
+2:24 we have available today, but things have
+2:27 have, you know, evolved enormously.
+2:30 I want to kind of do this do over with
+2:32 what was available back then.
+2:37 So,
+2:39 I'm not going to presume to tell you I
+2:41 know what good automation is, but these
+2:44 are some characteristics that I have
+2:46 learned in my travels. First of all,
+2:48 it's easily consumable, certainly by by
+2:51 the people that you you wrote it for.
+2:54 Um hopefully you're not just writing for
+2:55 yourself. I totally get that. I think we
+2:57 all started out that way, but eventually
+2:59 you'll realize that you don't want to be
+3:00 the only person able to to do this great
+3:03 thing, right, that you've automated.
+3:05 And so the sharing of it and the
+3:06 consuming of it has to be kind of top of
+3:09 mind.
+3:11 I think you have to realize, no matter
+3:15 what you want to call it, the minute you
+3:18 start putting in Python or start telling
+3:21 Claude to write you a script, you are in
+3:24 software development.
+3:26 And it's worse than that, right? You are
+3:29 now
+3:31 It's your responsibility now to maintain
+3:34 that software. That was a big
+3:36 realization for me.
+3:37 One day I looked up 6 months later and
+3:40 I'm like, oh jeez, all I do now is, you
+3:43 know, bug fixes, updates, and feature
+3:46 requests. Where's my network
+3:47 engineering?
+3:49 So just understand that. And once you
+3:52 do, once you realize and admit that
+3:54 you're kind of in software development,
+3:56 then I think you write code that you
+3:59 know is a little be going to be a little
+4:01 bit easier for you to maintain.
+4:04 And the other thing, once you realize
+4:07 that you're in fact writing software, is
+4:09 that you will look to things in a more
+4:13 reusable way. Hey, this is am I going to
+4:15 have to get show commands again at a
+4:18 later point in the things I do normally?
+4:20 And the answer is yes. And so you'll
+4:23 understand that maybe you are building a
+4:25 base for future things to come.
+4:28 So reusing uh and adding new
+4:30 capabilities.
+4:34 Oops, sorry.
+4:37 And then let's look at the flip side.
+4:38 You know, what could I have avoided uh
+4:40 what could I have avoided?
+4:42 Um the difficulty in sharing my
+4:44 automation first and foremost, and I'll
+4:46 talk about that probably ad nauseam. Uh
+4:48 the level of effort in maintenance I
+4:50 already talked about.
+4:52 This one is a big one for us in the
+4:55 automation discipline that we're in now
+4:57 is that confusion between state and
+5:01 intent.
+5:02 And any of you who were um at the
+5:05 Brownfield
+5:06 boss at lunch really know what I'm
+5:09 talking about here because you're living
+5:10 it every day.
+5:12 And then these manual and clumsy
+5:15 handoffs.
+5:16 I was very task driven as opposed to
+5:18 workflow driven. And so
+5:22 run this task, run that task.
+5:25 And I probably would have done things
+5:27 differently if I'd had kind of if
+5:29 someone had said, how are you
+5:30 orchestrating all this?
+5:33 So this is an opportunity to look back.
+5:37 Uh and now that I have a vocabulary for
+5:39 these patterns that started to emerge,
+5:41 what would I have done differently if I
+5:43 had the Na framework with me back then?
+5:48 Okay, so we're looking at things through
+5:50 the lens of the Na framework. I'm going
+5:51 to talk about four of the earliest
+5:54 automation projects. These are Python,
+5:57 not Pearl, so. Um and I want to look at
+6:00 them and I'm going to ask each one these
+6:02 four questions. What part of the
+6:03 framework did I use? I
+6:05 know I was using it, right? But looking
+6:07 back, I can tell. Uh what did I skip?
+6:11 What would I have done differently?
+6:13 And make no mistake, I added a lot of
+6:17 technical debt.
+6:19 [laughter] So, let's take a look.
+6:22 Project one, one of my earliest
+6:25 automation efforts. Pull show commands.
+6:28 How many here started out or at least in
+6:30 your early automation with pulling show
+6:33 commands from devices?
+6:36 See, told you, I'm pretty typical
+6:37 network engineer. Wrong. What you were
+6:41 trying for was observability. Actually,
+6:44 you could have called it network state,
+6:47 but I would call it observability at T
+6:49 zero.
+6:51 But I didn't know what to call it back
+6:53 then, so I called it I need to pull show
+6:55 commands. What did I do? I think
+6:58 probably not dissimilar to what most of
+7:00 you did.
+7:01 I wrote a Python script. I needed to
+7:05 tell it what IPs or FQDNs to go pull
+7:09 show commands from, right? And I also
+7:12 needed to tell it what show commands to
+7:14 pull.
+7:16 And what was I going to get back? A
+7:18 bunch of
+7:20 arguably semi-structured uh output that
+7:23 I then had to eventually do something
+7:26 with if I needed if I wanted to use it.
+7:29 So, I think of the framework as sort of
+7:32 a LEGO set, right? Of the building
+7:33 blocks.
+7:35 In this particular effort, it was all
+7:38 collector, right? I was just going out
+7:41 collecting data from all the network
+7:43 devices.
+7:44 The others are there because there's a
+7:47 little bit of intent, although I didn't
+7:50 know it at the time, and you'll see what
+7:51 a kind of what pain that caused me.
+7:55 And and a little bit of presentation. So
+7:58 basically, I had a collector, an
+8:00 executor, and I skipped everything else.
+8:07 Who should run this?
+8:09 How are they going to run it? Should
+8:12 they run it? Totally skipped all of
+8:14 that, right? I figured if you can clone
+8:16 the repo, go for it.
+8:19 I don't know that that was the wisest
+8:20 decision.
+8:22 Intent, well, not only did I have this
+8:24 list of IPs,
+8:26 but I had a list of show commands.
+8:29 But wait, I have varying devices on the
+8:33 network. So it's not one list of show
+8:35 commands. It's a list of show commands
+8:38 for the Nexus and a list of show
+8:40 commands for the IOS XE and the list of
+8:43 show commands for the wireless
+8:45 controllers.
+8:46 And then a list of show commands if they
+8:48 were older wireless controllers or newer
+8:50 wireless control.
+8:53 And Shannon gets the wireless controller
+8:55 thing very well. Um,
+8:58 so my intent, which I thought was
+9:00 originally going to be just a list of IP
+9:02 address, kind of grew exponentially. And
+9:04 and that's a a good takeaway right
+9:06 there. And then orchestration, which I
+9:09 didn't call it that, but how was I going
+9:11 to figure out if I only pulled a set of
+9:14 show commands partially?
+9:16 How was I going to figure out if this IP
+9:18 didn't respond? Did it not respond? Did
+9:21 authentication fail? And so there's this
+9:23 whole thing kind of where where did it
+9:27 fail, right?
+9:28 That I didn't even think about. And at
+9:31 the end of the day, what I was trying to
+9:32 do was observability, but again, I
+9:34 didn't call it that. And collection is
+9:36 not observability.
+9:39 So what would have been different? And
+9:42 this is a lesson from a presentation
+9:44 perspective that will carry through to
+9:46 the last um automation effort I'll share
+9:49 with you.
+9:51 I really should have thought about how
+9:53 my teammates were going to consume this.
+9:56 I assumed since I can run a Python
+9:58 command, they can too. I assumed that
+10:01 since I know how to clone a repo, no
+10:05 problem. I can do a virtual environment,
+10:08 no problem. Well, that was actually not
+10:10 the case. And while they might
+10:13 reluctantly admit that my forcing them
+10:15 to learn all those things maybe is
+10:17 better in the current environment, I'm
+10:19 pretty sure they hated me.
+10:22 Um, which I find really interesting
+10:24 because
+10:26 one of the things we talk about, right,
+10:27 is the the warm embrace of the CLI,
+10:31 right? And how network engineers are
+10:33 reluctant to to kind of move away from
+10:36 it. I'm just asking you to run something
+10:38 in a CLI. Yeah, it's not the device's
+10:40 CLI, but it's just a CLI, but apparently
+10:43 it doesn't translate.
+10:45 And I would have really thought about I
+10:46 would have put in an API because, and
+10:49 this is very much Monday morning
+10:50 quarterbacking because this this
+10:53 capability wound up being foundational
+10:55 to a lot of other things that we built.
+10:58 And authentication authorization was a
+11:00 huge miss, right? They can clone the
+11:03 repo is not enough. It's easy, right?
+11:07 You don't have to think about it too
+11:08 much. It worked, don't get me wrong, and
+11:10 nothing bad happened, but looking at it
+11:13 now through the lens of the framework, I
+11:16 think that was a big miss on my part.
+11:19 And I already talked about intent,
+11:21 right? I had
+11:22 I had several types of sets of show
+11:25 commands that I had to track. I started
+11:28 out with 12. I wound up with 34 when I
+11:32 was all said and done. And it would have
+11:33 been nice to be able to put that in kind
+11:36 of a Yes, it was in a repo, but it would
+11:37 have been nice to have that kind of in a
+11:39 more uh more sophisticated system where
+11:42 I could track the changes. When did we
+11:45 add this? Why did we add it? Uh and
+11:48 inventory was its own nightmarish hell,
+11:51 right? Because um in this particular
+11:53 case, we were pulling show commands from
+11:56 a global network.
+11:58 Switches were being added, were being,
+12:00 you know, removed. Was it that the
+12:02 switch got removed or that it just
+12:04 happened to be down when I was trying to
+12:05 pull the show commands? Those are all
+12:07 the things that I'd never even thought
+12:09 about when I started.
+12:12 If I really had thought about how this
+12:14 is going to be used, I would have never
+12:16 let the engineers run it. I would have
+12:19 set up a cron job and just, you know, I
+12:21 would run it periodically and I would
+12:23 have saved so much time. But this is
+12:26 definitely a hindsight 2020 kind of a
+12:28 thing. And then the other big mess.
+12:32 Yes, I collected the data, but I did
+12:35 nothing with it but put it in a file.
+12:37 Then I had to write another task to go
+12:39 in, pull it out, normalize it, put it in
+12:42 a structured data set that I could use
+12:44 with other tools. So that should have
+12:47 been part of this process.
+12:52 So I've already touched on the technical
+12:54 debt,
+12:56 but I didn't talk about setting up the
+12:57 virtual environments, which change,
+12:59 right? You you upgrade Python versions,
+13:02 libraries that, you know, you you used,
+13:04 um get new features that you want to
+13:06 use. And so that wound up being just a
+13:09 nightmare because it I'd be like, hey
+13:11 guys, you you got to upgrade your
+13:13 virtual environment. What? How do I do
+13:16 that again?
+13:17 Oh, it crashed. Oh, did you upgrade the
+13:20 virtual environment? So save yourself
+13:23 some of those headaches. Um use UV. No,
+13:26 I'm kidding. Um inventory was also a
+13:30 nightmare because of the things I talked
+13:32 about. I would have really had I thought
+13:35 it through, I would have understood that
+13:36 things would be changing all the time
+13:39 and those changes were important. Uh if
+13:41 for no other reason that if I, you know,
+13:44 couldn't get to a switch, I needed to go
+13:45 back and get those show commands and why
+13:47 couldn't I get to it?
+13:49 So those are all those were all things
+13:51 that wound up getting done kind of
+13:52 manually and haphazardly and and that's
+13:55 kind of anti automation.
+13:58 And that's what I mean by the last
+13:59 statement.
+14:01 It's easy to say, ah, I'm getting my
+14:03 show command thing working. It's working
+14:05 great. Yeah, I got to do this one thing,
+14:08 right, manually. No biggie. Everyone
+14:11 will be fine with it.
+14:12 That right there at best, right? It's
+14:17 friction. At worst, it's technical debt
+14:20 and risk. So whenever you find yourself
+14:23 trying to kind of get it working and
+14:25 just do this one little kind of manual
+14:28 thing, stop and hopefully remember this.
+14:32 Don't do it. [laughter]
+14:33 You will rue the day. All right,
+14:37 brownfield configs.
+14:39 This one was very interesting and
+14:41 challenging for me. So we had to take
+14:44 current state,
+14:46 a new new template,
+14:49 exceptions,
+14:51 and put them all together into a new
+14:54 configuration for a specific switch.
+14:58 How did I do it? Python and Jinja2.
+15:01 Yes, the spreadsheet. We've heard a lot,
+15:04 at least in Track A, about the dreaded
+15:06 spreadsheet.
+15:08 And I guess the only thing I will tell
+15:09 you is
+15:11 if you're doing a spreadsheet, if you're
+15:13 setting one up and you're starting to
+15:15 define your columns,
+15:17 make no mistake, you are doing data
+15:18 modeling. You just, you know, you're not
+15:20 calling it that and and you're kind of
+15:22 doing it in Excel maybe, but that's what
+15:25 you're doing.
+15:27 And that's exactly what I did. So I put
+15:29 it in a spreadsheet, which has all the
+15:31 the downsides of putting it in a
+15:33 spreadsheet. Um, you know, it's yeah,
+15:37 there's plenty of things that you can do
+15:38 to read it in. How do you do version
+15:40 control? That's probably the biggest
+15:43 one. Um, I would do the little comment,
+15:46 right, in the cell. Don't do that.
+15:49 Um,
+15:51 I parsed the current configurations
+15:54 and
+15:56 what I tried to do with the new configs
+15:58 was to give the merged config of all the
+16:02 of the three different data sets and
+16:03 then alerts like, hey, there's some 10,
+16:07 you know, 10 meg only ports here. This
+16:09 is a a manufacturing environment, so
+16:11 there are still things out there that
+16:12 are 10 meg.
+16:14 Um, and we needed to know those because
+16:16 we were refreshing. And so that was an
+16:18 alert. Well, don't put important things
+16:20 like alert reminders like that in your
+16:21 configs. No one will read them.
+16:26 In this particular case, I used intent.
+16:28 That was my spreadsheet. That I think
+16:30 happens a lot. And I used the executor.
+16:34 I was basically executing um a set of
+16:38 data to generate my config and I skipped
+16:41 everything else.
+16:44 I skipped presentation again. Okay? Like
+16:47 I didn't learn the first time. How is
+16:49 everybody going to run this? Oh my,
+16:51 well, they already know. Well, they'd
+16:53 forgotten.
+16:54 So anyway, uh I skipped observability in
+16:58 this case, and this is something that I
+17:00 think we're all struggling with and I'm
+17:01 seeing that get mentioned a lot more in
+17:04 auto con six is that um intent versus
+17:09 state.
+17:11 And then orchestration, right? Um when
+17:14 does this get triggered? What happens?
+17:16 How am I going to do validation? Am I
+17:18 going to spin up a little container lab,
+17:20 push the config out?
+17:21 Those are all things that completely
+17:23 skipped and would have been quite handy
+17:25 to have.
+17:26 So today I would put a GUI on it.
+17:31 The other thing that I didn't think
+17:32 through is I thought in okay, we're
+17:36 refreshing the 100 switches at site X.
+17:40 So my my code generated 100 configs,
+17:45 right?
+17:46 Well, but that's not how it works out
+17:48 because you get to the site and the
+17:49 factory manager is like, you know, this
+17:51 switch over here, the stack is we're out
+17:53 of ports. We need another stack. We need
+17:55 another switch in here. Well, now I had
+17:57 to generate one. And so understand your
+18:00 usage. Don't think in the big block, is
+18:03 it possible that you may need to chunk
+18:05 it up a little bit?
+18:07 I certainly wound up doing. And so I
+18:09 didn't. I thought in the big block and
+18:11 every time we had one of those changes,
+18:13 this switch stack needs another switch.
+18:16 We're going to take it, right? Cuz every
+18:18 we bought the gear already. So we're
+18:20 going to take it from this stack over
+18:21 here, which has a lot of free ports. And
+18:25 now I generated all of the configs all
+18:28 over again, and then you have to pull
+18:30 out the one you need.
+18:31 It just winds up being extremely messy.
+18:34 So in presentation, I would have put a
+18:36 GUI on it. I would have said, do you
+18:38 need the whole site? Do you need a
+18:40 particular switch? Do you need a you
+18:41 know, a few switches?
+18:45 Orchestration I mentioned already, kind
+18:47 of that testing component completely
+18:50 skipped. So I would have figured out
+18:52 what is going to trigger the generation
+18:54 of a new machine. It should be a it
+18:56 should be coming out of our intent.
+18:58 Something in that spreadsheet changed.
+18:59 That means we need a new config. How
+19:01 would I have tracked that then? I wasn't
+19:04 thinking, right, along those lines back
+19:06 then, but I think I hope that the
+19:09 framework lets you do that.
+19:13 And my final thing on intent. Intent is
+19:17 not a spreadsheet, although for us a lot
+19:19 of times it is.
+19:22 And that's what really got me into
+19:24 trouble here because if you remember, I
+19:27 had existing state, existing config,
+19:31 right, the new template, adding new
+19:34 features, uh new standards and the
+19:37 exceptions.
+19:39 And that's not the right way to think
+19:41 about it, right? Everything should have
+19:43 been in intent. Um and then I could have
+19:45 done away with those three data sets.
+19:48 But in this solution, I had intent in
+19:51 state. I had intent in my code. I had
+19:54 intent in the spreadsheet. I didn't have
+19:57 revision control other than the little
+19:59 comment things I talked about, and I
+20:01 didn't have a log of decisions. That
+20:03 would have been tremendously helpful.
+20:05 Why did you steal the switch from this
+20:09 one and put it over here? I got asked
+20:12 that a lot. And if, you know, you don't
+20:14 remember, you don't have a good answer.
+20:16 Partial testing at least, at the very
+20:19 least. And that's again, because back
+20:21 then, I'm not sure I could have spun up
+20:24 uh an adequate digital cousin.
+20:28 And what wound up happening, and I I
+20:30 mentioned this, it's pretty pretty low
+20:32 level, but managing the files wound up
+20:34 being a thing. Do we have the latest
+20:36 one? Oh, you we ran, you know, you we
+20:38 ran the set. Okay, where is it? And so
+20:42 that whole file transfer thing, think
+20:45 about how you're going to do that,
+20:46 especially if you're spitting out files.
+20:50 So, don't underestimate file logistics
+20:51 is my point. And then intent versus
+20:55 state again.
+20:58 All right.
+21:00 Pre and post refresh, again, something I
+21:02 think we've all done. Something we have
+21:04 to do is just part of our everyday
+21:07 network engineering jobs. The goal here,
+21:10 we really wanted to kind of step things
+21:12 up. We wanted to do a cabling check.
+21:15 When the guys are putting the cables
+21:16 back in, did they did they get the the
+21:18 cable in the right port?
+21:20 Did we have the most recent
+21:22 configuration? So this was an
+21:23 organization that makes many changes.
+21:26 And when we came in and said, hey, could
+21:28 we get a like a week freeze so we can
+21:30 pull the current state, you know,
+21:32 configs and stage everything? Are you
+21:34 crazy? No.
+21:37 Okay.
+21:39 So, we didn't have a freeze, so
+21:41 literally we had to get the the freshest
+21:44 config, right? Like right before we shut
+21:46 everything down.
+21:48 And it actually worked out pretty well.
+21:49 But then the other thing we wanted to
+21:51 make sure, we noticed that when first
+21:55 shift came on after we did the refresh,
+21:58 there'd be a lot of issues.
+22:00 And so in addition to doing the cabling
+22:02 check, the port check, we also wanted to
+22:04 see what systems were on the network
+22:06 before we shut everything down and
+22:08 replaced the switch. Did they come back?
+22:11 Right? So we did like these massive ping
+22:13 sweeps and ultimately we either figured
+22:16 out yes, everything is back or no, this
+22:19 thing didn't come back. And it was
+22:20 usually like an old OT device, an old
+22:23 PLC.
+22:25 And we came up with a
+22:26 And so when first shift came on to go to
+22:29 the manager and say, hey, these devices
+22:31 didn't survive the refresh. Some of
+22:33 these older manufacturing devices have
+22:35 really crummy networking stacks and they
+22:38 don't they don't deal well with, you
+22:40 know, the network turning off. And they
+22:41 would go, we say, please go reboot them
+22:44 and they should come up and if they
+22:45 don't come up, you know, we're there.
+22:47 And so those were our goals.
+22:52 This is the first effort that I would
+22:55 say was business impacting.
+22:58 This all took essentially our day one
+23:02 support, our first shift support issues
+23:04 down to nearly zero.
+23:06 It was that it was that effective. And
+23:08 so this is the first time I actually
+23:10 felt like we made a business, you know,
+23:13 business impact. The quality of our work
+23:16 is apparent. They would like kick us
+23:18 loose halfway through the the support
+23:20 window. Yeah, it's all good. You guys
+23:21 can go. That never used to happen
+23:24 before.
+23:26 The solution was project one kind of run
+23:30 at T0, T1, T2 and then a bunch of diffs
+23:35 parsing to JSON so it had kind of a
+23:37 structured data that we could look up
+23:39 quickly.
+23:40 And I finally
+23:42 kind of got my head in the right place
+23:44 and thought about how this was going to
+23:46 be consumed. Yeah, it was a terminal UI.
+23:49 Okay, sorry. Would it have been better
+23:52 in a gooey? Absolutely. But
+23:57 So this was all intent, but it was
+23:59 disguised as observability. And again,
+24:01 there's that tension between real intent
+24:05 and just what's there now.
+24:07 I use the collector. Obviously, it was
+24:10 an orchestrator because it would sit
+24:12 there and it would do pings to see when
+24:14 the devices would come up and then it
+24:15 would dump show commands and it would
+24:17 start this elaborate diff and it would
+24:19 start spitting out reports.
+24:21 And I did think about presentation.
+24:24 I didn't do so well in in other ones and
+24:27 I really didn't look at kind of the
+24:30 system of record for if there was a
+24:33 problem, you know, what did we do with
+24:35 it? That could have been handled much,
+24:38 much better. So you hear a lot of the
+24:40 presentations talk about the value of
+24:41 logging, and I'm just reiterating that.
+24:47 So, if I had to do this project over
+24:50 again, I would have been a lot more
+24:53 deliberate about what my intent was. My
+24:55 intent was not three things. It's one
+24:57 thing. And I and that would have driven
+24:59 everything else. And that is a message I
+25:02 hope AutoCon6 is actually, you know,
+25:04 kind of instilling in you.
+25:06 That the importance of that intent, and
+25:08 that intent needs to be right, it needs
+25:10 to be correct, current, maintained,
+25:12 which is a whole it's not an easy task,
+25:16 but it'll make the rest of it so much
+25:18 easier.
+25:19 I would have provided programmatic
+25:21 access because I know some of the other
+25:23 engineers would have wanted to hit kind
+25:25 of that the pre-post, do spot checks,
+25:28 right? Instead of running the whole
+25:29 monolithic thing. And so that
+25:33 programmatic access would have, I think,
+25:34 saved a lot of time. And then the change
+25:36 in transaction log.
+25:41 It already talked about the poor
+25:42 traceability and logging that really was
+25:45 technical debt as far as I'm concerned.
+25:48 And then the other thing, back to file
+25:50 management, it was just doing local
+25:51 output.
+25:52 And so do not underestimate the time
+25:56 involved in having to take that, upload
+25:59 it somewhere whether people can get to
+26:00 it, and it's final review, put it in the
+26:03 ticket.
+26:03 So again, if you're doing local output
+26:05 in files, just kind of be attentive to
+26:08 that.
+26:09 And for the first time, I started
+26:11 figuring out that tasks needed to be
+26:14 kind of chained together uh for
+26:16 workflow, and now we call that
+26:18 orchestration.
+26:19 This is the one I'm most proud of.
+26:23 This was a user self-service, and I am
+26:25 so happy in the survey that Chris shared
+26:28 with us yesterday and in some of the
+26:30 other presentations, I'm seeing this
+26:33 kind of get kicked up a notch in terms
+26:35 of ways we can use automation to make
+26:38 not just our lives better, but the lives
+26:40 of our users.
+26:41 Give them some self-determination. So we
+26:43 put together this self-service on demand
+26:46 to kind of move that change system.
+26:50 I believe it had all the components.
+26:53 It had a GUI, very, you know, very nice
+26:55 GUI. Um it had authentication,
+26:58 authorization, um logging. It used an
+27:03 observability framework, right? So even
+27:06 the questions were safely done. There
+27:08 was no read, there was no write access.
+27:10 So you're not, you know, you didn't have
+27:13 a thousand people hitting the switches
+27:15 to find out state, none of that.
+27:18 We used a network configuration tool. We
+27:21 gave it a lot of guardrails. If a change
+27:23 was approved and we had a lot of rules
+27:25 for what they could do, it was usually
+27:27 changing the VLAN on a port.
+27:29 That all got done um with full
+27:33 traceability. Our intent system captured
+27:36 those guardrails. It also captured this
+27:39 VLAN should never be touched by the
+27:41 self-service app.
+27:43 Go away. Um we automated the whole
+27:46 change request process. So everything,
+27:49 not just the log of the system itself,
+27:51 but the ticketing all got done
+27:54 automatically uh with full transaction
+27:56 logs.
+27:58 We used everything.
+28:03 We missed nothing.
+28:05 And
+28:07 what I would do over?
+28:09 I'm not sure yet. I would have had the
+28:12 client adopt the self-service system. We
+28:15 piloted it a couple sites.
+28:17 The the local people were thrilled,
+28:20 right?
+28:20 These are manufacturing facilities. They
+28:23 have a vendor coming in. They've got a
+28:24 new system that they're rolling out and
+28:27 they want essentially uh on demand this
+28:31 this interface. I'm going to use it
+28:32 right now. vendor's here. I need it on
+28:34 VLAN X. Normally, they have to log a
+28:38 ticket 24 to 48 hours if they're lucky
+28:41 to get that port changed. They hated
+28:43 that. So this self-service was just, you
+28:46 know, absolutely wonderful. It also came
+28:48 on the heels of a huge segmentation
+28:50 program until before it didn't matter
+28:52 what VLAN you were on. They were they
+28:54 all had kind of the same access, right?
+28:55 It was a pretty flat network. After the
+28:57 segmentation program, you literally, you
+28:59 know, if it was a new camera, the vendor
+29:01 was coming in to install a new camera,
+29:03 it needed to go on the camera VLAN. It
+29:05 could not go anywhere else. And so
+29:09 that part, I guess is my cautionary tale
+29:12 is you can do everything the same with
+29:15 the framework.
+29:16 It's all going to work beautifully, and
+29:18 you still have to figure out how to sell
+29:19 it.
+29:22 So we won't find out what technical debt
+29:24 in the system there was there wasn't and
+29:25 we didn't deploy to enough sites to
+29:27 really make any meaningful, I think,
+29:30 determination on what could we have done
+29:32 better.
+29:33 Um
+29:36 about a year after we we did the demos
+29:39 and the proof of concept at a couple
+29:41 sites, the client did actually do their
+29:43 own
+29:45 uh kind of port self-service. All ours
+29:48 was give us your IP, your Mac, your
+29:50 FQDN. We'll figure out where it is.
+29:52 We'll tell you what port needs to
+29:53 change. We'll tell you, you know, how
+29:55 it's configured now. Uh we'll give you
+29:57 the list of the VLANs that are
+29:58 available. So they couldn't put, you
+30:00 know, a port on a VLAN that maybe wasn't
+30:02 actually on the switch. We made sure the
+30:04 VLANs had spanning tree, all of that. So
+30:07 they actually implemented a self-service
+30:09 solution that was a lot like my project
+30:11 one.
+30:12 [laughter]
+30:13 So this pattern just keeps repeating
+30:16 itself.
+30:18 So now that we have the NaaS framework,
+30:20 those are the things that kind of sit
+30:22 top of mind with me.
+30:24 So what is next for you guys?
+30:27 I'm going to ask you to look at
+30:30 something you've done recently or
+30:32 something that you're thinking about
+30:34 doing or in the midst of doing and look
+30:37 at it through the nav framework.
+30:40 And ask yourself some essential
+30:42 questions while I get to in a moment,
+30:44 but I I also want to kind of ask you to
+30:48 think about scale for you.
+30:50 We use scale very cavalierly, I think.
+30:54 We use scale as a way to say, yeah, this
+30:57 won't work, it won't scale. What does
+30:59 that mean exactly?
+31:01 We're not all hyper scalers, right? And
+31:03 I think we maybe
+31:06 make some decisions without all the
+31:08 information.
+31:10 It's more than one, to be sure.
+31:13 But how much more than one?
+31:16 And that's something that I want you to
+31:18 think about and the next time you say,
+31:20 well, it doesn't scale or does it scale?
+31:22 Maybe try and put a little fidelity into
+31:24 what you mean by that. And it's not a
+31:27 general scale, but scale for you and
+31:29 what you're trying to do in your
+31:30 enterprise or organization. And finally,
+31:33 don't overthink it.
+31:35 We have a bad habit, I think it's in our
+31:36 DNA, this bad habit, right? Of
+31:39 overthinking. I have a mug, I have a tea
+31:41 mug, right? That basically says, wait a
+31:43 minute, let me overthink this.
+31:46 And I am as guilty of it as anyone. The
+31:49 framework,
+31:51 if you leave here
+31:54 with just understanding that the
+31:56 framework should at a minimum have you
+31:58 ask these questions.
+32:01 How are you going to use your how are
+32:02 your users going to access your
+32:04 automation? How are they going to
+32:05 consume it? How are you defining your
+32:08 intent? It's some place that's under
+32:11 revision control, right? That everybody
+32:13 can get to that probably that has an
+32:14 API. That is how we defined intent in
+32:17 the framework. It's not the config on
+32:20 your switch.
+32:22 Marcus King said, every every conference
+32:25 you have like the one golden thing, the
+32:27 one little golden nugget that you take
+32:29 away, you know.
+32:30 Yesterday's golden nugget was I have an
+32:34 RMA. I have to replace the switch. Oh,
+32:36 hey, where is the back of that config?
+32:39 Wrong. [laughter]
+32:41 Get the config from your intent system,
+32:43 right? Your record of intent, um your
+32:46 source of intent, not the backup.
+32:50 How are you How are you going to track
+32:52 your network state over time? Even if
+32:54 your network state over time is like a T
+32:56 zero, you have to think about the time.
+33:00 It's one of the things I don't think
+33:01 we'd spend a lot of enough time talking
+33:03 about is that all of this we have to do
+33:07 over and over and over again, and we
+33:09 don't plan for that enough in my mind.
+33:11 Well, I'll say it this way, I don't.
+33:14 How are you going to collect your
+33:15 network data? How are you going to
+33:17 execute the commands that change your
+33:20 network state? And how are you going to
+33:22 orchestrate those tasks into meaningful,
+33:25 traceable workflows?
+33:29 All right. I know I'm running a bit
+33:30 late. This presentation uh is here on
+33:34 this link if you
+33:35 if you are so inclined. This one is
+33:38 important. This is the NaF framework
+33:40 doc. Take a look at it. Um we have a
+33:43 system of musts, shoulds, and mays.
+33:47 The hope is that we can start using that
+33:49 maybe to help you figure out is this
+33:52 product what I need? Does it adhere to
+33:55 the musts, to the shoulds, to the mays
+33:58 of the NaF framework? Because let's face
+34:00 it, there's tools everywhere and it's
+34:02 almost impossible, right? To make kind
+34:05 of a a deliberate case for one tool over
+34:08 another.
+34:10 Christian, Adele, and Damian's deep dive
+34:13 presentation in Autocon 5, superb.
+34:16 They really, really did a great job of
+34:20 of taking it down a level. Mine is very
+34:22 tactical. Like I said, I'm just trying
+34:24 trying to get the job done, right? They
+34:26 really give you a lot of depth that I
+34:28 haven't. So I strongly recommend that.
+34:30 And then we have something that we're
+34:32 working on, a solution wizard. Um it's
+34:35 basically a way to like walk yourself
+34:37 through and spit out a document.
+34:40 So that one might be interesting. This
+34:41 is very much a work in progress. We're
+34:43 also trying to build use cases out of
+34:45 here. So would love for you to take a
+34:48 look at it and provide feedback. Join
+34:50 the Slack channel. There is a framework
+34:52 Slack channel which I guess I forgot to
+34:55 put the QR code, but you should be able
+34:56 to find it if you're already in Slack.
+35:01 And there's one minute for questions.
+35:14 Yep.
+35:17 >> Quick question, if you don't mind, I
+35:18 will uh uno reverse your own question at
+35:21 you for the previous presenter. In all
+35:23 these do-overs, any nuggets of wisdom on
+35:27 how to what the orchestrator should be?
+35:29 Like I noticed in one of your slides a
+35:30 cron. Great. You know, we have I we have
+35:33 some
+35:33 >> That's not really an orchestrator, but
+35:35 >> Yeah, we have some uh yeah, uh Ansible
+35:38 playbook. So is there any preferred
+35:42 preferably simple way of orchestrating
+35:44 that you've settled on?
+35:45 >> Well, I think most of us will either,
+35:47 when we're starting out, put it in the
+35:50 code. That's what I ultimately wind up
+35:51 doing with the pre-post, right? Um is I
+35:54 kind of did my own thing. And the show
+35:56 commands now have a, hey, this switch
+35:59 was down. So build it in. Not
+36:01 recommended because it doesn't scale
+36:02 very well. Haha, right? [laughter]
+36:05 This is this is more than one, okay?
+36:07 Scale of more than one. Um if I need to
+36:10 do workflow, AW Joseph talked about what
+36:13 he's doing um with AWX. That's a good
+36:15 one. I like Temporal, right? [laughter]
+36:20 >> I was wondering why no one mentioned
+36:21 that yet.
+36:22 >> I'm trying not I'm trying to keep it
+36:24 tool agnostic. Um and if you do want to
+36:26 know kind of tools that we used or that
+36:29 I used for any of this, just, you know,
+36:30 reach out to me afterwards. Um but yes,
+36:33 to answer your question.
+36:35 And I am definitely in your way, so
+36:40 >> Everybody, one more round of applause
+36:41 for Claudia.
+36:43 >> Thank
+36:43 >> you very much.
+36:45 >> Big block.

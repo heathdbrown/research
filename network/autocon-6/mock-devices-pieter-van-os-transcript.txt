@@ -1,0 +1,781 @@
+0:03 [music]
+0:05 Welcome everyone. Um I'm going to talk
+0:07 today about an open source project we
+0:09 built, it was called Mockit. And it
+0:11 started actually very funny. Like
+0:13 sometimes they tell me like the most
+0:15 creative fun project starts when you
+0:17 feel when you're in a different
+0:18 environment and when you're somewhere
+0:20 else. In our case, it actually happened
+0:21 at the beach. So we were in north of
+0:24 Italy with a whole group and we just
+0:26 started a startup and we were struggling
+0:28 like with testing and simulation.
+0:30 And one of the developers said like,
+0:32 hey, isn't a network device just uh
+0:36 yeah, a terminal where you replay
+0:37 commands with a database and a backend?
+0:39 And I was like, yeah, well, yeah,
+0:42 somehow it is.
+0:43 And this is kind of how we uh started
+0:46 with the project Mockit. So, I'm Peter.
+0:49 I'm from the Netherlands. Um we were
+0:51 lucky to flew in on Sunday. Well, most
+0:53 of them couldn't come. We actually
+0:54 managed it. And yeah, the bit of history
+0:57 that I just explained is that like we we
+1:00 needed something to simulate devices for
+1:03 our company.
+1:04 And we decided to make it an open source
+1:06 solution so everyone can benefit from
+1:08 it. And we announced this, I think two
+1:11 years ago, like Mark Coleman from Netbox
+1:13 actually announced it on stage that we
+1:15 we built this tool and we had a bit of
+1:16 traction over time. Uh, but now it's the
+1:19 first time that I'm here, and I can
+1:20 actually show to you like how it evolved
+1:23 over time, what it can do, and also
+1:25 spread the word that you can actually,
+1:27 if you want, use it, contribute to it,
+1:29 and see if it has any added value for
+1:32 your company.
+1:35 So, we started from scratch and we had a
+1:38 bit of a challenge like how are we going
+1:40 to get all the hardware, right? So, if
+1:43 you're in the automation business and
+1:44 you're building scripts and applications
+1:46 for tools, it's always a bit of a
+1:48 question like, "Hey, uh, like if you
+1:51 build a driver and you do it for a
+1:52 project and maybe after that project,
+1:54 um, you never have access to it anymore
+1:57 and the defender decides to update it."
+1:58 Like how can we guarantee that what we
+2:01 build in our scripts and tools keeps
+2:04 working when the vendor doesn't update,
+2:05 for example? Or if you rely in open
+2:08 source, like, how do you know that after
+2:10 an update, for example, of Netmiko or
+2:12 Scrapli, that it actually still works?
+2:15 And since we didn't had access to all
+2:17 those fancy labs and devices, and
+2:19 Containerlab actually was just announced
+2:21 back then, so you had EVE-NG, GNS3, but
+2:24 Containerlab actually was announced the
+2:26 same year that we did MockIT.
+2:28 Um we were like, well, we need
+2:30 something, so we're going to build
+2:31 something ourselves. So this is how
+2:33 MockIT started for us. Like, a simple
+2:36 idea, it's a simulator and we're going
+2:38 to replay commands.
+2:41 So as you can see, it's it's a terminal.
+2:44 So we have an SSH terminal, we do Telnet
+2:47 terminal, uh Netconf, SNMP. And even
+2:50 this week, someone came to me and they
+2:52 were like, hey, can you guys add Syslog?
+2:54 So, I actually added Syslog on top of
+2:56 it, so it can also send out traps
+2:58 automated if you want to test, like, uh,
+3:00 NMS solutions or maybe some kind of
+3:03 pipeline where you want to have the
+3:05 utilization being triggered on an
+3:06 interface to see if your automation
+3:08 reacts on it to re-traffic routes and
+3:10 those kind of things.
+3:12 And yeah, as you can see, what it does
+3:14 is that you log in with SSH, you get a
+3:17 terminal, like in this case the Cisco.
+3:19 You type the command, you get an output.
+3:21 So there is no backplane, there is no
+3:24 deep logic. It's literally a simulator.
+3:28 And how we set it up is as follows. So
+3:30 we reverse engineered the full Netmiko
+3:34 library. So we have 180 drivers in
+3:36 there. And we did it all by hand because
+3:39 AI wasn't really a thing back then. It
+3:41 existed, but it was still mainstream. So
+3:43 actually we spent quite some time
+3:44 initially to build all those drivers.
+3:46 And we place them in kind of a folder
+3:48 structure. So you have a config folder,
+3:50 then you have the driver. In this case,
+3:52 you see HP Comware. Then you have the
+3:54 Netconf part where you can put your
+3:56 simulations for Netconf. Uh there is a
+3:58 script engine and you can put all your
+4:01 template files in there just to replay
+4:04 on the command.
+4:06 And how it looks a little bit, so this
+4:08 is an example of one of the drivers, so
+4:10 you can see how we built. So you have
+4:11 clauses for SSH, you have clauses for
+4:13 Telnet, and basically you uh just define
+4:18 the terminator. So you have the prompt
+4:21 before, for example, the enable mode,
+4:23 after the enable mode.
+4:24 But some vendors are a bit funky, I
+4:27 would say. So you have two times you
+4:29 have to enter a username or you get kind
+4:32 of a animated menu in a CLI where you
+4:35 have to go from zero to nine. Those are
+4:37 a bit tricky. They're they're in there
+4:39 as well, but they're a bit more tricky
+4:40 to build. Actually, the ones that just
+4:42 copied Cisco, those were the best. Those
+4:44 were actually very easy to uh to get in
+4:46 there. And yeah, how it looks is like
+4:48 you have you have template files. You
+4:50 open the template file, you see the
+4:51 output. So that's kind of what what you
+4:53 what I showed before with the terminal.
+4:56 Now,
+4:57 we added a script, a scriptable crud in
+5:01 there. This was my idea initially. So in
+5:03 the driver folder, there was one uh tab
+5:07 that said script. And what you can do in
+5:09 there is actually that we created
+5:11 something that you can create like a
+5:13 database tables, read them, delete them,
+5:16 update them. Think about a VLAN
+5:18 database, like you add a VLAN on the
+5:19 terminal, it's being remembered, you can
+5:21 read it again, you can delete it, you
+5:23 can update it. Kind of what a network
+5:25 device does. And we built in the tools
+5:27 that you can actually script that in it
+5:29 as well. So if you have a very specific
+5:31 use case where you want to see if your
+5:33 automation like insert something and you
+5:36 want to see if it came out correctly the
+5:38 same way, even if you change all your
+5:40 logic, you can actually script in the
+5:42 drivers to do whatever you want.
+5:45 But you don't have to. And here you see
+5:47 an example. So here I connected to a
+5:50 Cisco device, I add a VLAN, and then you
+5:53 see that afterwards actually the VLAN
+5:55 was added.
+5:56 So it's a very simple way of interacting
+5:59 with a database from the terminal
+6:01 directly.
+6:06 And then started to add features. And
+6:09 this was actually the most important
+6:12 thing for us, and I think this can be
+6:13 beneficial for all of you as well. So
+6:16 when we built our discovery solution, I
+6:19 was somewhere in the north of France and
+6:20 my connection was really bad, while my
+6:22 network device was still in the
+6:24 Netherlands. So I connected over it via
+6:26 a VPN and my delay and everything was
+6:29 horrible. And I was like, okay, our
+6:31 software could not handle that. Like it
+6:33 would just time out and if you would
+6:35 change the timeout, since everything was
+6:37 unpredictable,
+6:39 it was a bit annoying. So we
+6:41 we fixed our automation regarding it,
+6:43 but I was like, okay, we need to somehow
+6:45 simulate this. Like how do you simulate
+6:47 busy devices, large volumes, timeouts,
+6:51 uh CPUs that are on 100% so you get some
+6:54 weird behavior when you try to log in.
+6:57 So all those features are actually built
+6:59 in the simulator as well. So with the
+7:01 logging retry, you can define a number
+7:04 and it will just reject you the first
+7:06 couple times and after that number it
+7:08 will allow you in.
+7:09 Um I did this because once on a Juniper
+7:11 device we did a show command, CPU went
+7:14 to 100%. Device was fine, did his thing,
+7:17 no outage, nothing. But for some reason
+7:19 the SSH daemon froze. So we could not
+7:22 connect to it anymore after 30 minutes
+7:25 or something. So I was like, okay, how
+7:26 are we going to do that? So that's why
+7:27 we built this logging retry to simulate
+7:29 like retries and what you can do. Um
+7:32 same with authentication timeouts. Like
+7:34 if your automation is somewhere in the
+7:35 US and you have collectors maybe in
+7:37 Europe or somewhere in the East, and you
+7:40 want to be able to connect to it, you
+7:41 want to simulate like how long it takes
+7:44 before you get your prompt. So you
+7:46 connect to a device, you wait 30
+7:48 seconds, you get your prompt or you get
+7:49 the the whole authentication process.
+7:51 That's what you can simulate with that
+7:53 part. And then there is the command
+7:54 timeout that if you do an show IP route
+7:58 and it's a very long routing table and
+7:59 it takes maybe two minutes to process,
+8:01 for example.
+8:02 All kinds of things you can simulate.
+8:04 And the last one is a bit from recent
+8:06 time that uh well open SSH dropped a
+8:10 couple of ciphers, so it's a bit
+8:11 difficult to connect to very, very old
+8:13 network equipment. So if you don't
+8:15 update your paramiko, then you're okay.
+8:19 So we're like, okay, all that stuff you
+8:21 can actually simulate in here. You can
+8:22 define the ciphers that you'd accept,
+8:24 you should deny, and this way you can
+8:26 see like, hey, how does my automation or
+8:28 software respond on those kind of
+8:30 situations?
+8:32 So how it works is that the full
+8:35 application is containerized. So you
+8:37 have a compose with a ton of variables
+8:39 where you can tweak any kind of network
+8:41 device how you want it to be.
+8:42 And the three from what I just explained
+8:46 are device delay, logging delay, logging
+8:48 retry. The logging delay is the prompt.
+8:51 The device retry is what you see here.
+8:53 So it denies me two times before I get
+8:56 in. And the device delay is what you see
+8:58 now. I I type show IP arp. I have to
+9:01 wait 5 seconds and then I actually get
+9:03 my response.
+9:07 So how does it perform? We uh recently
+9:11 had a customer that was like, hey, can
+9:13 you prove that your software works on
+9:15 20k plus devices?
+9:17 And you can script this. You know,
+9:19 everyone can make a script, can simulate
+9:21 it. I've seen other companies doing
+9:22 stuff in VMware and so on. Uh what we
+9:25 did actually, we asked cloud code to
+9:28 just spin up 20,000 mock devices and
+9:31 then made it a little bit variable with
+9:32 the delays and stuff.
+9:34 So we could actually simulate what it
+9:35 was doing. And then we had Bezel on top
+9:38 of it, great monitoring solution by the
+9:39 way. It's open source as well. And we
+9:41 had Bezel monitoring our server just to
+9:43 see what it did. And it didn't even take
+9:46 10 gigabytes of memory and it took like
+9:48 10% CPU. So you can also test very large
+9:53 deployments just to see like, hey, can
+9:55 my backend handle it? Can my database
+9:57 handle it? Did I do the connections in
+9:59 the threading correctly? Like it
+10:01 supports it and it's very lightweight.
+10:06 And then
+10:07 the next thing came. So we had um like a
+10:11 situation where someone had a routing
+10:13 table with 3 million records and they
+10:16 asked me like uh can you handle that? I
+10:18 was like, well, can try. So we deliver
+10:21 in the open source project a folder
+10:23 that's called tools.
+10:24 And in tools you have a setting file
+10:26 where you can define certain settings
+10:28 like for how many devices why do you
+10:30 want to generate a configuration? Uh how
+10:33 large should the routing table be? How
+10:35 many VRFs do you want, ARP tables? And
+10:37 it will just spill out for you a bunch
+10:40 of configuration files actually with
+10:43 those sets in it. So that you can very
+10:45 easily test also like large volumes like
+10:47 how it goes.
+10:48 Is my process being cleaned correctly as
+10:50 one?
+10:52 And I think I show it here. Yeah. So you
+10:55 see, when you run the tool folder, you
+10:57 see it just creates a bunch of uh yeah,
+11:00 like template files.
+11:02 And in this case, for example, for the
+11:03 show IP route, I think there are like
+11:04 500,000 in it or 400,000 and then it's
+11:08 divided over all the files with the VRFs
+11:11 so you can actually load test it. But
+11:13 you can also do it for for applications.
+11:15 Like if you're about to buy a solution
+11:17 and you want to make sure that the
+11:18 solution can handle your network, every
+11:20 sales guy will tell you they can. But
+11:22 now you can actually you can pen test
+11:24 it. So see it as a spirant for your
+11:25 applications like test the application
+11:28 before you deploy or buy.
+11:32 And then there was AI.
+11:33 This was like after. And we were like,
+11:37 hey, this is great. Like next to that it
+11:39 helped us development quicker. Actually,
+11:41 we could give it some kind of a brain.
+11:43 So all the missing things, everything
+11:45 that we did very statically, we could
+11:47 now do dynamically. So we provide a
+11:50 prompts in the project. And in this
+11:53 case, um when you spin it up, you give
+11:55 it a variable like what kind of device
+11:57 is it? So Cisco iOS. And then it gets
+12:00 the command from what you type on the
+12:02 terminal. And then it puts you through
+12:04 the prompt. And it will then return
+12:07 output based on that vendor actually for
+12:09 you.
+12:10 And we tried it out. Like if you spin up
+12:12 a Linux driver, because we're all sort
+12:13 of Linux in there, and you try to do a
+12:14 show command for Cisco, it will actually
+12:16 tell you this is an unrecognized
+12:17 command. It wasn't that good in the
+12:19 beginning, but it got better over time
+12:21 when the LLMs got smarter.
+12:23 And we actually run this in all our
+12:25 sandbox environments, but I've even see
+12:27 people using it in their workshops here.
+12:29 So there were workshops where they
+12:31 actually for simulation use this project
+12:33 because it's very easy, it's very
+12:34 lightweight, and you can just give
+12:35 people a lab without having to spin up a
+12:39 whole solution that can break if someone
+12:40 types the wrong command.
+12:42 We did the same for SNMP. So SNMP is
+12:45 also fully simulated in there. And it's
+12:47 kind of the same, like we give it a
+12:48 small output, like hey, give me
+12:50 something like this in return. And then
+12:52 the AI, based on your prompt, you can of
+12:54 course change it, um fills it in for the
+12:58 for the vendor where you asked it for.
+13:00 And now the options. So you see for the
+13:03 AI here that um we created an
+13:05 environment variable so you're not
+13:07 accidentally maybe commit your keys, at
+13:09 least I hope.
+13:10 And in there you can enable the AI, but
+13:13 you can also connect it to a local LLM
+13:16 if you want. So if you have LLM Studio
+13:17 running or you have a very small model
+13:20 and you're like, hey, I want to make
+13:21 Mockit smart, but I can do it on a yeah,
+13:23 2 gigabyte model.
+13:25 Um from experience, I find the a bit
+13:28 more expensive models better, but the
+13:31 small models, they do work. They they
+13:32 can they can handle it as well. They
+13:34 just have a little bit less knowledge
+13:35 about network equipment and
+13:37 documentation. Uh but if you if you just
+13:39 use Claude or OpenAI, that also works
+13:42 and it barely costs anything. Like we
+13:43 have it running in our sandbox and I
+13:45 think we pay $10 a month for all the
+13:48 public uses of it and it's it's it's
+13:50 really cheap. But you can also change
+13:52 the prompts in here. So if you say, I
+13:55 want to do another prompt and I don't
+13:56 want to change the source code, you just
+13:58 change the prompt in the configuration
+13:59 here.
+14:00 Um but we also, and that's something we
+14:03 did recently, it can actually store the
+14:05 AI responses now because we had it
+14:07 running in the sandbox and we were kind
+14:09 of paying for nothing because every time
+14:11 people were running the same commands
+14:12 and so on.
+14:13 So actually it stores now the output as
+14:15 well. So the moment you connect AI and
+14:17 the more you use it, it will kind of
+14:19 build a collection for you as well. So
+14:21 it just caches what you use.
+14:24 And I think I'm going to show it here
+14:25 now.
+14:26 So you log in on Cisco
+14:29 and this is cached, so this is quick.
+14:33 So old one, it's uh it is one of the
+14:35 static files we deliver out of the box.
+14:37 But then if you type something that for
+14:38 sure does not exist,
+14:41 it takes a little bit longer.
+14:45 And then you get still get an output.
+14:51 And if I type something fake,
+14:58 it also does it. So it it recognizes now
+15:01 where it is. And and the cool thing is
+15:04 that in the Docker logs, you can
+15:06 actually also see precisely what's
+15:08 happening. So you can monitor a little
+15:10 bit like, hey, what's my mock device
+15:11 doing? You see it's doing an AI call.
+15:14 It's calling the function. Uh but then
+15:16 afterwards, as you see, it stores it as
+15:18 well. So you're building this library of
+15:20 templates uh based on that.
+15:23 And what I personally find really,
+15:25 really impressive is what you see here
+15:27 is that it could even figure out where
+15:31 the command was wrong. And it did not do
+15:33 this in the beginning. In the beginning,
+15:34 it was always saying from the first
+15:35 line, it's it's a wrong command. But now
+15:38 it even starts at the B. And I was like,
+15:40 wow, it's really AI is really getting
+15:42 better. It's really cool.
+15:44 And something I didn't mention.
+15:47 Um before when we didn't have the AI, we
+15:50 needed commands. It's not that we have
+15:51 been typing them and putting them in
+15:53 there. Network to code actually has a
+15:56 text of a zam database.
+15:59 And in that database, they have a test
+16:00 folder. So every template that the
+16:02 community submits to network to code, it
+16:05 needs to be submitted with a test, with
+16:07 a valid command output and it's normally
+16:10 normalized.
+16:11 So what we did is we took initially all
+16:13 those test outputs. So we had a little
+16:16 bit of content for all the different
+16:18 drivers and vendors and commands. So
+16:20 that's how we initially started it.
+16:23 And then what about a honeypot? And this
+16:26 was a funny one. Like a couple weeks
+16:28 ago, we were we're doing a project at a
+16:31 bank and the solution architect asked me
+16:33 something I had never thought of before.
+16:36 He was like, your automation guys, you
+16:39 all use like service accounts, username,
+16:41 passwords.
+16:42 If I would spin up a fake device, can I
+16:45 just steal all the credentials from all
+16:46 the automation tools running in the
+16:48 network? I was like, uh potentially,
+16:51 yeah.
+16:52 And I was like, hey, actually we have
+16:54 this simulator where we can simulate 180
+16:56 vendors. Why don't I just add it in
+16:58 there just for fun? Like see let's see
+17:00 how it do what it does. Let's see how we
+17:02 can use it. So we we build in a honeypot
+17:05 mode and you can you can set it as a
+17:07 variable and then you can parse in the
+17:09 volumes as well where you want the logs
+17:11 to be stored.
+17:12 Because what it's doing, it's it's
+17:14 taking the source IP that comes in and
+17:17 it's just recording the credentials you
+17:19 come in with. I think we're going to
+17:20 create an option that you can actually
+17:22 hide the credentials because if this is
+17:23 something you would like to use in
+17:24 production, you maybe don't want to have
+17:26 got some kind of hack tool in there that
+17:27 you can just collect all the
+17:29 credentials.
+17:30 Um but it's actually very useful because
+17:33 you can see or you can discover your
+17:36 shadow IT. So imagine like one of your
+17:39 colleagues gets fired over the weekend
+17:41 and no one knows on Monday anymore what
+17:44 did he build, what's running where,
+17:46 which servers are running which tools,
+17:47 like their scripts all over the place.
+17:49 If you put this honeypot in your
+17:51 network, it will respond like a real
+17:52 device. It will respond to the commands,
+17:54 but you can see based on the source IPs
+17:57 and the dates like which servers
+18:00 did connect to it actually.
+18:02 So instead of doing being a honeypot, it
+18:04 actually I figured out it can actually
+18:05 be a very useful tool for everyone just
+18:07 to build in some kind of monitoring
+18:09 like, hey, who's connecting to my
+18:10 network? What are they doing?
+18:12 And you can you can just track it. Like
+18:14 you see here in the example, like you
+18:15 see the username that came in, you see
+18:17 the commands they typed. Um
+18:21 I think I have the example here. So what
+18:24 is different about the honeypot mode is
+18:25 that it accepts every credentials you
+18:27 type. So it doesn't matter what
+18:29 username, what password I type, it will
+18:30 just let it in.
+18:32 And then everything you start typing is
+18:35 being recorded in those log files and
+18:37 then recreated every day based on the
+18:39 source IP.
+18:53 So here in the execution logs, you see
+18:55 now what happened and what's being
+18:56 tracked, including the username and
+18:58 passwords and everything.
+19:08 And all the outputs. We don't store the
+19:10 outputs yet. Maybe that's something
+19:11 we'll do as well.
+19:16 And this is the result.
+19:18 So you have a date, you have a IP. I
+19:22 have the commands and the credentials
+19:24 they used.
+19:27 How to set this up after today? So I
+19:29 explained how we use it. I explained how
+19:31 it's built, how you can develop on it
+19:33 yourself if you like. Uh but I thought
+19:35 it was maybe nice to actually show you
+19:37 like how you can spin this up after
+19:39 today or if you get Monday to work,
+19:40 you're like, hey, I want to give this a
+19:42 try.
+19:42 Like how does it work? So it's fully
+19:45 containerized. So you can use Docker,
+19:48 Podman, Kubernetes, OpenShift, whatever
+19:50 you have. The only thing you need to do
+19:52 is you need to clone the Git project.
+19:54 And inside the Git project, you have a
+19:56 couple compose files which contain the
+19:58 settings of how to spin this up spin up
+20:00 the container. And you can make your own
+20:02 configurations, spin it up and have fun
+20:05 with it.
+20:08 There are two tools that make your life
+20:09 a little bit easier if you never worked
+20:11 with Docker or Podman before. If you say
+20:13 like, well, I don't really know
+20:14 containers, I can recommend personally
+20:16 Docker Desktop. It's really like user
+20:19 friendly if you never did this before.
+20:21 It's what I made the screenshots from.
+20:22 Like you see what's happening. You can
+20:24 even go in the volume. You can browse
+20:26 the folders. You can do everything. And
+20:29 it looks a bit a little bit like this.
+20:31 So you spin up the application and you
+20:33 can just you get a bit of vision of
+20:35 what's there. And it runs on everything.
+20:36 You can do it on Mac. You can do it on
+20:38 uh Windows, Linux.
+20:42 Where can you get the Git project? Um
+20:44 it's stored on GitLab.
+20:46 It's also we have a reference on our
+20:48 website toward it, including some videos
+20:50 like how we use it and what the use
+20:52 cases are. Um one of those two brings
+20:55 you to the project. You can Google it as
+20:56 well. I think it will give it.
+21:00 And yeah, I think you guys know Git, but
+21:02 I I added it. Uh you you can clone it on
+21:05 the right. You can just uh say well,
+21:07 download the project.
+21:09 When it downloads the project, you get
+21:11 it here. You can load it to something
+21:12 like Visual Code. You can define the
+21:14 environment variables like your
+21:16 username, password, the driver you want
+21:17 to use. Um
+21:20 all the other settings are also
+21:22 explained in the readme file.
+21:24 And then the only thing you have to do
+21:25 is docker compose up or if you have VS
+21:27 code with the Docker extension, you can
+21:29 just do a right mouse button on the
+21:31 driver that you want to spin up.
+21:33 So you can simulate firewalls and or
+21:35 even multiple at the same time if you
+21:36 like. Just yeah, run up and you got it.
+21:39 And then afterwards, you connect to it
+21:41 and you have a you have a connection to
+21:42 a simulated device.
+21:47 As you see here. Just keep in mind if
+21:49 you do the honeypot, those credentials
+21:52 don't do anything. They're just there
+21:54 for fun.
+21:56 Um
+21:57 that was it of how you
+22:00 of how we use this to test and simulate
+22:02 our devices.
+22:04 Does anyone have a question about this?
+22:07 >> Any questions for Peter? Oh, I see one.
+22:10 >> I have a question about how you define
+22:11 the outputs of the commands. It looked
+22:13 like for your show IP ARP outputs, it
+22:15 felt like they were statically defined
+22:17 files, but then you did a little bit of
+22:18 a demo where it looked like you
+22:19 dynamically added a VLAN and the output
+22:21 changed.
+22:22 >> Yeah.
+22:23 >> So do you support both? And for what
+22:24 kind of things do support that dynamic
+22:26 configuration versus just a static file?
+22:29 >> Yeah, so so initially we only did the
+22:31 static files and then we added the
+22:33 scripting engine on top of it because we
+22:35 thought it could be fun if people could
+22:36 script their own logic in a driver.
+22:39 Uh so that example with the VLAN, that
+22:41 was a scripted example, which you also
+22:43 see on the GitLab actually. It's in the
+22:45 Cisco IOS driver. You will see there the
+22:47 example of how you can add, delete uh a
+22:50 VLAN.
+22:51 But you can use it for anything. If if
+22:52 you have automated uh tools to maybe
+22:55 create a user or do a password change
+22:57 and you want in some kind of CI CD
+22:59 pipeline test like, hey, does my does it
+23:02 work?
+23:03 Um you can actually then configure that
+23:06 in the script engine.
+23:06 >> Yeah, so it's some kind of plugin
+23:08 capability where we can create our own
+23:10 custom scripts to emulate whatever
+23:12 commands we want, it sounds like.
+23:14 Awesome.
+23:14 >> Yeah.
+23:16 >> All right, maybe I missed this, but it
+23:17 seems like you just kind of mock uh one
+23:20 device per container. Is that kind of
+23:22 the right idea?
+23:23 >> Yeah.
+23:24 >> Okay. I didn't know if maybe you had any
+23:26 visionary for like like this almost
+23:28 seems like a good replacement for maybe
+23:29 Containerlab because like for me, this
+23:31 seems like a good opportunity to like
+23:33 kind of benchmark some automation tools
+23:34 if we're looking for that, if it's
+23:36 something possible. So I don't know if
+23:37 that's something you guys consider to be
+23:39 like, you know, hey, I want to spit up,
+23:42 you know, 200 of these, you know, and
+23:44 just kind of be able to use that. Is
+23:45 that something you ever considered?
+23:47 >> Yeah, so
+23:48 I think yeah, you missed that thing that
+23:50 part. So we we did it we did it
+23:51 ourselves with 20,000 devices because
+23:54 what you can do is you can spin up one
+23:55 container, but you can actually give it
+23:57 multiple IPs if you want. So this way
+23:59 with one container, you can still
+24:00 simulate like 100 Ciscos if you like.
+24:02 The only thing is what we don't do is we
+24:04 don't have a backplane. So we are
+24:07 looking into it. So the first thing
+24:09 we're going to add now soon is file
+24:10 storage because we want to start uh
+24:13 testing our OS upgrade scripts to see if
+24:15 the file transfer worked, if the upgrade
+24:17 worked, and so on. So it will get a file
+24:19 service and it will get storage. I
+24:22 talked to someone here on the event that
+24:23 told me that there are kind of solutions
+24:26 that we can give it a backplane, but
+24:27 then it goes 10 megabytes per one to one
+24:30 gigabyte, you said, probably per
+24:32 container. Um so we have the idea to do
+24:35 it over time because as as we said in
+24:37 the beginning about this beach story, um
+24:40 like our developer said, like what is a
+24:41 network device? And it's a terminal with
+24:44 with like a database and logic behind
+24:46 it. You you can easily build it yourself
+24:48 in Linux, I think. Like there are
+24:49 libraries for OSPF and everything. So
+24:52 you just need to build the logic that
+24:54 the terminal understands what to
+24:56 configure and what to take out.
+24:58 So when time comes there, I think we'll
+24:59 evolve it. But it's open source. So if
+25:01 there is someone here that says like,
+25:03 hey, I can do that, it sounds like fun,
+25:04 please contribute and uh yeah, maybe
+25:07 we'll import it as well or integrate it
+25:09 as well.
+25:10 >> Have you considered adding support for
+25:12 Netconf, for Restconf, gNMI?
+25:14 >> Netconf is in there. Netconf is in
+25:16 there. Yeah. Uh the other one's not yet,
+25:18 no. But I I think it's not so difficult
+25:20 anymore nowadays, especially with AI,
+25:22 because the syslog thing we could add
+25:24 over a day.
+25:25 Or in the past, when we would do this
+25:26 manually, it would cost us sometimes a
+25:28 week to implement it like properly. And
+25:32 um so yeah, why not? And I I think it's
+25:36 what maybe cool to say as well is that
+25:37 um we use this as well to test Netmiko.
+25:42 So every time Netmiko does an update, we
+25:44 want to be 100% sure that none of our
+25:46 stuff breaks or none of our vendor back
+25:48 because the community submits updates to
+25:50 vendors. But also Kirk can't test
+25:53 everything. He can't know if the change
+25:54 to the Palo Alto will actually break
+25:55 things. Like the things he can test, he
+25:55 can test. And if you provide proof, he
+25:56 he accepts it. Well, we wanted to be
+25:57 sure that uh it doesn't crash on our
+25:57 side.
+26:07 So every time when Netmiko, for example,
+26:09 has an update, we just spin up 180
+26:12 containers and we just test the whole
+26:13 thing as well to see like, hey, did it
+26:15 break? Yes or no? Or did they change
+26:17 something? We need to know.
+26:20 >> Uh what about like API, like working
+26:22 with Palo API and maybe you have like a
+26:25 external vendor that doesn't give you
+26:27 like a test bed or something?
+26:29 >> Yeah, that's a very
+26:30 >> question, Justin. Uh
+26:33 I didn't mention that, but we actually
+26:34 added that recently. So we recently
+26:37 added API support.
+26:40 I still have to test it, but the team
+26:42 told me it works and they they they use
+26:44 it in the in the lab now. So we added
+26:46 support for Meraki, Aruba, Next Central,
+26:50 so Aruba Central and Next Central, Unifi
+26:53 API, Unifi Cloud, and Juniper Mist.
+26:57 And it does also the whole pagination.
+26:59 That's that's the difficult part with
+27:01 API, like every vendor implements the
+27:03 authentication authentication and the
+27:05 pagination in a different way. It's kind
+27:07 of what it simulates. And then you can
+27:09 drop in the output files there so that
+27:11 you can simulate your own Meraki um
+27:15 yeah, environment if you like. You just
+27:17 need to download the JSON files, put
+27:18 them in there, and uh you get the
+27:22 >> Just wondered if there's any way to do
+27:23 sanitize configs or how your users uh
+27:26 take their prod stuff if they want to
+27:27 test it, but they just want to make sure
+27:29 that uh they can share the results with
+27:31 outside people that might not have
+27:32 clearances or something like that.
+27:34 Are there other libraries you can do use
+27:35 to sanitize configs before you bring
+27:37 them in?
+27:39 >> So when we uh commit um more content, we
+27:45 of course sanitize it before we do it.
+27:48 I know there are libraries out there
+27:49 where you can sanitize with. Uh
+27:53 I don't know the name actually, but
+27:54 there are libraries. If you if you
+27:55 Google there are sanitizing libraries
+27:57 where you can change Mac addresses, IP
+27:59 addresses, like all the sensitive
+28:00 information if you like.
+28:02 What I do a lot of times, I just let AI
+28:04 do it to be honest. I just give it a
+28:05 config and I say, can you remove all the
+28:07 sensitive stuff? And then I check and
+28:09 then I commit. That's the most easy way
+28:11 uh today.

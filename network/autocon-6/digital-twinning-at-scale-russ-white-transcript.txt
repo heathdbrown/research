@@ -1,0 +1,1635 @@
+0:03 [music]
+0:05 Thanks everyone. So uh this talk is
+0:08 called Digital Twinning at Scale. I've
+0:09 been changing the slides up until about
+0:11 15 minutes ago. It's the normal thing
+0:14 for me. It's like whatever.
+0:16 Um so I really started this out with an
+0:19 experiment and a challenge from Wim
+0:21 Hendrix, if he's around here someplace,
+0:23 um about how big of a topology could I
+0:26 build in a small the smallest or a a
+0:31 kind of a standard size device.
+0:34 And that's really kind of where this
+0:35 started, but it evolved into a whole set
+0:39 of thoughts around what is digital
+0:41 twinning really? How can I do it really
+0:44 well? Or what what do I mean when I talk
+0:47 about this? And and like what are the
+0:49 tools and techniques that I can use to
+0:52 think about or how do I think about this
+0:53 in a way that helps me to understand
+0:57 what what my goals are and what I'm
+0:59 trying to get done here and what are
+1:01 kind of the ways that I can get those
+1:02 things done.
+1:04 Oh, maybe this isn't
+1:07 happy. That's okay. I don't really care.
+1:10 So my agenda
+1:13 is kind of just doing a reality check on
+1:16 what digital twinning is and what we
+1:18 mean when we say those things.
+1:20 And then I'm going to move into a bit of
+1:23 an example. Now, if you were here on
+1:26 Tuesday, um I did a workshop where I
+1:28 actually walked through this example and
+1:30 I have been playing with this for some
+1:32 time because I have a lot of curiosity
+1:35 around these questions of how big can I
+1:37 get in a small space or a small
+1:40 processor and stuff like that. So we
+1:42 walked through that and actually built
+1:44 it using Clad code, actually built a a
+1:46 200 router topology in a butterfly
+1:49 topology using Clad code and played with
+1:51 it and stuff like that. So that is kind
+1:54 of that part. And then I'm going to do
+1:56 like a recap of going back and thinking
+1:58 through some of lessons that I learned
+2:01 by doing that work. And again, as
+2:06 always, if you have questions or
+2:09 whatever, please come to the mic. I
+2:10 think I can see them okay and, you know,
+2:12 you can just scream if if I don't see
+2:14 you or whatever. That's fine. Um
+2:18 All right. So if I were to talk about
+2:20 digital twinning, the the definition I
+2:22 most often hear of a digital twin and
+2:25 the people thing I hear people say they
+2:26 want to do is to build an exact virtual
+2:30 replica of my network in a virtual
+2:33 space.
+2:34 And the first thing I'm here to tell you
+2:36 is get real.
+2:38 Um
+2:41 You can't and honestly, you probably
+2:43 don't want to.
+2:45 So let's start with this. You cannot
+2:47 replicate accurate data plane
+2:49 performance. You cannot replicate policy
+2:53 on the data plane. That's a good thing,
+2:55 but you're never going to get accurate
+2:57 data plane performance out of a virtual
+3:00 environment. It's just impossible
+3:02 because you have multiple in a real
+3:04 network, you have multiple hardware
+3:06 switching devices that are switching
+3:07 things. This should really be obvious. I
+3:09 shouldn't have to say this, but this is
+3:11 some people think I'm going to figure
+3:13 out what my latency is going to be
+3:14 across my data center fabric by
+3:16 emulating my data center fabric.
+3:17 No, you're actually not going to. Um
+3:20 accurate control plane performance. So I
+3:22 always like to say that I can get orders
+3:24 of magnitude. I can understand in this
+3:27 particular topology
+3:30 how making this change is going to
+3:32 improve or not improve the convergence
+3:35 time of this particular routing protocol
+3:38 or this particular control plane,
+3:40 whether it's whether you're using some
+3:42 sort of a controller or just a straight
+3:44 distributed routing protocol.
+3:45 You're going to get some rough orders of
+3:47 magnitude out of this and you're going
+3:49 to understand will this actually work?
+3:51 Can you get actual numbers? Can you
+3:53 actually know what your SPF run time is
+3:55 going to be if you're deploying IS to IS
+3:57 on a data center fabric? No, you're not
+3:59 going to get there. But you are going to
+4:01 get some order of magnitude
+4:03 understanding of not only what it looks
+4:06 like, but how to improve it. Another
+4:09 thing that I often point out that people
+4:11 don't think about when they're doing
+4:12 digital twinning is that um good luck
+4:16 with trying to make it come up the same
+4:19 way your real life network comes up.
+4:21 Because your real life network was built
+4:23 over years, it accreted things, you
+4:25 agglutinated things, things happened,
+4:27 you changed things. You're not going to
+4:30 bring your digital twin up or your
+4:33 whatever you want to call it up in
+4:35 exactly the order and exactly the same
+4:38 way.
+4:39 Not only will you not be able to, but
+4:41 you won't be able to because you're not
+4:42 going to get the box to support it.
+4:45 You're not going to boot 500 routers on
+4:49 a four processor or an eight processor,
+4:52 a virtual processor droplet or on a
+4:55 virtual uh Linux box, an Ubuntu box or
+4:58 something, all at the same time with
+5:00 routing and IP and all the links coming
+5:02 up. It's just not going to happen.
+5:04 You're going to crash the box. So you
+5:06 never you you need to think in terms of
+5:09 order of operation in how I build this
+5:12 virtual twin or this virtual network in
+5:15 a way that's going to make it work and
+5:17 converge so I can get real information
+5:20 off of it rather than trying to
+5:22 replicate what you've done in the real
+5:24 world.
+5:26 You're not going to be able to replicate
+5:27 every single device in the in in the
+5:28 network. Someone asked me a couple of
+5:30 days ago, so what about firewalls? Can
+5:32 you get virtual images for firewalls?
+5:34 Well, some you can. But then I would
+5:36 have to ask like, why would you do that
+5:37 at scale?
+5:39 Why would you want to deploy 500
+5:41 firewalls in your in your digital twin?
+5:45 And you know, we'll we'll talk more
+5:46 about breaking things down. Every single
+5:48 configuration in the network, you're
+5:50 probably not going to get all that
+5:51 stuff. So these are kind of limitations
+5:54 that we start with in the way we think
+5:57 about building this stuff. Now, another
+5:59 reality check here is going to be be
+6:02 that digital twins are not new.
+6:05 We're this like it's all branding new
+6:07 technology that nobody's ever heard of
+6:09 before. Nobody's ever done this. Look,
+6:12 when I was in Cisco TAC, and this is
+6:14 like I'm old, okay? So it's been many
+6:16 years since I've been in Cisco TAC. Um
+6:20 But when I was in Cisco TAC, I had 20
+6:23 something routers in a rack in the lab
+6:26 that I used to emulate customer
+6:28 networks. Now, they weren't virtual, but
+6:30 I also had various route generators.
+6:34 There was a route generator built into
+6:35 classic IOS for many years that you
+6:37 could run if you knew the right
+6:39 passwords and you knew how to get into
+6:40 the thing. You could build virtual
+6:42 topologies and you could actually throw
+6:45 uh link state databases and routes at at
+6:49 a particular topology if you wanted to
+6:51 to emulate other parts of the topology
+6:53 that didn't exist.
+6:54 CPOC and Denise Fishburn and those
+6:57 people down in CPOC were doing this for
+6:59 years, building virtual networks,
+7:00 virtual copies of people's networks,
+7:02 pulling their configurations, getting
+7:04 the sections done.
+7:05 This is not new. We've been doing this
+7:06 for years. We've been building these
+7:08 kinds of concepts for very long years.
+7:10 What has changed? And by the way, I can
+7:13 even go back. When I was at LinkedIn, we
+7:15 built a copy of one of our data centers
+7:18 in a cloud environment.
+7:21 All 2300 routers in a in a five stage
+7:24 butterfly. We built the entire topology.
+7:27 It was all hand scripted because this is
+7:29 all pre LLMs, AI, if you want to call it
+7:33 AI, but anyway, LLMs and um inference
+7:36 engines and stuff like that. So this was
+7:37 all built by hand and we actually built
+7:40 this so we could understand IS-IS
+7:41 convergence in that data center
+7:43 environment and how we could modify and
+7:46 mess with BGP and IS-IS convergence in
+7:48 that environment. So these are not new
+7:49 things is all I'm saying. What is new is
+7:52 our increasing ability to produce more
+7:56 realistic networks
+7:58 um in virtual environments. The virtual
+8:00 environments have gotten lighter weight.
+8:02 Containerlab was a revelation for me
+8:05 versus GNS, right? Like the the amount
+8:09 of work you can do, the number of boxes
+8:11 you can bring up in a containerized
+8:14 environment, it's so much larger than
+8:16 anything else. So but that is what's
+8:18 kind of new. But nonetheless, don't
+8:20 think that just because I have these new
+8:23 containerized environments and I can
+8:24 build big things, I'm going to be able
+8:26 to build a 10,000 router network or
+8:28 whatever it is in my local stuff.
+8:31 Now, the other thing that we have to
+8:32 face as a reality is I told you we did
+8:35 this at LinkedIn. We had 10 racks of
+8:38 servers doing this, right? We had
+8:41 resources. We could just throw resources
+8:43 at the problem. If your resource is a
+8:46 data center and you have all sorts of
+8:48 stuff that you can do with it, then you
+8:50 can emulate a lot more to some extent.
+8:53 Now, particularly with like Containerlab
+8:55 and Ivan stuff and everything else, you
+8:56 can use Kubernetes and Rails and you can
+8:59 actually modify and bring things
+9:01 together and and merge, use
+9:02 orchestration layers to build these
+9:04 things. But in my life, that is my
+9:07 service server rack on the bottom. Now,
+9:10 the little the little that's two
+9:11 Synology boxes and a printer, believe it
+9:13 or not, a label printer and my and one
+9:16 of my two Klipsch speakers that sits in
+9:18 my office connected to my turntable.
+9:20 And um
+9:22 there's a little AMD Ryzen box sitting
+9:25 there. It's a mini forum and then a
+9:27 little Intel Nuke sitting on the end.
+9:29 And that Intel Nuke is actually my
+9:30 daughter's. That's not mine. That's
+9:32 that's actually her that's actually her
+9:34 server. Um my serve my only real server
+9:37 is that that um M that M1 that mini form
+9:41 sitting right there, which is being
+9:43 replaced this next week. But that's
+9:45 pretty much what I have to work with.
+9:47 Unless I want to go find go pay hundreds
+9:49 of thousands of dollars or 10 whatever
+9:51 it is to build a cloud instance that has
+9:53 all this stuff in it. That's pretty much
+9:55 what I'm working with. And so, you know,
+9:58 that's a pretty big machine. It's a 96
+10:00 gig machine. It's not, you know, teensy
+10:02 tiny. And it's a 16 core or whatever. So
+10:05 it'll actually do more than what I was
+10:06 working with on Tuesday in the droplets,
+10:08 but it's still I'm restricted, right? I
+10:11 don't have huge amounts of hardware that
+10:13 I can throw at this. And I think this is
+10:14 probably true for most network
+10:16 engineers, is they're not going to go
+10:17 out and spend $1,000 a month on some
+10:21 huge amount of compute um to get
+10:24 themselves to where they can build these
+10:26 things.
+10:28 So like many other things in net in
+10:30 network engineering and engineering in
+10:32 general, we need to really think
+10:34 through, understand, face and work with
+10:36 the tradeoffs that we face intentionally
+10:39 and directly.
+10:40 We don't want to just like ignore the
+10:43 tradeoffs. I've been talking with a few
+10:45 people, a few large organizations over
+10:48 the last couple of weeks, and
+10:50 essentially when I listen to what
+10:51 they're asking me to try to build for
+10:53 them, what they're saying is please
+10:55 suspend the laws of physics
+10:59 and give me what I want.
+11:01 Yes, well, I'm not in charge of the laws
+11:05 of physics. So my answer is going to be
+11:09 invariably, no, I can't do that for you.
+11:12 Sorry, Dave. I will not close the door.
+11:15 Anyway.
+11:18 So part of this session is just to think
+11:20 through some of what those are what
+11:21 those what those are going to be just
+11:24 based on like my experience of working
+11:26 with this over the last six months to a
+11:28 year and actually going way back in
+11:30 time, okay?
+11:31 So I'm going to use one specific
+11:33 example, which is the same example I
+11:34 used on Tuesday, and I'm going to think
+11:37 through some of the tradeoffs I had to
+11:41 make in building that and what they mean
+11:44 if I'm going to build something in the
+11:45 real world. This is not a real world
+11:48 example. Calm down. It's not a real
+11:50 world example because
+11:53 um I'm just trying to understand the
+11:55 process.
+11:57 And this is kind of a a way for me to
+11:59 get my arms around the process and
+12:00 understand what I need to look for and
+12:03 what I'm going to do, okay?
+12:07 So what kind of tradeoffs are we trying
+12:08 to what kind of tradeoffs do we need to
+12:10 face? And the first thing you need to
+12:12 answer is what question am I actually
+12:15 trying to answer? Okay?
+12:18 Most of the time when I hear people talk
+12:19 about digital twins, their first thing
+12:21 is, I want to be able to emulate my
+12:24 network in the virtual space. Okay? What
+12:27 questions would you like to answer by
+12:28 doing that? Well, the question I'm
+12:31 trying to answer is I would like to
+12:33 emulate my network in a virtual space.
+12:35 No, what are you trying to accomplish? I
+12:38 am trying to emulate my network. This
+12:40 goes on for hours and you're like, no,
+12:43 like what are you trying to get done?
+12:47 Okay? Oh, I want to do what if
+12:49 scenarios. Awesome.
+12:51 What kind of what if scenarios are you
+12:54 trying to accomplish, right? Like are
+12:57 you trying to change your SPF runtimes?
+13:00 Are you trying to change your BGP
+13:02 configuration? Are you trying to do what
+13:04 ifs against your data plane policy? What
+13:07 what if thing are you trying to do here?
+13:10 And it seems like there's this
+13:11 fascination with just building these
+13:13 things just for building these things.
+13:15 All right. So here's my example slide.
+13:18 By the way, all these pictures of
+13:19 trains, if you ever come to Tennessee,
+13:21 you go to Chattanooga, there's a thing
+13:22 called the TVRR, Tennessee Valley
+13:24 Railroad, and I love going to TVRR and
+13:27 we go on train rides all the time there
+13:28 and stuff. So all these pictures are
+13:30 from mostly, some of them aren't, but
+13:32 some of them, most of them are from
+13:34 TVRR, in case you're wondering.
+13:37 All right.
+13:39 So the first thing I want to say is, is
+13:40 you got to narrow the goal. And I'm
+13:42 going to hit this in the recap, but way
+13:45 at the end, I'm going to repeat myself.
+13:47 But the fact is you're not going to
+13:49 build a single digital twin that does
+13:50 everything.
+13:51 You're going to have to break the
+13:52 problem down into multiple pieces and
+13:54 have multiple digital twins.
+13:57 Okay? That's the way it's actually going
+13:58 to be in the real world. Now,
+14:00 eventually, you might be able to find an
+14:02 orchestration system that orchestrates
+14:04 all of those digital twins and makes it
+14:06 where you can see a lot of things, but
+14:07 you're going to have to narrow your
+14:08 problem space.
+14:10 So a couple of ways you can narrow your
+14:11 your problem space are number one,
+14:12 topologically. You can say, all right, I
+14:15 really want to emulate all of my pops if
+14:18 I'm a provider. I just really want to
+14:20 emulate my my my core network. I just
+14:24 want to emulate my data center, one of
+14:26 my data centers. And if all my data
+14:27 center designs are different, I can only
+14:29 do one at a time, right? So I need to
+14:32 narrow my focus in that way.
+14:36 Now, another way I can narrow my focus
+14:40 is I can say these are the basic
+14:42 elements that make a network work. I
+14:44 have a control plane, I have a data
+14:46 plane, I have network management. I'm
+14:47 guessing Jason's in here someplace.
+14:49 He'll be happy I said that. I have
+14:51 network management. I can emulate those
+14:54 three things. I can emulate those things
+14:57 separately and I can think about those
+14:59 things as three separate problems. Do
+15:01 they interact? Yes. There are
+15:02 interaction surfaces between those three
+15:04 things, but I'm never going to be able
+15:07 to realistically implement something
+15:09 that pushes all those things into a
+15:11 single virtual network. So I might as
+15:13 well accept up front that I need to do.
+15:16 Now, here are some other trade-offs that
+15:17 people don't often think about. First of
+15:20 all, if I'm emulating my control plane
+15:25 instead of my forwarding plane, do I
+15:26 need the whole router?
+15:28 No, I don't need the forwarding plane. I
+15:31 can use a containerized routing stack.
+15:34 All right? I could go even further and
+15:37 say, okay, if I'm just trying to
+15:39 understand how to make BGP converge more
+15:41 quickly, do I actually need to use the
+15:43 routing stack that's in my network?
+15:45 Right? I can start breaking these things
+15:47 down and thinking through what is my
+15:50 goal and what set of trade-offs am I
+15:52 willing to accept to meet that goal in
+15:56 the resource set that I own?
+15:59 And that's really where I think we get
+16:01 stuck in our thinking is we're like,
+16:02 okay, no, I can't emulate a thousand
+16:05 Juniper routers full stack including the
+16:08 forwarding plane on my box or in this
+16:10 droplet or whatever I'm using, this
+16:12 particular virtual machine. So therefore
+16:14 I'm just not going to do it. Like that's
+16:16 to me is not really the answer. The
+16:18 right answer is go back, narrow my
+16:20 goals, figure out what I'm trying to get
+16:22 done and figure out how to solve that
+16:24 particular problem.
+16:27 So for me personally, I mostly find that
+16:29 using something like FR routing or bird
+16:31 works fine because I'm just trying to
+16:33 understand protocol level stuff within a
+16:35 large scale environment. Now, I will
+16:37 give you fair warning, it may be that
+16:39 Cisco's implementation of BGP converges
+16:42 different than FR routing. In fact, I
+16:43 can guarantee you it does. But at some
+16:46 level, I have to make some trade-offs
+16:48 and figure out what it is I want to do.
+16:50 So for my particular example, I used FR
+16:51 routing, of course, mostly what I work
+16:53 with anyway, so it was just a natural
+16:55 thing for me. But I'll say that in
+16:57 general, even if you're using Cisco,
+16:59 Juniper, Arista, Nokia, whatever the
+17:03 routing stack is, find the containerized
+17:06 version.
+17:07 Grab the containerized version that
+17:09 strips it down to the routing stack. If
+17:11 you're doing if you're doing control
+17:13 plane work, strip it down to that. If
+17:15 you're doing data plane work, I would
+17:17 assume that I want the full stack of the
+17:19 router, but I don't want as many of them
+17:22 because I can actually trace through my
+17:24 network. If I'm running a a five stage
+17:26 butterfly or I'm running a nine stage
+17:28 butterfly or whatever it is, I can say,
+17:30 you know what? I don't need all 1,000
+17:33 paths between these two hosts to emulate
+17:35 the data plane.
+17:37 I need 15 parallel paths or 16 parallel
+17:39 paths. I can break the problem down in a
+17:41 different way and solve the problem in a
+17:44 different way. So what I'm showing here
+17:45 on this slide is I'm using FR routing
+17:47 for the example that I built on Tuesday
+17:49 and I've been working with.
+17:51 And
+17:53 I actually went so far as to cut off
+17:55 demons
+17:56 in the stack to make the scale better,
+17:58 to make it scale better. Um I don't
+18:00 necessarily need OSPF or RIP D if I'm
+18:04 using IS to IS, right? I can just cut
+18:07 those off. Goodbye. Gone. Um now, some
+18:11 stacks allow you to do this. CRPD does
+18:13 not. Um which is Juniper's, you know,
+18:15 various stacks allow you to do this in
+18:17 different ways or don't. So this is
+18:19 something you need to know about the
+18:20 particular stack that you are using to
+18:23 play with and see how it goes. All
+18:26 right. Second thing is go back and think
+18:28 rethink the whole configuration order
+18:30 and bring up order.
+18:31 This is something I learned very early
+18:33 on, even on my little Ryzen box
+18:38 sitting there that I'm using. Um and
+18:41 actually I think the original work for
+18:42 this I was doing on the little Intel
+18:43 Nook that was sitting there before I
+18:45 gave it to my daughter. But anyway, um
+18:47 by the way, I did all of this coding by
+18:49 hand at first. I actually coded all this
+18:52 in um PowerShell. But anyway,
+18:58 laugh if you want to. That's okay. It's
+18:59 just a thing. Um so I originally coded
+19:03 all these scripts by hand using
+19:04 PowerShell just so I would understand.
+19:06 And this is another thing I'll tell you
+19:08 is that when you work with these with
+19:10 these LLMs, these so-called AI systems,
+19:13 whatever you want to call them, these
+19:14 LLMs, the temptation is to throw the
+19:17 problem at the LLM and say, build the
+19:19 topology.
+19:22 Um don't do that. I mean, really,
+19:24 seriously. Number one, you're not going
+19:26 to learn anything doing it. You're not
+19:29 going to actually encounter and solve
+19:31 the problems yourself, which is not
+19:34 going to be helpful when you're dealing
+19:35 with the real network in the ultimate in
+19:37 the final end.
+19:38 And second of all, LLMs, whatever
+19:41 they're good for, they're not very good
+19:43 at large scale, multi-factor, crazy
+19:47 problems like this.
+19:49 You're not going to get anything that's
+19:50 repeatable out of an LLM if you just
+19:52 say, build me the files to boot a
+19:54 topology of this size. It's it's going
+19:57 to be different every time you do it.
+19:59 And so, you know, don't that's that's
+20:01 never been that doesn't seem to work. So
+20:04 for me, what I do is I break the problem
+20:06 down into what do I want to configure
+20:08 loading when I load the box, and then
+20:11 what do I want to configure once the box
+20:13 is up, once the topology is up. And
+20:15 that's like a fundamental separation I
+20:17 found very helpful when I was actually
+20:19 doing this work of building these
+20:20 things.
+20:22 So with FR routing, of course, you use
+20:24 binds and you have text files and you
+20:26 can do the same thing with Cisco IOS and
+20:28 other other operating systems. Um you
+20:30 can actually bind text files and
+20:32 configuration files into the box so it
+20:34 reads it when it boots.
+20:36 And you're what I did there was I tried
+20:38 different levels of configuration and I
+20:41 discovered that the best I could do, the
+20:43 best way the way I could do it
+20:46 was I actually set up all the link
+20:49 addressing and link information in the
+20:52 base configuration and made everything
+20:55 that was off box something that was done
+20:56 later as a later script.
+20:59 Um and that found to me to be a very
+21:03 good way, a good separation of duties or
+21:06 a good separation of things that I could
+21:08 do to make this work really well.
+21:12 So but whatever it is, again, let go of
+21:15 your idea that you're going to be able
+21:17 to emulate the network, bring it up the
+21:19 same way that your production network
+21:20 comes up.
+21:22 You're going to have to break the
+21:23 process down, think through what goes in
+21:26 each stage, figure out how much your
+21:28 processor can handle, the box you're
+21:30 emulating it on can handle in each stage
+21:33 and actually do one stage at a time to
+21:36 make it happen um to bring up a bigger
+21:39 network on a smaller set of resources.
+21:43 So this is the way I broke it down
+21:46 in my work was that I built a set of
+21:48 templates with stand-ins. It's maybe a
+21:52 little bit hard to see there, but
+21:57 you can see here that I replaced
+22:00 the parts of the IPv6 addresses with
+22:02 like TTs and QQs. I just picked a pair
+22:05 of letters that never appear adjacent to
+22:07 one another in the configuration as
+22:09 stand-ins in the normal configuration.
+22:11 You would never use TT or QQ to
+22:13 configure anything. And so I actually
+22:16 stuck those in there and then I built
+22:18 this thing so that I have these
+22:20 templates sitting up here in these
+22:23 directories and I only have one template
+22:26 for each kind of router. There's only
+22:27 three kinds of routers in this topology
+22:29 and I therefore I only have three
+22:32 templates in the entire scripted the
+22:34 whole way that I do this.
+22:36 And then I just wrote a script that says
+22:39 replicate
+22:40 that directory, one for each pod, and
+22:43 replicate that directory, one for each
+22:45 plane, because there's a different
+22:46 directory for planes and pods. This is a
+22:48 five-stage butterfly again. And then
+22:51 within the directory, go in the
+22:52 directory and replicate the files and
+22:55 name the files based on a double looping
+22:57 system.
+22:58 And um you have to use modulo and I'll
+23:00 talk about that in a minute or or um uh
+23:03 various other forms of math to do
+23:04 certain things about this. But at any
+23:07 rate, build all of this up and replace
+23:09 all of those placeholders as you're
+23:11 copying the files, replace the
+23:13 placeholders with the correct
+23:14 information to build unique IP addresses
+23:17 and everything. Now, I'm going to talk
+23:19 about numbering in a minute and why I
+23:20 use V6 and it's going to be obvious for
+23:22 anybody who is working on topology of
+23:24 this size, but
+23:26 um again, this is basically the the way
+23:30 that I came about making this work for
+23:33 me.
+23:33 And your mileage may vary. It may be
+23:36 different in your particular hardware
+23:37 and what you're working with, but this
+23:39 turned out to be a very good separation
+23:41 for me. It allowed me to bring up I can
+23:44 actually bring up even on my little
+23:46 nook, on the little Intel box, my
+23:48 daughter's box or whatever it is.
+23:50 Um I can bring up four and 500 router
+23:52 topologies on that box. Now, I can't
+23:55 configure routing on them because, you
+23:58 know, that's when things get really
+24:00 heavy is when you start configuring
+24:02 routing.
+24:02 But could Containerlab bring up 500
+24:05 routers on a on an eight processor 64
+24:08 gig box easily? Even a thousand routers,
+24:11 whatever it is. It can bring up large
+24:12 topologies.
+24:13 Um now again, configuring those things
+24:15 and getting them to work. But what I
+24:17 discovered was is that I did not want to
+24:19 put my IS to IS or BGP configuration in
+24:22 these templates.
+24:23 As tempting as that might be, I didn't
+24:26 want to do it because it consumes a lot
+24:28 more processor on the variant process.
+24:30 So I have to separate out. I have to
+24:32 space out over time the way I'm using
+24:35 the processor on my resource.
+24:39 So this is an example of that loop that
+24:41 I was talking about.
+24:46 Let's see. So you can see that um to
+24:49 build pod uh I can't see it from here. I
+24:52 can do it from here easier.
+24:56 So
+25:02 There we go. All right. So you can see
+25:04 that, you know, you have a pod count and
+25:07 you're pulling in that pod count and
+25:08 looking at it there. And then you can
+25:10 see here that, you know, you built the
+25:12 pod numbers and the other stuff up here.
+25:15 And then you walk through and you
+25:17 actually um render the template. This is
+25:20 a, you know, again, this is PowerShell,
+25:21 so it's got this other stuff that it's
+25:23 doing. But anyway, it's going through
+25:25 and it's actually doing all this work to
+25:27 make this work. And this is basically
+25:29 the way these scripts that I built work.
+25:32 Now, I'll also say at this point that
+25:34 there is an alternate way of doing all
+25:37 of this.
+25:41 I've been doing coding for a long time,
+25:43 so I tend to gravitate towards using
+25:47 something like an LLM to build me a
+25:49 script to do the work that I want to do.
+25:52 I'm going to build a tool in the form of
+25:54 a set of scripts that's going to do the
+25:56 work that I want them to do. And then
+25:58 I'm going to make those flexible. Like
+26:00 you can see that there's a variable
+26:01 there for the number of pods because I
+26:05 want to make the tool where I can do
+26:07 four pods or six pods or eight pods or
+26:09 20 pods or whatever I want to do in my
+26:11 topology.
+26:12 And so that is something that's very
+26:15 natural for me to do and I find it
+26:17 useful. So I'm going to build I'm going
+26:19 to use the LLM or I'm just going to
+26:20 write the scripts by hand to actually go
+26:23 through and build the topology piece by
+26:26 piece by doing the actions I'm
+26:27 describing.
+26:28 Now,
+26:30 Derek Winkworth, who I work lot with,
+26:32 has the opposite perspective, and I want
+26:34 to explain the perspective to you so you
+26:36 understand it, because I don't think
+26:38 that there's a right or a wrong way
+26:40 necessarily to do this.
+26:43 Um I just want you to understand there
+26:44 are different ways of doing this. This
+26:46 is this is the way that I tend to do it.
+26:49 So the way Derek does it is he built a
+26:51 set of skills,
+26:53 and he taught his LLM, he taught Claud
+26:56 code, which what he what he uh he always
+26:58 uses.
+26:59 Um by the way, I use a combination of
+27:00 Claude code and um Quinn Coder. For
+27:03 anybody who's interested, those are my
+27:04 two primary lean on tools right now. Um
+27:07 I run Quinn Coder on my local box, and
+27:10 then I touch I use Claude code for some
+27:12 things that anyway, not
+27:14 not tons and tons. I use Claude for
+27:16 other things. I use Claude for
+27:17 biological research and other things
+27:19 that I'm working on other than
+27:21 networking stuff. So that's Claude is
+27:23 kind of a a general purpose thing that I
+27:25 use. But anyway, so Derek actually went
+27:28 and built a set of MD files, a set of of
+27:31 of skills, and he created a tool that he
+27:34 calls lab CTL lab control that has a
+27:38 skill set that you can tell Claude go
+27:43 build the configurations for this size
+27:46 of a pod.
+27:47 And Claude manipulates the tool or uses
+27:50 the skill
+27:52 to get the work done. So the output is
+27:54 directly the result that he's looking
+27:56 for.
+27:58 All right. And again, I'm not saying
+27:59 there's I don't think there's a right or
+28:01 a wrong way of doing this here. I want
+28:02 you to understand there are different
+28:04 ways of doing this. I find my path to be
+28:07 more comprehensible for me.
+28:08 I have physical artifacts. I have well,
+28:11 virtual artifacts. I have actual scripts
+28:14 that I can then go back and code review
+28:17 so I understand what it's done. I can
+28:19 query about those scripts. I can pass
+28:22 those scripts to other people. Um I find
+28:24 that to be a useful thing. Um by the
+28:28 way, if you look up Derek's GitHub
+28:30 repository, he told me last week he was
+28:31 going to open source that particular
+28:34 skill thing and throw it up in his
+28:35 repository. So you might want to go play
+28:37 with that. It's called Lab CTL, LABCTL.
+28:40 So anyway, this is just a different
+28:42 philosophy, a different ways of doing
+28:44 it. And I don't want you to feel like
+28:46 there's one right way. I want you to
+28:47 understand that there are multiple ways
+28:49 to accomplish this. Um but you're still
+28:51 going to face all the same questions no
+28:53 matter how you do it. That's a
+28:55 logistical thing.
+28:57 All right, so you could configure all
+28:59 the scripts, all the topology, all the
+29:01 routing stuff using scripts before you
+29:04 uh boot the topology. You're going to
+29:06 crash the machine. Have at. Um that's
+29:09 that's my experience. You're going to
+29:10 crash the machine. Um
+29:13 But what you need to do is the best the
+29:17 the best thing I found if I wanted to
+29:18 put the the routing protocol topology or
+29:21 routing protocol configurations in my
+29:23 base configurations was to find clever
+29:26 ways to block the routing protocol from
+29:29 building adjacencies
+29:31 as the topology was building.
+29:34 Okay? So, for instance, with ISIS, there
+29:38 is the ability to set a password
+29:41 on your flooding domain, right? And by
+29:43 the way, I always build these things as
+29:45 a single layer two uh level two flooding
+29:46 domain in ISIS. OSPF, ISIS, both have
+29:50 the ability to do passwords. Now, you
+29:51 can do this with BGP as well, but it's a
+29:53 little messier because it's per neighbor
+29:55 and blah, blah, blah. But what I did
+29:57 when I first started playing with this
+29:58 was is I actually had the script
+30:00 calculate a unique password per device
+30:05 and put that into the configuration.
+30:08 So it would boot with all the
+30:09 configuration for ISIS running, but it
+30:12 wouldn't form any adjacencies because
+30:14 everybody's password was different. And
+30:16 then I could run in and I could write a
+30:18 little script that would go in and start
+30:20 clearing the passwords, just
+30:22 deconfiguring the passwords interface by
+30:23 interface.
+30:25 And that way would allow me to control
+30:28 ISIS bring up and the amount of
+30:30 processor that was being used on my box.
+30:34 I could watch load, I could watch top, I
+30:36 could see what was going on, and I could
+30:38 pull those passwords off those boxes one
+30:42 box at a time, and that would allow them
+30:44 to form adjacencies, and that would
+30:46 actually allow me to control the bring
+30:48 up. And again, these are things that,
+30:50 you know, you need to do if you're going
+30:52 to mess with this, is you've got to
+30:53 figure out ways of controlling these
+30:55 things so you're not doing everything at
+30:57 once. Um again, my primary purpose here
+31:01 is to get the topology up and running,
+31:03 get everything done, and then I can
+31:05 start doing what ifs or whatever I want
+31:06 to do.
+31:08 So, just something I learned about how
+31:11 to do it. All right.
+31:15 Um convergence staging.
+31:17 Uh so, this is actually a numbering
+31:20 slide. Don't know why it's in here. It's
+31:21 what I get for changing. Um so, for me,
+31:25 people are going to ask me why I use
+31:27 IS-IS
+31:29 instead of using just going straight to
+31:31 BGP for my topologies. First of all, if
+31:33 anybody's ever heard me talk about
+31:34 network design and and and data center
+31:36 design, one of my pet peeves is that
+31:38 everybody uses BGP for everything. Just
+31:41 use IS-IS and run BGP on top of it.
+31:43 Like, it's easier to configure. It's
+31:46 more automatable from my perspective. I
+31:48 can run IS-IS on every box. I just
+31:51 enable it on the interfaces, and then I
+31:53 can run BGP multipath uh multi-hop um
+31:56 over on top of it. So, um there are
+31:59 trade-offs here. Running both will
+32:01 consume more resources, etc., etc. But I
+32:03 guess I'm just explaining why I'm
+32:04 working with IS-IS to start with here
+32:07 rather than just going straight to a BGP
+32:09 thing.
+32:10 Um you've probably heard me say in the
+32:11 past at some point, you know, that BGP
+32:14 has become the trash can of the
+32:15 internet. We just like
+32:18 Oh, there's a problem. Let's go solve it
+32:20 with BGP.
+32:21 Yes. Okay.
+32:24 Do you have you ever looked This is an
+32:26 aside.
+32:28 But when I first started working at
+32:29 Cisco and had access to the Cisco source
+32:31 code and was doing coding at Cisco
+32:33 part-time.
+32:35 Um I've never coded full-time in my
+32:37 life, by the way. It's always been a
+32:38 sideways thing for me. But anyway, when
+32:41 I first started working on it, BGP was
+32:43 the largest protocol in our stack. ISIS
+32:46 was 10,000 lines of code. OSPF was
+32:48 10,000 lines of code.
+32:49 EIGRP was 10,000 lines of code. BGP was
+32:52 20, 30,000 lines of code. All right.
+32:55 This is many years ago, of course. BGP
+32:58 in FR routing today is 130 files.
+33:05 130 files. Not lines of code, 130 files.
+33:10 Like
+33:11 who even knows all of that?
+33:14 Who can actually look at that
+33:15 implementation and know what's going on?
+33:19 And that that's it's crazy. It's
+33:21 absolutely it's utterly insane. Um yeah,
+33:25 we just keep throwing stuff at it. So I
+33:26 kind of have a thing about that. All
+33:27 right.
+33:29 So another tradeoff you need to think
+33:31 about is your numbering. And I know
+33:33 everybody would really love to number
+33:34 their network exactly like they number
+33:37 their real network, their their lab
+33:39 network, exactly like they number their
+33:41 real network. But okay, let's be honest.
+33:43 What are you actually achieving by using
+33:45 your real network addressing?
+33:49 Do you really care? Oh, I'm testing my
+33:52 addressing plan.
+33:54 It's a spreadsheet.
+33:56 Get over it. Okay? So when I do labbing,
+34:00 I generally tend to pick a large, well,
+34:04 I'm going to say it anyway. I'll put it
+34:06 out here.
+34:07 Um you should try to get as close as
+34:09 possible to your actual numbering, but I
+34:10 shouldn't say the actual numbering here.
+34:13 What I should say is a a copy or a
+34:17 version of your actual numbering plan.
+34:21 One of the things I love about V6,
+34:25 there are many things I like, many
+34:26 things I don't like, but anyway, one of
+34:27 the things I like about V6 a lot is that
+34:30 you have this huge numbering space. And
+34:32 now the 3FFF is considered
+34:35 documentation. You have an entire slash
+34:38 eight that you can use to number your
+34:40 network. And you can just take whatever
+34:42 you're using for your actual real world
+34:44 numbers and replace them with 3FFF in
+34:47 the first section of your V6 address and
+34:50 number everything else the same in your
+34:52 lab if you want to.
+34:54 And by the way, if you do this and you
+34:55 do this at scale in a lab, you might
+34:57 learn that your numbering in your real
+34:59 life network is really pretty suboptimal
+35:02 for
+35:04 for automation, okay? It's it's just a
+35:06 thing, right?
+35:09 So, um yeah, so I always try to use a
+35:13 large number space.
+35:15 And of course, it's I mean, it's pretty
+35:16 obvious why this might be a thing that
+35:19 I'm very that I think about, right? Like
+35:22 when I build this, I always build like
+35:24 these diagrams.
+35:26 Okay? I am going to have the fabric
+35:29 number and the router number and that's
+35:31 going to be the router ID for those for
+35:33 those plane routers, those fabric
+35:35 routers. And I'm going to I'm going to
+35:36 figure out exactly how I'm going to
+35:38 calculate those so those are
+35:40 automatable.
+35:41 And if you're not doing this in your
+35:42 real network, you really should be doing
+35:44 this in your real network. You shouldn't
+35:46 be doing random numbers or sequential
+35:48 numbering in your network um except
+35:50 within a particular geographic or
+35:52 topological region.
+35:53 You should really be having using the
+35:55 number space wisely to get things to go
+35:57 out. So this is kind of what I do and
+35:59 this is why my scripting works so that I
+36:02 can just put placeholders in there and
+36:04 replace those by doing um just looped
+36:07 out things that I'm doing, okay?
+36:13 Um other numbers can be derived the same
+36:15 exact way. Don't be afraid to use
+36:20 um wide AS numbers. Most implementations
+36:23 now support wide AS numbers. Please take
+36:25 advantage of them. Um your net addresses
+36:29 are pretty simple if you're using IS to
+36:30 IS. This is the part that freaks
+36:32 everybody out about IS to IS is these
+36:34 stupid net numbers.
+36:36 Seriously, they're really easy. Just do
+36:38 4900 490001 and do whatever you're going
+36:42 to do after that. Like it's it's not not
+36:45 this is not rocket science or anything.
+36:48 But I guess the primary point here is
+36:50 there's going to be a tradeoff between
+36:51 using real world numbers and trying to
+36:53 get that format to look the same and
+36:55 using numbers that are easy to automate.
+36:58 Because if you're building a digital
+36:59 twin at scale, if you're building a lot
+37:01 of routers, you really want them to be
+37:02 automatable. Again, you didn't bring
+37:04 your network up this way. You brought
+37:06 your network up over a number of years
+37:08 with people using a spreadsheet to
+37:09 assign IP addresses.
+37:11 Um you don't want to do that in a lab
+37:12 environment or in a digital twin
+37:15 environment. So, you know, be a little
+37:18 about that. Now, oversubscription is
+37:20 another thing that I run into a lot uh
+37:22 when I'm building large scale data
+37:24 center topologies. Not so much with with
+37:26 um WAN topologies or or network cores or
+37:29 something, but when I'm dealing with
+37:31 with data centers, we often forget that,
+37:34 you know, we're doing the math and we're
+37:36 building a script that can scroll
+37:37 through and do stuff.
+37:39 But we often forget that there are
+37:40 oversubscription issues and that
+37:41 sometimes you have to have more than one
+37:43 connection in different places, parallel
+37:45 connectivity to make that
+37:47 oversubscription stay the same as what
+37:49 it is in your real network.
+37:50 Um and that's going to have an impact on
+37:52 what you're doing in that space. So this
+37:55 is just something else that you need to
+37:56 think about when you are building these
+37:59 things. And modulo is your friend when
+38:01 you're doing multiple connections in a
+38:03 data center fabric.
+38:05 Every fourth router, every eighth
+38:08 router, whatever it is, modulo
+38:10 calculates that for you if you didn't
+38:13 already know that. You you probably
+38:14 already knew that, but there you go.
+38:16 All right. So again, going back to
+38:20 ordering and the importance of bringing
+38:23 things up in a specific order and how
+38:27 you actually do that.
+38:28 So this is my ordering. I build my
+38:30 config and topology files first.
+38:33 And I actually do it backwards. I always
+38:35 work on my configuration files first. I
+38:36 don't know why I do that. I should
+38:38 really build the topology files first,
+38:39 but anyway. And then I launch the
+38:41 topology and then I configure my
+38:43 underlay using a separate set of
+38:44 scripts. And by the way, at this point,
+38:46 when you get to the point when you're
+38:48 configuring your underlay and your
+38:49 routing stuff, this is where you can
+38:51 bring in things like Ansible and other
+38:54 management frameworks to do that work
+38:56 for you. I don't tend to do that. I tend
+38:58 to just write scripts that go out and
+39:00 SSH to everything or use YANG gRPC to do
+39:04 this. But you could at this stage bring
+39:06 in Ansible or your other management
+39:09 frameworks to do this kind of thing. And
+39:11 then when you get to the very end,
+39:13 that's when you get to play the what if
+39:14 scenarios and figure out like, okay, now
+39:18 if I change this timer, this is going to
+39:20 happen. If I do that, that's going to
+39:22 happen. Um and I will give you some
+39:25 examples of doing that perhaps in just a
+39:27 second.
+39:30 Another very, very important thing if
+39:31 you're doing this is please please add
+39:34 processor based guards.
+39:37 It really stinks to have to go unplug
+39:40 the box
+39:44 because you tried to launch a really big
+39:46 topology and it just died.
+39:48 And you can't even SSH to it and you
+39:50 can't console, you can't get the console
+39:52 up. Um this happened to me. This happens
+39:55 to me on a fairly regular basis. And so
+39:57 I'm trying to like learn to do more.
+40:00 Um if processor load is over X for Y
+40:03 time, and then not then because I'm
+40:06 using everything containerized, I've
+40:08 found that using Docker based controls
+40:10 to tell it to slow down, cut down the
+40:13 number of workers and stuff like that is
+40:16 much more effective than trying to use
+40:18 whatever's built into the um like
+40:21 Containerlab or whatever it is that I'm
+40:23 using at that point.
+40:25 Now, another thing that's really good to
+40:27 do is to set your Docker restart policy
+40:29 to no.
+40:31 Yeah, you unplug the box to get it to
+40:33 boot, you boot it back up and Docker
+40:34 restarts all 500 containers that you
+40:36 just crashed the box with and it just
+40:39 goes into a crash loop and well, that's
+40:41 a bad thing.
+40:42 So, um there are some a few little
+40:45 particulars here that I discovered while
+40:47 playing with this and trying to figure
+40:48 it out
+40:50 that I thought might be uh really
+40:52 helpful to point out um if you don't
+40:55 have a lot of experience or even if you
+40:57 do and you've just not thought about
+40:59 these things.
+41:00 All right, so now going back through
+41:03 this little example
+41:05 and thinking through the way that I've
+41:07 been building these and and not just
+41:08 this one example, my experience building
+41:10 these things in a in the long term. By
+41:13 the way, this is in Costa Rica and uh
+41:15 these monkeys when they run across this
+41:17 this particular bridge, they like to
+41:19 take their tails and hit you over the
+41:20 head as they're running along the
+41:23 bridge. It's it's really entertaining
+41:25 not, but that's that's what they do.
+41:28 Anyway, um yeah, they they run they run
+41:32 across the the the bridge and they hit
+41:35 you over the head all the time.
+41:38 It's even worse cuz you can't touch the
+41:40 rails cuz they have bullet ants. If you
+41:42 touch the rails, the bullet ants will
+41:44 will sting you. All right. So going back
+41:46 to the beginning, consider each tradeoff
+41:48 separately.
+41:49 What am I actually trying to learn? What
+41:53 do I actually need to emulate to learn
+41:56 that thing? Okay?
+41:59 The idea of a general purpose digital
+42:02 twin that's going to emulate my entire
+42:05 network and give me valid and good um
+42:10 data off of that digital twin for all
+42:14 the aspects of my network. The idea that
+42:16 I'm going to take a digital twin and do
+42:18 to be able to find systemic problems,
+42:22 we're just not there yet and I don't
+42:24 know that we ever will be necessarily,
+42:26 but we're certainly not there today.
+42:29 There's not enough processor in these
+42:31 constrained processor or constrained
+42:33 environments. Maybe you have a a a box
+42:36 big enough to do this. Okay, maybe you
+42:39 can do this.
+42:40 But even even using multiple boxes with
+42:42 Kubernetes and rails, I've actually only
+42:45 ever seen people emulate a single data
+42:47 center or their core or something like
+42:50 that, a pop or five a regional set of
+42:53 pops or something. I don't think I've
+42:55 ever seen anybody emulate an actual two
+42:58 or three or 4,000 router network in its
+43:01 totality with the routing protocols, all
+43:04 the data plane, um all the data plane
+43:06 policy, all the forwarding plane policy,
+43:08 everything all at once and all of their
+43:10 management systems all in one big glob.
+43:13 Um I'm not exactly certain how you would
+43:16 do that.
+43:18 So again, when you when you think about
+43:20 this trade these tradeoffs, what
+43:23 information can I realistically get out
+43:26 of this emulation?
+43:28 Out of this digital twin, what can I
+43:30 realistically get? What do I think I can
+43:33 learn? Can I learn convergence time? Can
+43:36 I learn that the policy is going to work
+43:39 edge to edge, end to end? What am I
+43:40 actually what can I learn? And then what
+43:43 resources do I have to work with? And
+43:45 then like given those resources, do I
+43:47 need to back off those questions? Do I
+43:49 need to narrow what I'm trying to do and
+43:53 really think about it? Um I guess the
+43:55 big thing is don't don't give up on
+43:56 doing it. Narrow the problem space so
+44:01 that you make it doable to solve the
+44:03 problem you you really need to solve.
+44:07 All right. Now, these are numbers from
+44:12 various runs. Um I had a a a virtual
+44:16 machine up with eight vCPUs and 32 gig
+44:20 and I ran an iteration of test and went
+44:25 through
+44:26 and said I could comfortably converge
+44:29 two pods
+44:32 which is what did I say? 228 routers.
+44:37 Yeah, two pods, 128 routers on four ZP
+44:41 on four on four virtual CPUs.
+44:45 Um I could actually get that to work and
+44:47 that was very comfortable. Um and that
+44:50 worked really well. And again, that's a
+44:52 that's a a 32 gig box. And I could do
+44:56 three pods, 160 routers. Um it would
+44:58 take me about six virtual CPUs to do
+45:01 that. Uh and this by the way is full
+45:04 out. This is not only building the
+45:05 topology, this is the whole process I've
+45:07 been talking about where I build the
+45:09 topology in container lab, then I go
+45:12 back and I write a separate script that
+45:14 actually goes in and enables ISIS on
+45:17 every box and then I use CPU guards to
+45:21 bring all the links up. So the way I
+45:23 normally do this is I bring up ISIS or
+45:26 BGP on each pod independently so that
+45:28 they're not connected over the planes in
+45:31 the five stage in the five stage
+45:32 topology.
+45:33 And then I bring up the planes two or
+45:36 four routers at a time within the plane
+45:40 and I let it quiesce. I let the
+45:42 processor go down. Now, you can use
+45:44 processor is one thing. The other thing
+45:46 that I've often found useful when I'm
+45:48 running BGP or I'm running any routing
+45:50 protocol is it's going to tell me the
+45:52 last time it ran SPF, the last time it
+45:54 ran best path, the last time there was
+45:56 an update.
+45:57 And I can use that as a quiescing uh as
+46:00 an indicator. I can say I can write a
+46:03 script that says enable four routers on
+46:05 this plane.
+46:07 When you see that SPF hasn't run in one
+46:09 second, enable the next four. And I can
+46:12 actually control the bring up in very,
+46:15 very small stages. And it takes 20 to 30
+46:19 minutes to bring this topology, this 200
+46:21 router topology up on I shouldn't say
+46:24 20, 10 to 15 minutes to bring this 200
+46:26 router topology up including ISIS on
+46:29 this eight VCPU 32 gig box. So just to
+46:33 give you a sense of the scale that you
+46:35 can think about working with or where uh
+46:38 how what how the scale falls out, right?
+46:41 So four pods 192 consumed all of the
+46:44 VCPUs.
+46:45 The 224 router test
+46:50 I could get it up on the the eight V uh
+46:54 eight virtual CPU box, uh the the
+46:57 virtual machine that I had set up, but
+47:01 it failed 20 30% of the time to
+47:04 converge. Um I had to slow things way
+47:07 down.
+47:07 I had to kill my timers, back my timers
+47:09 way off in IS-IS and do all sorts of
+47:12 things to make it work. Um so that's
+47:14 kind of kind of the max out scale that
+47:17 I've found. Now, again, this is on a
+47:19 virtual machine too, right? So vCPUs are
+47:22 not nearly, in my experience, and maybe
+47:24 I'm wrong and cloud providers will tell
+47:26 me I'm crazy, but in my experience,
+47:28 vCPUs,
+47:30 I should say, I mean, I've actually
+47:31 worked on the node network as well for a
+47:33 while, so, um are not nearly as don't
+47:38 have as much oomph. They don't have as
+47:39 much power as a real CPU sitting in your
+47:43 house. Okay? On that little on that AMD
+47:47 Ryzen box that I have sitting there, I
+47:49 can bring up 7 800 routers including
+47:52 IS-IS on that box. And of course, it's a
+47:55 96 gig box with 16 16 CPUs. So, um and
+47:59 there's 16 cores. And so that's a little
+48:02 bit, you know, different. But just in
+48:04 general, I found scaling in these cloud
+48:07 instances to be lower than what I would
+48:10 find on my physical hardware um working
+48:13 at my house or on my own local network.
+48:17 These grayed out ones, these are
+48:20 estimates. So I fed the data I had to
+48:22 Cloud and said, please give me what you
+48:24 think it would need. So take these with
+48:26 a grain of salt. I will probably be
+48:28 doing these larger numbers once I
+48:30 replace my box next week um and trying
+48:32 to build ever larger ones so I get more
+48:34 data on this. Um and I'll probably also
+48:37 build BGP topology so I can get data.
+48:40 Again, this is all IS-IS right now. So I
+48:42 can get more data on what type of scale
+48:44 I think you can get to I that I can
+48:46 experience getting to on these kinds of
+48:48 resources.
+48:50 But you can see out here that if you
+48:53 were talking about 384 routers, Cloud
+48:56 thinks you would need about
+48:59 55
+49:01 55 cores to make that work. So um that's
+49:06 why I keep saying, I don't think you're
+49:09 going to build your entire network in
+49:11 the virtual space.
+49:13 Given just given the processing power we
+49:15 have today, even if you're using
+49:17 Kubernetes and Rails and everything else
+49:20 to spread the load and you know, and by
+49:22 the way, when you do that, there's also
+49:24 other problems like you run into virtual
+49:26 limits or you run into limits for the
+49:28 number of virtual bridges you can put or
+49:30 the bridges you can put in the kernel on
+49:33 the Linux side as well. So every time
+49:35 you run a topology in over here in one
+49:39 set of containers and this topology over
+49:40 here and you connect them with bridges,
+49:42 when you start thinking about data
+49:43 centers, I'm talking about like if I put
+49:46 each pod in a separate topology
+49:48 container lab, I tried this.
+49:50 So I know this is this is problematic. I
+49:52 know what this what this does. And I put
+49:54 each plane in its own container lab
+49:56 topology, then I have to build 16 or 32
+50:00 virtual bridges, Linux bridges between
+50:02 each one of those pods and each one of
+50:04 those planes. And I end up with, you
+50:06 know, several maybe a thousand bridges
+50:09 in the Linux kernel. And at some point
+50:11 the Linux kernel just goes, nope, I'm
+50:14 done. And you just you just run out.
+50:17 And so that is not necessarily um a
+50:20 solution to all the scale problems. And
+50:23 this is estimated convergence memory
+50:26 um in case you're interested, you know,
+50:29 32 gig really most of the time,
+50:33 90% of the time, I'm hitting processor
+50:35 limits. I'm not hitting memory limits.
+50:37 And part of that's just because I have
+50:39 done all the work up front of cutting
+50:42 off processors, using containerized
+50:44 stack, use everything that reduces
+50:46 memory as much as possible to get myself
+50:49 to the point where I'm not consuming
+50:51 memory to make this scale.
+50:53 Um and maybe I'll play more at some
+50:56 point with more ideas of how to What I'm
+50:59 doing right now is mostly seems to be
+51:01 I'm spreading the load, the processor
+51:03 load across time by staging things. And
+51:06 maybe there are ways I can actually
+51:07 reduce the amount of um processor load.
+51:10 And there is actually one which
+51:14 um I did not show in these slides, but
+51:18 there is a PR out for IS to IS in FR
+51:22 routing that would implement this top
+51:24 play and it reduces the processor
+51:27 utilization, not the memory utilization
+51:29 because the memory utilization is not
+51:31 touched by it, by about 40 to 50%.
+51:34 So if I have if I have some flooded
+51:36 optimized flooding in this game, I can
+51:39 actually just about double all of these
+51:41 numbers um from a processor perspective.
+51:45 So there are things that could be done
+51:47 there that that need to be looked at and
+51:48 worked on that uh I will continue
+51:52 playing with over time. Okay, so bottom
+51:54 line, final thoughts.
+51:57 Give up on the single digital twin.
+52:00 Sorry. I just don't think it's going to
+52:01 happen anytime in the near future. It's
+52:04 just a a reality of resource problem
+52:07 that we're going to face for a long time
+52:08 yet to come.
+52:09 So what you need to do instead is break
+52:11 the problem into parts. Really think
+52:13 through what those parts are going to
+52:15 be. What questions am I trying to answer
+52:17 and how can I how can I break that set
+52:19 of questions into multiple pieces?
+52:21 Can I emulate the data plane in this
+52:23 digital twin and the control plane for
+52:25 that part of the network in this digital
+52:27 twin and then the control plane for that
+52:29 part of the network in this digital
+52:30 twin? Like what do I do here? I break
+52:32 things down into functional parts and
+52:34 topological parts and then I have one
+52:37 digital twin per part essentially. And
+52:40 there's no reason you couldn't have
+52:41 those as standing like if you have
+52:43 server space in your organization,
+52:45 there's no reason not to have those as
+52:46 standing digital twins. They just run
+52:48 all the time and you modify them as
+52:50 needed to make them work and get them
+52:52 closer and closer to reality. But you're
+52:54 probably not going to be able to emulate
+52:55 everything all at once. So digital
+52:57 twinning is not one thing to me. When I
+53:00 hear this term and I think about it and
+53:01 I I talk to people about it, to me it's
+53:04 a continuum. It's a continuum of I can
+53:07 emulate a two router I can emulate two
+53:10 routers. Yeah, probably not very useful.
+53:13 Or I can emulate all the way up to
+53:15 everything in my entire network,
+53:16 including thousands of of routers. No,
+53:18 I'm probably not going to be able to do
+53:19 that. So I need to find where on that
+53:21 continuum it makes sense for me to build
+53:25 these things and do what is useful in
+53:28 that particular time and for that
+53:30 particular cause or purpose.
+53:32 All right. So are there any questions?
+53:34 >> Not a challenge, but I was just curious,
+53:37 how do you feel about digital twinning
+53:39 like the executor and the uh the
+53:42 orchestration portions of
+53:44 >> Okay. Yeah, so I think that's really
+53:46 important to be able to build digital
+53:47 twins for the orchestration or you're
+53:49 talking about how do you orchestrate
+53:51 digital twins?
+53:52 >> No, no, no. I'm talking about making a
+53:53 twin of the orchestration, yeah.
+53:54 >> Okay, making a Yes. In fact, if I were
+53:57 to say the two things that I really the
+53:59 three I should say two or three things I
+54:01 really want to answer with digital twins
+54:02 most of the time is orchestration
+54:04 management.
+54:06 How does this work? Does it actually
+54:08 talk to all the devices? Does it get me
+54:10 the data I want, right? But I don't need
+54:12 a scale for that, right? I need
+54:15 30 routers, 100 routers, whatever it is.
+54:18 Um the second thing is control plane
+54:19 convergence. I want to understand how
+54:21 this network is going to converge. I
+54:23 want to know what normal looks like. I
+54:24 want to know what broken looks like when
+54:26 it comes to control plane. And the third
+54:28 thing is going to be my policy flow.
+54:30 How do I What does my policy look like
+54:32 end to end? Pick two hosts. What is the
+54:34 cumulative policy across those two
+54:36 across that path? So that's I think
+54:38 those are all very very valid, important
+54:41 questions.
+54:42 So uh over here.
+54:45 >> Yeah, so so in terms of uh scaling, um
+54:48 where do you see uh being able to take
+54:50 advantage of um cloud resources and
+54:52 perhaps standing up a, you know,
+54:54 Kubernetes um environment in the cloud
+54:57 for maybe a couple of hours to do
+55:00 automated testing and and scale out that
+55:02 way?
+55:03 Is that something that's that you see uh
+55:05 >> Yeah.
+55:05 >> you you bringing something to the to the
+55:07 table?
+55:07 >> Yes, I
+55:08 >> it does bring something to the table. I
+55:09 think it brings larger scale on a much
+55:11 different it brings up a much larger
+55:13 scale. I've seen a couple of thousand
+55:15 routers done that way, honestly.
+55:18 Um but then again, you're still
+55:20 constrained by
+55:22 what can I what can I actually measure?
+55:24 What can I actually know? What can I
+55:27 actually achieve with this, right?
+55:30 So like we spent lots of times, I've
+55:32 spent lots of time on a a 2000 router
+55:36 emulation in a data center fabric and
+55:38 tuned my timers and everything was, oh
+55:40 yes, I got the iterations through. I got
+55:42 it tuned and then discovered that when
+55:44 you put it in there, it's it's close,
+55:46 but it's it's not quite, right? So I
+55:49 think it's useful and I think I think
+55:51 it's going to give us a lot more scale.
+55:53 But
+55:53 >> Super, thanks.
+55:54 >> Yep.
+55:56 Um go ahead and then go ahead.
+55:59 >> Yeah, I was wondering to your thoughts
+56:00 on, um, supplementing the, like, the,
+56:04 the digital twin where you're actually,
+56:07 um, trying to emulate, like, the control
+56:09 plane and all the devices, um, and
+56:12 supplementing that with, uh, things like
+56:13 the, uh, graph databases that you can
+56:16 pull from, like, a full, like, source of
+56:18 truth that has those connections and IP
+56:20 addresses all there that can then do the
+56:22 kind of, like, mathematical, um, paths
+56:25 and what if scenarios on top of that. Is
+56:28 that a way to scale your the the
+56:30 solutions you're talking about a little
+56:32 better if you kind of combine them and
+56:33 where do you see those uh converging?
+56:35 >> So I think it's really important that we
+56:37 do that. And actually, I think one of
+56:38 the biggest failings of
+56:41 I hope there aren't any really serious
+56:42 network management people out here
+56:43 anyway. One of the most serious failings
+56:45 I find in network management systems is
+56:47 that they they they measure fans and
+56:50 they measure queues.
+56:54 But I want a snapshot of the routing
+56:57 table
+57:00 every so often so that when a failure
+57:03 happens, I can backtrack and understand
+57:05 what happened on the routing side.
+57:07 That's that's something I really want is
+57:10 I want I want it to pull these were the
+57:13 these were the routes in all these
+57:15 devices at this time so that I can do
+57:18 that. And I think that gives you what
+57:20 you're looking for, right? If I have
+57:21 TSDB a time series database with those
+57:23 kinds of snapshots over time, I could
+57:25 actually say, all right, here I see this
+57:28 trend occurring. I can do analysis. Now
+57:30 I can put that into a digital twin and
+57:33 see if that what if scenario plays out,
+57:36 right? What what does what's causing
+57:38 that? What can cause that? I think
+57:40 that's a really important set of
+57:41 combination of tools with a with a lot
+57:44 of power behind it. Um I don't know that
+57:46 we have such tools today, unfortunately.
+57:50 Susie Q, yes. Yeah, go talk to Danesh.
+57:55 Thanks. So, go ahead.
+57:58 >> So, that kind of ties into what I was
+58:00 going to ask, which is how are you
+58:01 observing, you know, when you're making
+58:03 changes and setting this up and
+58:05 switching the timers, like do you have a
+58:08 time series database connected to it?
+58:10 Are you running commands and just kind
+58:12 of over and looking or?
+58:14 >> So, yeah. At this point, I'm not running
+58:16 a a time series database. I'm literally
+58:18 just logging. I'm just running to log
+58:20 files.
+58:21 At some point, I assume if I continue
+58:23 with this playing around with this
+58:25 stuff, I'm eventually going to have to
+58:26 do something more sophisticated than
+58:28 just text based logs. But at this point,
+58:31 it's all simple.
+58:33 >> Thank you for all the information. So,
+58:35 just have a question about we we're
+58:37 talking about emulate simulate like all
+58:41 the topology that we have or part of it.
+58:43 >> Yeah.
+58:44 >> So, um my question here, so what about
+58:48 the hardware thing because in virtual
+58:51 things we it's very hard to get, you
+58:54 know, I say forwarding interface through
+58:57 it.
+58:57 >> Right.
+58:58 >> So how what you thought to to have like
+59:01 virtual things and connect little bit to
+59:04 test something it's basically hardware
+59:07 things and
+59:09 >> So you're thinking about intermixing
+59:10 hardware with software? Okay, right,
+59:13 yeah. And so this is a time this is a
+59:16 this is a tried and true method for
+59:19 testing a box or a piece of the network,
+59:21 right? Is that you say, okay, I have
+59:24 this new vendor X gear and I'm going to
+59:27 put it into this pop. I'm going to build
+59:29 a pop out of it. And I'm going to use a
+59:31 digital twin essentially to emulate
+59:34 everything else. And I think in my
+59:37 experience, the biggest challenge with
+59:38 doing that is just getting the
+59:41 connectivity between the virtual and the
+59:42 real to do what you want it to do.
+59:46 That's that's to me has always been the
+59:47 biggest challenge with doing that. But
+59:49 again, I think it's a powerful set of
+59:51 tools.
+59:51 >> If we start with the assumption that we
+59:54 will not simulate our whole network,
+59:57 which makes sense.
+59:58 And uh we have to limit it down to
+1:00:02 feasible scenarios. I want to test, I
+1:00:04 don't know, three states close, five
+1:00:07 data centers, something like that.
+1:00:10 What is the reason for making all these
+1:00:13 trade offs for scale? In my mind, with
+1:00:17 bad math, 200 routers should be enough.
+1:00:22 500 routers should cover pretty much all
+1:00:24 the scenarios. So in my head,
+1:00:27 not having to go through the pain of
+1:00:29 optimizing for a thousand,
+1:00:32 why?
+1:00:33 >> Right.
+1:00:33 >> If you have a scenario to share.
+1:00:35 >> Yeah, no, that's fine. So I think the
+1:00:36 reasoning that I that I went into this
+1:00:38 with was that we just don't always have
+1:00:40 the resources to even do a thousand
+1:00:42 routers or even 200 routers. Like if I
+1:00:45 bring up 200 routers on my little Intel
+1:00:47 Nook, my daughter's Intel Nook, it
+1:00:49 crashes. It's done, right? So now what
+1:00:53 do I do, right? I can throw hardware at
+1:00:55 it. Maybe I don't have hardware to throw
+1:00:58 at it. So now I need to re-narrow my
+1:00:59 question. I need to rethink, right? And
+1:01:02 optimize. That's that's really the
+1:01:03 reasoning that goes into it.
+1:01:05 >> And if I may follow up realistically, do
+1:01:08 you have scenarios for more than a
+1:01:10 hundred routers?
+1:01:12 >> Um data center fabrics for control plane
+1:01:16 convergence, it is nice to be able to
+1:01:18 emulate the entire data center fabric,
+1:01:21 whatever size it is. That's my
+1:01:23 experience. For control plane
+1:01:24 convergence in particular, it's even
+1:01:26 nice to be able to emulate an entire
+1:01:28 core.
+1:01:30 To know like, okay, you drop this link,
+1:01:31 that's what it's going to look like.
+1:01:33 >> Okay.
+1:01:34 >> So that that's the main reason.
+1:01:35 >> Makes sense. Thank you.
+1:01:36 >> Yeah. Okay.
+1:01:37 >> Hey, uh thanks for your time here. Just
+1:01:39 uh one question on what do you use for
+1:01:43 emulation? You know, you've got CML,
+1:01:45 GNS, EVE-NG. I've seen some open source
+1:01:48 Docker projects out there, but what are
+1:01:50 you using for this kind of scale?
+1:01:52 >> Um I'm using Containerlab right now. Is
+1:01:55 what I use is Containerlab. I have
+1:01:57 played with Yvon's version of the Docker
+1:02:00 Dockerized stuff. It works really well.
+1:02:02 It has some nice things in it, but I
+1:02:04 tend to stick with Containerlab for all
+1:02:06 of my work right now.
+1:02:07 >> Okay. Do you think that scale through a
+1:02:10 um common like CML, GNS3, EVE-NG, you
+1:02:14 think any scale is possible on that or
+1:02:16 do we just need to throw a whole lot of
+1:02:18 compute?
+1:02:18 >> I think you have to throw a lot of
+1:02:20 compute at those situations because
+1:02:21 they're trying to actually emulate more
+1:02:23 of the router than Containerlab does. I
+1:02:25 think that's that's the problem you run
+1:02:27 into.
+1:02:28 >> Okay. Thank you.
+1:02:29 >> Sure.

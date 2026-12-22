@@ -1,0 +1,1067 @@
+0:03 [music]
+0:05 Afternoon, everybody. Hope lunch was
+0:06 great. Um so I want to kick things off,
+0:09 ask a simple question. How many people
+0:11 here run emulation software like EVE-NG,
+0:15 Containerlab,
+0:17 CML?
+0:18 Pretty much everybody. So here at
+0:20 Forward, we do a lot of that too. We do
+0:22 a lot of network modeling, which means
+0:24 we have to basically run lots of
+0:27 different types of networks, whether
+0:28 it's campus, edge, service provider,
+0:31 wireless, cloud, SASE. So lots of
+0:34 different things that we have to
+0:35 understand, and we have to basically
+0:37 create and tear these things down all
+0:39 the time. Now, I had a lab. It was
+0:41 pretty easy, so I had a lot of lab
+0:43 experience where I built this up. Now,
+0:45 that was really easy for me to do
+0:46 because I had my lab. I had a lot of
+0:48 RAM. I had a lot of CPU. I could put a
+0:49 lot of different devices in my
+0:51 Containerlab lab. Worked really well.
+0:54 Trying to do this among all of my
+0:56 different SEs. Right now, we've got
+0:58 about 40 or 50 different technical folks
+1:00 that need to do demos for different
+1:02 people, need to create environments,
+1:04 need to model things up. This was
+1:07 really, really hard to do in a way that
+1:10 didn't require everyone to have their
+1:12 own little lab, their own little
+1:13 Containerlab. You know, you buy your own
+1:15 server, you rent your own thing. Trying
+1:17 to unify this and trying to share this
+1:19 between people became really, really
+1:21 hard. As in like I could create a great
+1:23 environment lab, you know, set up all my
+1:25 routers, configure all my routers and
+1:26 switches. Excellent. Maybe it's 10
+1:28 devices, 50 devices, 100 devices. If I
+1:31 wanted to share that with somebody,
+1:33 well, of course, I could shut that down.
+1:34 I guess I could give them the startup
+1:35 configs and then export that there. If
+1:38 we wanted to use it at the same time or
+1:39 if they wanted a duplicate of that or
+1:41 maybe they wanted to make a
+1:42 modification. Maybe they like, okay,
+1:44 yeah, your Cisco lab's great. Can you uh
+1:46 switch it up to Juniper for me? I look
+1:48 same topology, just switch the uh switch
+1:50 the vendor.
+1:51 Well, I could reconfigure all of that,
+1:53 but uh that's really not easy to do. So
+1:56 that was the problem I had. Too many
+1:58 people trying to use the same demos,
+2:00 trying to do the same things, and there
+2:02 was no way to do that. So, if you have
+2:04 your own lab, that's great. If you can
+2:06 do this yourself, but when you're trying
+2:07 to do this in a shared environment, the
+2:10 problem I had is there's not really I
+2:12 didn't find any good tools to do this.
+2:15 Using Containerlab was great for that.
+2:17 Even G has some of this, CML has this,
+2:20 and if I wanted to expand this across
+2:22 more than one node, that became a real
+2:24 nightmare. As in, like, I could create
+2:26 an additional lab node and put things on
+2:28 there, but there's really not much I
+2:30 could do to share, scale out, scale in,
+2:33 anything like that.
+2:34 So, what I decided to do is to create a
+2:38 new environment. So, I want to talk
+2:39 about what I built. Um now, you should
+2:42 have gotten the um on the Slack exactly
+2:44 the slides I have. You can see
+2:46 everything that I built. You have access
+2:47 to all of it if you want to look exactly
+2:48 all of it, but I'll go through each
+2:49 piece and I'll tell you kind of the
+2:51 pitfalls I ran into along the way, and
+2:53 hopefully this will make sense.
+2:56 So, like I said, everyone needs a lab.
+2:59 We needed a disposable lab, something
+3:01 that I could say demo for a customer,
+3:03 create an environment, create an
+3:04 automation, something that I wanted to
+3:06 show off and then throw it away. I'm
+3:08 done with it. I don't need it. So, it's
+3:09 not a lab I needed to keep up all the
+3:11 time, but it needed to be able to come
+3:13 up and come down and be able to change
+3:15 all the time. Something that's
+3:16 shareable. I could create something and
+3:18 I wanted to be able to share it to
+3:20 people and have them not just something
+3:21 static, but something that I could share
+3:23 with them and they could make minor
+3:24 modifications to.
+3:26 And also, frankly, you know, with all
+3:29 these, you know, new technologies, all
+3:31 the, you know, there's always something
+3:32 new coming out. There's always a new,
+3:34 you know, vendor we're supporting, a new
+3:35 technology, whether it's, you know,
+3:37 Edge, Sassy, SRV6, whatever it happens
+3:39 to be.
+3:40 A safe place for people to learn and
+3:42 train on this without actually having to
+3:44 build all of this themselves. And I can
+3:45 tell someone to build an SRV6 lab and
+3:47 then they could spend a month trying to
+3:49 work out the configs on exactly how
+3:50 that's going to work.
+3:52 And I wanted this to be reproducible.
+3:54 This needs to be something that is when
+3:56 I create it, it needs to be the same
+3:57 every time because I am getting this to
+3:59 other people to train on and I want
+4:01 people to understand this.
+4:02 Now, the techniques I talk about here,
+4:04 like I mentioned, this is for a shared
+4:06 lab environment, but this works for any
+4:09 sort of automation. So if you have your
+4:10 own setup, just because I'm using
+4:12 multiple different SEs, multiple people
+4:14 using this, there's no reason you can't
+4:15 use this for a single instance.
+4:18 So what I built, I built
+4:22 something called Skyforge. And you can
+4:25 see the little icon down there. If
+4:26 you've wasted far too much time playing
+4:28 Skyrim, you might get the reference.
+4:30 Um, but yes, the idea behind Skyforge
+4:32 was a platform that I built that would
+4:34 help people create these environments, a
+4:37 place that you could go to do all of
+4:39 this, uh, setup for you, and to make it
+4:41 very easy for people without having to
+4:43 get into understanding exactly how all
+4:45 the containers work, how all the VMs
+4:46 work, how all the different things that
+4:48 I set up. I'll go through the pieces
+4:49 that I actually put on there.
+4:52 So if you need something reliable, you
+4:55 need a place to break it first. Now,
+4:57 this is kind of the first things I sort
+4:59 of learned. So when I created this
+5:00 environment, what I wanted to be able to
+5:02 do is have a full closed loop
+5:04 automation. So, not just bringing these
+5:06 environments up, I needed to be able to
+5:07 practice automations, changes in the
+5:09 environments being able to do a full
+5:11 pre, post, predict change set to be able
+5:13 to say, "Okay, for the things that I am
+5:15 doing, I needed to be able to say, when
+5:18 I go back and forth, is this is this
+5:20 change did it actually predict
+5:22 correctly?"
+5:23 After the change, do all of my checks
+5:25 pass within there? So this is kind of
+5:27 the things that I've seen. This is some
+5:28 of the things that I've built. You can
+5:30 see some of the the UI screenshot that I
+5:32 have here. Basically, whenever I do a
+5:34 change on here, this full automation
+5:35 pipeline, which I'll go into a second,
+5:37 it creates it, I create my intent, I
+5:40 push the change out to whatever devices
+5:42 that I happen to have. I define my
+5:44 intent rules to say this is exactly what
+5:46 I want to have done on there, and then I
+5:48 evaluate it afterwards. So this is kind
+5:50 of the pipeline I want to talk about
+5:51 that we're going to go ahead and build.
+5:53 But let's go ahead and talk about the
+5:54 infrastructure first that goes into
+5:55 this.
+5:59 So this is what I built for Skyforge. So
+6:01 at the very bottom level, I built this
+6:04 on Kubernetes what's called Talos Linux.
+6:07 Anyone use Talos Linux in here? One of
+6:10 my favorites. Talos Linux is just enough
+6:13 Kubernetes. There is no OS besides just
+6:15 an API layer. It has no CLI. So if you
+6:19 don't need anything else, you don't have
+6:21 to install Ubuntu or Arch or whatever
+6:23 and install Kubernetes K3S on top. You
+6:26 just have to do it fully declarative.
+6:28 That's going to be a key theme that I
+6:29 want to talk about. Everything that I do
+6:31 here is completely declarative in this
+6:32 model and that cuts out a lot of the uh
+6:35 a lot of the headache and does my
+6:36 reproducibility.
+6:38 Also has a few sharp edges I want to
+6:39 talk about.
+6:41 I decided to use what's called KNE,
+6:44 Kubernetes Network Emulation.
+6:46 Anyone here familiar with that?
+6:48 So Kubernetes Network Emulation is one
+6:50 of my favorite projects. I actually
+6:51 learned about it last year at an AutoCon
+6:53 from the Exia guys. Created by Google
+6:56 several years ago. It's a way to do
+6:59 network emulation natively on
+7:01 Kubernetes. So it's not exactly
+7:02 container lab and I'll tell you why I
+7:04 didn't pick container lab for this. But
+7:06 the idea being is that I can create and
+7:08 instantiate containers, pods as well,
+7:11 and VMs using KubeVirt to create
+7:13 whatever network topology that I want to
+7:16 simply by stitching VXLAN tunnels or if
+7:18 they're on the same host Veth pairs.
+7:21 Now, these are the different things I
+7:23 built on top. Now, you notice this is
+7:24 kind of in the NaaS framework. I will
+7:26 not lie to you. I did not set out
+7:28 building this with the NaaS framework,
+7:29 but as I kind of built these things,
+7:31 these sort of buckets fit in really,
+7:33 really well.
+7:34 So the intent pack, of course, Skyforge
+7:37 itself being Kubernetes, I can also
+7:39 onboard lots and lots of other services
+7:41 too. So I have a Forgejo, which is a my
+7:44 own Git uh container uh Git Git setup so
+7:47 you can actually have everything set up
+7:49 and get. So everything is GitOps.
+7:51 Everything is declarative. My own Git
+7:54 infrastructure sets everything up on
+7:56 here. So everything that I want to do,
+7:57 all of my deployments, all of my
+7:59 containers are all self-contained in
+8:01 here.
+8:02 The executor, I use Netlab. Who here has
+8:05 used Netlab before?
+8:09 Start using NetLab. NetLab is one of my
+8:12 favorite projects of the last couple of
+8:14 years. Um I've done a lot of extensions
+8:16 to it. What NetLab lets you do is if I
+8:19 want to create a topology or
+8:21 environment. Let's say I wanted to
+8:23 create a two-spine, four-leaf uh EVPN
+8:27 setup. Instead of going into the devices
+8:29 and configuring all the VTEPs and the V-
+8:32 V-peers, setting up my VLANs, creating a
+8:34 host on the other end, bringing all that
+8:35 up, NetLab lets you do a very simple
+8:38 YAML template to say, here is I want to
+8:40 deploy an Arista device. I want to
+8:43 deploy just say VXLAN, say BGP on top,
+8:45 put my VLANs, put my devices that I want
+8:48 to. NetLab is smart enough to understand
+8:51 EOS config. It will bring all of this
+8:53 up. It will go ahead and configure all
+8:55 of that for me. If I want to change this
+8:58 later, let's say, oh, I don't want to do
+8:59 Arista, I want to do Juniper. It's one
+9:01 line in the YAML file. All I have to do
+9:03 is change Arista to Juniper.
+9:05 Very, very easy to set up, very, very
+9:07 easy to change. Gets rid of that problem
+9:09 I talked about at the beginning. I don't
+9:11 have to go in and do all of this
+9:12 configuration management. It handles it
+9:14 all for me. Now, I did have to do some
+9:16 extensions and NetLab at Stealth is
+9:19 compatible with Containerlab.
+9:20 Of course, it was not compatible with
+9:22 Kubernetes network emulation. I had to
+9:24 write a provider for that, but it was
+9:25 pretty easy. They've got a pretty good
+9:26 extensible framework to do that.
+9:29 Next side, of course, is the collector.
+9:31 Now, I'm biased here. I work for
+9:33 Forward. Uh Forward is a digital twin,
+9:35 so we collect the config and state of
+9:37 the network, but there are other things
+9:39 that I'm collecting as well. So, I pull
+9:41 in all of the flows from the devices.
+9:43 So, I have Skyport also acts as a
+9:46 NetFlow, sFlow collector. So, anything
+9:48 that comes on board, my default config
+9:51 coming from NetLab, it's day zero
+9:52 config, will create a syslog. It will
+9:55 create um net- NetFlow, sFlow and send
+9:59 it to Skyport to use for all of my
+10:01 telemetry analysis. That goes into the
+10:03 observability as well. I of course have
+10:05 all of the standard Kubernetes tools
+10:07 that you use for observability, Grafana,
+10:10 Prometheus, Loki for logging, everything
+10:12 there, plus forward itself as a as an
+10:15 evaluator.
+10:17 On top, this is where most of the work
+10:19 that I did.
+10:20 So Skyforge is built in Go. Um so
+10:25 there's two layers. There is the upper
+10:27 layer UI, and then there's the server on
+10:29 the back end. I use GoLang and I use the
+10:31 Oncore framework. Um very, very nice to
+10:33 use because you don't really need to
+10:34 understand a lot of the lower level
+10:37 semantics. It's a good framework. It has
+10:39 pubsub for, you know, actually doing uh
+10:41 tickets and survivability. It works
+10:43 really, really well with Kubernetes.
+10:44 It's very, very easy to set up and very,
+10:46 very agent friendly. It even has its own
+10:47 MCP server built into Oncore, so you're
+10:50 able to query it and make things done
+10:52 very, very quickly, correctly.
+10:54 The portal itself on top, I of course
+10:57 needed to build a gooey, um but I also
+10:59 built a few other things. So if you're
+11:01 building these kind of tools, I
+11:02 encourage you to build the extra things
+11:05 in there. So being edits in GoLang, I
+11:07 created a CLI for it. CLIs are very,
+11:09 very nice to use because agents really,
+11:11 really like to use CLIs. If they have
+11:13 the right level of help in there, you
+11:15 can just give them the CLI, give them
+11:16 the right credentials, they'll
+11:18 understand whatever your automation is.
+11:20 I of course also created an MCP server
+11:22 for people that want to use that. And
+11:24 yes, there is of course the the web UI,
+11:26 which admittedly most people use. The
+11:29 orchestrator on top is actual what the
+11:32 Skyforge server itself is. This is what
+11:34 deploys everything, manages all the
+11:36 pods, creates the linkages, does all of
+11:39 the network automation and judging. So a
+11:41 lot of that work make went into building
+11:44 that particular section.
+11:47 Now, the question people always ask me
+11:49 is, why don't I just use Container Lab?
+11:52 And to be fair, that's the first thing I
+11:54 did. So Container Lab has a project for
+11:57 Kubernetes called Clabernetes. And I
+11:59 thought, hey, that seems like that would
+12:00 make the most sense for me to use
+12:02 something like that. However, once you
+12:04 start getting into it, Container Lab has
+12:06 a lot of Docker that is kind of built in
+12:09 and you can't remove it. of it. even
+12:11 when you run it inside Kubernetes,
+12:13 basically it's nested three layers deep.
+12:15 You've got the pod, you've got Docker
+12:18 inside Docker, and then you actually
+12:19 have your containers plus, if you do
+12:21 VMs, then you have another layer of it.
+12:23 It wound up being a really, really bad
+12:25 performance problem and not something
+12:27 that I wanted to deal with long term and
+12:29 something that was going to really, as I
+12:30 started adding more and more people
+12:32 using it, this was going to be a real
+12:33 issue.
+12:34 So this is why I decided to use KNE.
+12:37 Now, I did make this mistake first, so I
+12:39 did implement that first. Um, you'll
+12:41 notice a couple of things here where I
+12:42 had to go back and basically reverse
+12:44 some of the decisions I made.
+12:47 That was one of them. So starting out
+12:49 with Kubernetes, um, one of the ones I
+12:51 did, yeah, using Kubernetes, not the
+12:53 best idea, especially at scale. If I
+12:55 only had a few labs, that would have
+12:57 been fine, but with 50 or 60 different
+12:59 engineers to use this, this wound up
+13:01 being a real issue. Now, Kubernetes does
+13:03 let me scale out. I can add nodes to it.
+13:05 What what started out as just a VM is
+13:07 now several bare metal nodes that
+13:09 actually host all of this. But it's nice
+13:11 and easy to add more nodes to it. So if
+13:13 I need to scale up, scale out, very,
+13:14 very easy to do. Second one I did was
+13:17 actually the choice of Kubernetes. So I
+13:19 didn't know about Talos Linux initially.
+13:22 I would, you know, manually create all
+13:24 of my Ubuntu hosts, install Kubernetes
+13:26 on top of it, do all of the keys. The
+13:28 agents are pretty good at figuring that
+13:30 out. That actually wound up being quite
+13:32 a few different performance problems.
+13:34 What I mean by that is, um, actually
+13:37 I'll pause. Does everyone know the
+13:38 difference between declarative and
+13:40 imperative for configuration?
+13:43 So to give you an example, imperative is
+13:46 everything that I do on a router today
+13:49 is I log in, you know, config T, do my
+13:52 configuration. It's done. It's great.
+13:54 Works fine. That works and it sets
+13:57 everything up, but the problem with
+13:59 imperative configs is that they are kind
+14:02 of special snowflakes. I can probably
+14:04 commit them somewhere, but they are very
+14:06 specific to what I have here and I can't
+14:09 compose or change them. What this
+14:12 Kubernetes model gave me with Talos
+14:14 Linux was to make
+14:15 declarative, which means that I took put
+14:17 everything in a template. I put
+14:19 everything in a higher level GitOps
+14:21 setup, so that everything is set up that
+14:23 if I need to destroy the whole thing,
+14:26 the template has the source of truth for
+14:28 everything that I need. And it's easier
+14:30 for people to understand. Instead of
+14:31 looking at gobs and gobs of custom
+14:33 config and scripts, they just have to
+14:35 look at a few uh templates and charts
+14:38 that get rendered by the standard
+14:39 Kubernetes helm charts, Kube cuddle, and
+14:41 things like that.
+14:44 So some of those those are some of the
+14:45 things that I initially ran into.
+14:48 So there's also a couple other gates. Um
+14:50 I have never built a multi-user platform
+14:52 that lots of people use, and of course,
+14:54 I develop on this thing all the time.
+14:56 This thing has taken on a huge life of
+14:57 its own. What was just set up to be one
+15:00 just a lab for people to set up or a
+15:02 place to demo, wind up being something,
+15:04 being Kubernetes, I can onboard lots and
+15:06 lots of different things to it. I was
+15:07 able to onboard things like Netbox,
+15:09 Nautobot, InfraHub, Neo4J,
+15:12 um you know, Infoblox, Rapid7, lots of
+15:15 things that forward supports, but also
+15:17 you might want to look at from a, you
+15:18 know, virtual red teaming perspective.
+15:21 Anything because it's all Kubernetes,
+15:22 you can add more and more things to it.
+15:24 So you get a let a little ahead of
+15:25 yourself, and I'm always doing
+15:26 development on this. When you actually
+15:29 have people start using this though,
+15:30 this can be an issue.
+15:33 So what I mean by that is every time
+15:35 that I make a change, and I make changes
+15:36 at least several times a day, using a
+15:38 GitOps pipeline is great, and I
+15:40 absolutely encourage you to use this.
+15:42 This is part of the declarative
+15:43 workflow. If I was doing this myself in
+15:46 a imperative way, this would me be
+15:48 doing, you know, cube cuddle upgrade
+15:50 this pod, push that out here. A
+15:52 declarative model lets me commit my
+15:54 code, put it in my Git repo, uh Flux
+15:57 picks it up and does its configuration,
+15:59 pushes it out.
+16:00 Now I did need to add some gates for
+16:02 this, and these are some of the things
+16:03 that you want to be aware of.
+16:04 Essentially, it needs to be able to do
+16:06 things like, okay, the config looks
+16:07 good, the code looks good, it's
+16:08 compiled, all my tests pass, great.
+16:11 But people are still using it. So this
+16:13 is something that I ran into just a few
+16:15 weeks ago. I actually have to create
+16:17 things to say, make sure nobody's using
+16:19 the the, you know, the cluster at the
+16:21 time. That that used to be a great
+16:23 assumption, you know, oh, I could just,
+16:24 you know, schedule this to be done at
+16:26 night until our Europe and APAC people
+16:28 started using it and then night didn't
+16:30 work so well anymore. So now I have to
+16:32 basically wait and say, okay, all my
+16:34 checks will be like, see if anyone's
+16:35 logged in in the past 20 minutes, see if
+16:37 there's any labs running, see if there's
+16:38 anything going. So those kind of things
+16:40 are really, really important for kind of
+16:41 a shared environment. If it's just you,
+16:43 yeah, you can take it down. That was
+16:45 great for the first couple of months.
+16:46 Now I've got 40 or 50 people using it.
+16:49 It's a lot more you got to think about.
+16:53 So let's talk about the presentation
+16:56 layer.
+16:56 So I mentioned that I have three
+16:58 different ways that you can interact.
+17:00 This is really, really important for
+17:03 creating this kind of setup. Now, I am a
+17:06 huge fan of Golang. The reason is is
+17:08 every one of the APIs is completely
+17:10 typed. So typed means I can understand
+17:12 what the input output happens to go to.
+17:14 Makes it very easy to create different
+17:16 interfaces to that thing so that no
+17:19 matter how people want to interface and
+17:20 interact with the product, they can do
+17:22 so.
+17:23 Now, what I mean by that is most people,
+17:25 I would say, uh interact with it via the
+17:27 GUI that I built. Um very simple. You
+17:29 you probably recognize a pretty standard
+17:31 cloud style GUI. Um a lot of the more
+17:34 advanced people use their own agents.
+17:36 You know, they they use their own cloud
+17:37 or their own codex or whatever happens
+17:39 to be. They I have an MCP server. I have
+17:41 skills and tools for it. They simply
+17:43 plug into that and they can do all of
+17:45 the same things that you would do in the
+17:47 GUI, I would say probably a lot faster
+17:49 doing it that way.
+17:50 Or if they just want to use their own
+17:52 MCP setup, they can do it that way too.
+17:54 We gate this all via SSO. This required
+17:57 me to install something called
+17:59 Authentic, which is basically uh an Octa
+18:01 gateway. So everything behind all the
+18:03 things that require their own
+18:05 authentication, uh you know, like, you
+18:07 know, Netbox, Nautobot, all those pods,
+18:09 Authentic is basically the bridge to
+18:11 them so that they it proxies all of the
+18:13 SSO connections. So people don't need
+18:15 logins to every one of the things I do.
+18:18 It's all SAML based, so the SAML does
+18:20 all the proxying for them. Very, very
+18:21 nice to set up. There were some API rate
+18:24 limiting I do, but one API for
+18:26 everything that you happen to do here.
+18:29 Lots and lots of different ways in. So
+18:32 what basically the way I define this
+18:35 environment is two of this. I have the
+18:37 topology file. So if you're familiar
+18:38 with Netlab, Netlab does the topology
+18:41 for you and sets that up.
+18:42 There's also another file called the
+18:44 deployment pack, which actually goes
+18:45 over my change windows.
+18:48 Now, my favorite users are absolutely
+18:50 people that use API in the MCP. What I
+18:52 mean by that is whenever they, you know,
+18:55 I don't have to do a lot of work in the
+18:56 GUI for that. I don't have to make sure
+18:58 the GUI looks good and has the right
+18:59 failure conditions. They access the API
+19:02 via whatever method they have. The
+19:03 people that have done that, which I
+19:05 would say is probably, you know,
+19:06 probably about 20% of the people are
+19:08 much, much faster in developing and
+19:10 using this kind of platform. But I still
+19:13 let people use the GUI if they want to,
+19:15 and they can log into the GUI and they
+19:17 can do all of the same work on there. So
+19:19 there's definitely a bias preference.
+19:21 You will be a lot faster on any one of
+19:23 the automation, any one of the emulation
+19:24 platforms you happen to use if you use
+19:27 the actual API or MCP either via the
+19:29 CLI.
+19:31 So let's talk about the intent side of
+19:33 things. So Netlab does the intent of
+19:36 actually creating and setting up the
+19:38 lab. However, when I'm practicing
+19:40 changes, cuz it's not just bringing up
+19:42 the lab and say the lab's up, let's
+19:44 check it out.
+19:45 I want to actually make changes to this.
+19:47 So how do I set this up in a way that
+19:50 follows my declarative rule? Now, what I
+19:53 could do is, okay, I need something that
+19:55 kind of sits in the middle as in like,
+19:57 okay, I've got forwards intent rules
+19:59 that I have.
+20:00 I've got something that actually applies
+20:02 the configuration. I don't want to write
+20:05 three or four different sets of things
+20:06 if I want to push this to different
+20:08 places. I need something in the middle
+20:10 that is a declarative language that
+20:12 helps me understand what will get
+20:14 rendered out to whatever my lower level
+20:17 setup is.
+20:18 I borrowed a little bit from the
+20:19 InfraHub guys on this. They have in
+20:21 there, if you look at InfraHub, they
+20:24 have a declarative model that actually
+20:26 defines this in. Now, I don't use
+20:27 InfraHub, but the schema is public and
+20:29 it's a good way to set this up because
+20:31 you can use this schema to say, hey, you
+20:33 know, this change is going to change
+20:36 this route or change this this map. Now,
+20:38 of course, on top of that, you might
+20:39 actually want to express it in plain
+20:40 English. That's a good use for the AI
+20:42 engine that I have. But in the middle, I
+20:44 have a YAML template that actually does
+20:46 this kind of thing for you and then it
+20:48 gets rendered out to however it needs to
+20:50 get pushed out. You know, Arista has its
+20:52 own CLI, Juniper does some things that
+20:53 are API based. It all gets pushed out
+20:55 that way.
+20:57 This is kind of what it looks like. So
+20:59 that's what the YAML sort of template
+21:01 is. If I want to create a static route,
+21:03 that is how I render it out. Um it gets
+21:05 pushed out via whatever method needs to
+21:07 be done to the device itself. But inside
+21:10 Forward, that has its own API to
+21:12 basically render those same kind of
+21:14 checks. So it's created once, rendered
+21:16 several times.
+21:19 Now, the problem is is this is something
+21:22 InfraHub has a There's not really a good
+21:24 standard for this. Like NetLab has kind
+21:26 of the only game in town for that really
+21:28 low level stuff. There are high level
+21:30 language standards for like defining
+21:32 what my application intent is. Um this
+21:34 is one of those things that I think is a
+21:36 really good use case and one of those
+21:37 things I think we should start to
+21:38 develop more so that we can actually
+21:40 formalize this sort of intent language
+21:42 so that people can really say, okay,
+21:43 whatever
+21:44 whatever however it gets rendered below,
+21:46 the intent language needs to be able to
+21:47 be agnostic and set up for everybody.
+21:50 But right now, InfraHub setup is pretty
+21:51 good. I've had to add some extensions
+21:53 because it doesn't cover everything.
+21:56 Now, because it's all data, I can check
+21:58 every one of those things. So, you know,
+22:00 the this is the NetLab tablet that I
+22:02 write. It's rendered the same way in
+22:04 InfraHub schema. Those are the rules
+22:06 that I set up.
+22:07 Basically, everything that I do gets
+22:08 compiled and checked. So it was required
+22:10 to do a lot of checking, a lot of making
+22:13 sure, a lot of validation to make sure
+22:15 that this gets rendered correctly. This
+22:17 was a lot of the work. It's basically
+22:18 making sure that I what my intent is
+22:21 renders correctly into the actual device
+22:23 below it. This is kind of an example of
+22:26 what I had seen. So basically whenever I
+22:28 miss something, it's going to tell me,
+22:30 well, you're missing this line. These
+22:31 are kind of the things I need to tell
+22:33 back to my engineers. I don't expect my
+22:35 engineers to be experts on my templating
+22:37 language or Netlab or any one of those
+22:40 things. Part of what I had to create
+22:43 some of the gooey things for, so the
+22:44 gooey has a very EVNG style drag and
+22:47 drop interface that just creates the
+22:49 template for them so they can put their
+22:51 routers and switches.
+22:52 Creates all of that. If they want to put
+22:54 in their intent of here's the change,
+22:56 they put it in in plain English. The AI
+22:58 renders it in the language in there. But
+23:00 everything in there is set up based
+23:02 within the template language as a
+23:03 middleware layer.
+23:07 Now, like I said, the whole thrust of
+23:09 this is that everything is declarative.
+23:11 I have no configurations that I use as
+23:14 input. Configurations are output, not
+23:16 input. Very, very important to
+23:18 understand. As in there's nothing that I
+23:20 do on here that is if someone wants to
+23:23 put a config on there, Netlab has the
+23:25 ability to, you know, imperatively
+23:27 inject config if you want to. You can
+23:28 have Ansible and do that kind of stuff.
+23:30 Rendering this out makes this a
+23:32 repeatable process. There's no other way
+23:34 to make this repeatable if you use raw
+23:36 configurations through this. Anything
+23:38 that's missing in setup, I know it's
+23:40 going to come up every time. I have a
+23:42 day zero config that Netlab is going to
+23:44 come up with the same config on all the
+23:46 devices every time. If I render it
+23:48 differently or if I change something, if
+23:50 the template's invalid, it's going to
+23:51 get it's going to fail fast. It's not
+23:53 going to deploy the lab and it's going
+23:54 to be a half broken lab. You want to
+23:56 make sure you have the validation for
+23:58 all of these things.
+24:01 Now, declarative is not the easiest
+24:03 thing in the world to do, which is why a
+24:05 lot of people don't do it.
+24:06 Um the reason is is because as you start
+24:08 running into these template issues and
+24:10 formatting and edge cases, a lot of
+24:13 people start to say, well, I could just
+24:14 go in and configure this myself. This
+24:16 would be faster. And you're right, it
+24:17 would be faster. The problem is is it
+24:19 makes it not repeatable. You you have a
+24:21 lot of drift and suddenly you have lots
+24:23 and lots of different things all over
+24:25 the place. You have no way to say this
+24:27 is my lab. This is what I can share with
+24:28 people, this is what I can repeat at
+24:30 places. Now I have this all over the
+24:32 place.
+24:34 So let's talk about the collector a
+24:35 little bit. So Forward itself will do
+24:37 some of this collection for me. And to
+24:39 be fair, I use a lot of Forward. So what
+24:41 this means is I take all of my, you
+24:43 know, Forward does the collection of all
+24:45 of the devices. It pulls in all of the
+24:47 configuration and state, which is
+24:48 something I would probably do anyways.
+24:50 And I also like putting a couple other
+24:52 things that Forward doesn't do, things
+24:54 like flow analysis. So all of the
+24:56 syslog, all of the netlaw, the netflow,
+24:58 the IPFIX, any of that sort of data that
+25:00 I can use for other sort of analysis to
+25:02 see what kind of flows are going on in
+25:04 this environment. And if they want to do
+25:06 actual traffic generation, I have an OTG
+25:08 set up so you can actually push traffic
+25:10 across this environment to see all of
+25:11 that there. All of this gets completely
+25:14 normalized into the same state. It gets
+25:16 all of your SNMP, all of your GNMI data.
+25:19 So you have all of this data. Now, the
+25:21 engineer may or may not do anything with
+25:23 this. It's just stored in Prometheus
+25:25 logs right now.
+25:26 But they can use this to render out,
+25:28 push things out, do whatever they need
+25:30 to. So the capability is there for this.
+25:32 So that it's not just config and state,
+25:34 now they have the full environment end
+25:36 to end.
+25:40 So when you bring up an environment,
+25:42 this is one of the pitfalls I find, and
+25:43 probably one of the things if you ever
+25:45 use Netlab container lab, you'll run
+25:47 into. You'll see a thing says my pod is
+25:50 up, my container is up, everything looks
+25:52 good.
+25:52 And then you'll try to log in, SSH
+25:54 doesn't work, passwords are wrong,
+25:57 config's not rendered correctly, um
+25:59 can't get into the right place, or it's
+26:01 up, but it didn't set up the the, you
+26:03 know, the the the links in the right
+26:04 places. This is one of the places you
+26:07 have to do lots and lots of different
+26:08 checking. You want to make sure of any
+26:10 of the things. So the one example I have
+26:12 is, okay, I set up, you know, router to
+26:15 router here.
+26:16 It said that the links were set up, you
+26:18 know, meshnet set up the VXLAN between
+26:20 them. Turns out, yeah, you could ping
+26:22 across them. Couple of things I ran
+26:24 into. One of the first engineers I
+26:26 wanted did uh something like four layers
+26:28 of MPLS labels, which I only had a 1500
+26:31 MTU and completely clobbered across
+26:33 that. So it's one of those things we had
+26:35 to do. Another one was, yeah, VXLAN was
+26:37 up and the links were up, but LLDP
+26:39 didn't work across that. So it screwed
+26:41 up a lot of my link discover and a lot
+26:42 of the ways I would set up and discover
+26:43 these things. Another one of those
+26:45 things you have to check. So it's lots
+26:46 and lots of different things that you go
+26:48 through and test and check. The great
+26:50 part is I've done all this work for you.
+26:51 So the repo that you see in the in the
+26:53 chat, you'll see all of this there.
+26:54 You'll see all of the patches there. So
+26:56 all of the work that I've done, you'll
+26:58 be able to take advantage of if you want
+26:59 to go down this path.
+27:02 So yeah, you'll see links up. And the
+27:04 problem with of course, because these
+27:06 aren't real physical links, you know,
+27:08 it's always going to show up. It doesn't
+27:09 actually mean they're actually passing
+27:10 traffic. If I actually do form
+27:12 adjacencies, that's great, but in some
+27:14 cases I these are just end links. They
+27:16 may not actually have routing protocol
+27:17 adjacencies.
+27:20 So let's talk about the actual health
+27:23 checks and the fabric itself.
+27:25 So this is how I actually do changes in
+27:27 the environment. So I wanted to be able
+27:30 to not just say, here is my lab set up
+27:32 and ready to go. I wanted to be able to
+27:34 say, if you've attended my workshop on
+27:36 Monday, essentially create a full
+27:39 end-to-end change pipeline and say, how
+27:41 can I demonstrate how to do pre, post,
+27:45 intent change analysis using something
+27:48 like Git as a, you know, as a judge and
+27:51 approver for to give you that full
+27:53 closed looped network assurance
+27:55 analysis. Have engineers be able to do
+27:57 this in a safe way. This is where it
+27:59 becomes relevant to all of you because
+28:00 you can use the same things here. You
+28:02 don't have to have 50 copies of this
+28:04 like I have 50 engineers. You can do
+28:05 this in your own lab and have this same
+28:07 sort of prove your automation setup that
+28:10 is good to go before you ever run it on
+28:12 a real network.
+28:14 So this is kind of what I mean by that.
+28:16 When I do any of my change model,
+28:18 because I chose to do everything
+28:20 declaratively, this is where this
+28:22 becomes very, very easy.
+28:23 So the intent is based on the policy
+28:25 language that I've done. The actual
+28:28 render is done however the device needs
+28:30 to render. I use Scrapli to actually
+28:33 push out all of my configs. If you use
+28:35 Scrappy, um there's a couple of
+28:36 different options. There's Napalm,
+28:38 there's Nornir, there's a few other ones
+28:39 that will actually go out. It's a it's a
+28:42 this one it's a this is a Go library,
+28:43 but this one's in Python, whatever it
+28:45 happens to be.
+28:46 You go ahead and push any of the
+28:48 changes. It will push the change to
+28:50 whatever it needs to. It has its own
+28:51 sort of rollback capability, so that if
+28:53 the change doesn't go right based on
+28:55 whatever you need to judge, it can roll
+28:57 back based on that. So whatever you want
+28:59 to render out, it doesn't really matter.
+29:01 It's the same language all the way out.
+29:04 You want to make sure the change that
+29:05 gets done though, it doesn't stay until
+29:08 you've actually judged if that change is
+29:10 correct or not.
+29:12 Now there's a couple of different ways
+29:13 that you can do that.
+29:15 So whenever I see something that looks
+29:17 reverted, this is some of the things
+29:19 that I see, you know, setup that you had
+29:21 to create in some of these, you know,
+29:23 environments. The problem is a lot of
+29:24 these things don't support every vendor,
+29:26 so I had to extend some of these things.
+29:27 So Scrappy supports most of the common
+29:29 vendors. I had to add a few more things
+29:31 because you'll see, you know,
+29:33 inconsistent status like, okay, push the
+29:35 config, but it's in an unknown status.
+29:37 But not or not all vendors have a commit
+29:39 and rollback functionality. They have a
+29:41 commit, but they don't have a good way
+29:42 to easily roll back versus besides
+29:44 replacing the whole config. So these are
+29:46 kind of the things that you need to be
+29:47 able to check over and over again in the
+29:49 environment.
+29:50 Now the lab, that's the whole point of
+29:52 Skyforge as an orchestrator, it catches
+29:54 all of that. So those underlying tools
+29:56 that say, yep, config setup,
+29:57 everything's good to go. Those are kind
+29:59 of the things that you want to be able
+30:01 to catch with your orchestrator here,
+30:03 and that's what Skyforge does.
+30:06 Same kind of thing, whenever I do tests
+30:08 across any of my, I can, you know,
+30:10 basically create this in an emulated
+30:12 way, and that's great, but when I
+30:14 actually push it to real devices, it
+30:16 does in here. So I want to make anything
+30:18 that I render as a experimental device
+30:21 act the exact same way as the physical
+30:23 or virtual device there. So same kind of
+30:25 idea there, you want to make sure you
+30:27 have that full environment end to end.
+30:30 Now this is kind of where I mentioned
+30:31 the config with a timer. Everything that
+30:33 I do is armed with a timer. So anything
+30:35 that I have there, whenever I push the
+30:37 change, it's going to do that wait 5
+30:39 minutes to make sure that's correct. In
+30:41 that time, it's going to do a check.
+30:43 This is where forward comes in. Forward
+30:45 does a lot of intent checking, does a
+30:47 lot of checking to make sure the config
+30:48 is right and I have good end-to-end
+30:50 paths. You could use whatever you want
+30:52 to there if you had a different digital
+30:54 twin technology, if you use something
+30:55 like Batfish, whatever it happen to be,
+30:57 whatever you use in this, these are
+30:59 pieces that you can put in replace. Now,
+31:00 of course, everything that you see in
+31:02 the repo is not forward related. I had
+31:04 to take all the forward stuff out, but
+31:05 everything else, it's the pieces that
+31:07 are available to use that kind of stuff.
+31:09 These are the kind of things that we had
+31:11 to add on here to be able to check all
+31:13 of this information.
+31:16 Now, there's that last element of the
+31:17 observability block, and this is where
+31:19 it comes into being able to query
+31:21 forward using the insane intent
+31:23 framework. So whenever I push anything
+31:25 down, it, you know, I I I like I said, I
+31:28 do all of the traffic flows, I pull all
+31:30 that information in. Forward alerts all
+31:32 of those things if they drift. So if
+31:34 people want to do changes, you'll be
+31:35 able to see that kind of config drift.
+31:37 You'll be able to get a config backup in
+31:39 history. That was really handy for me
+31:40 that I had a platform that does this.
+31:42 You could extend this to do this a
+31:44 little more natively. If you want to do
+31:46 your own config backups, you could
+31:47 create something very, very simply, you
+31:50 know, Napalm does that, a couple of
+31:51 different ones that will actually pull
+31:52 in the config for you. I had something
+31:54 already there to do that for me, but you
+31:56 can add more and more things to it.
+31:59 So this is kind of where, you know, we
+32:01 got to. This is some of the changes that
+32:03 I do. I my engineers use this all the
+32:05 time. So whenever they want to make a
+32:08 change or even do a full change demo,
+32:10 what they do is they load up a config,
+32:12 they create their lab um in in the net
+32:16 in that lab where they use the AI on top
+32:18 of it to help them render netlab for
+32:19 them.
+32:20 They turn up that environment or turn it
+32:22 back up if it was already down, or if
+32:24 another engineer has done it, they take
+32:25 it and share with them. That has the
+32:28 what we call the deployment pack with
+32:29 all that infra hub um, you know, stuff
+32:31 inside of it. It has all of the
+32:33 different changes that you might want to
+32:35 test and show off within the environment
+32:36 and say, do this change and see if it
+32:38 judges correctly. These are the kind of
+32:40 things that you can test inside your
+32:42 digital twin environment. You can say, I
+32:44 want to do this change this Friday. Let
+32:46 me take the time to actually render this
+32:49 out into a policy intent language, and
+32:51 that way I know that it really, really
+32:53 works and not just kind of hoping and
+32:54 praying that it's because I've actually
+32:56 validated this before I've done it,
+32:58 rather than actually pushing it on real
+33:00 configs on an actual production window.
+33:03 This is where kind of the things that I
+33:04 would show you where, you know, I can
+33:06 it's going to revert any sort of change.
+33:08 The checks are already built into this.
+33:10 I use Git because I said I already had
+33:12 Git. I use Git in my pipeline so that
+33:14 any change that happens to be done must
+33:16 be approved with a Git PR before they
+33:19 actually get pushed. It has a scheduler
+33:21 built in, so you can actually schedule
+33:22 one of the changes. Now, you can mix and
+33:24 match a lot of these pieces. If you
+33:26 don't want to use Git, you want to use
+33:27 something like ServiceNow or Nautobot or
+33:29 NetBox to do the actual change decision
+33:32 making, that's very, very easy to do.
+33:34 The framework lets you do that.
+33:39 So same idea, same path, undone on both.
+33:42 The idea is is whenever I do commits on
+33:45 anyone, these are kind of where I stand
+33:47 on everything that I have today. So
+33:49 these are all of the devices that are
+33:51 supported. Most of these are the devices
+33:53 that Forward supports today. Now, you'll
+33:54 notice some of the differences between
+33:56 them. Not everything supports uh commits
+33:58 on there, so you can see both end to
+34:00 end. But everything does the full end to
+34:02 end environment. You can see it all. You
+34:05 can make any changes you want to. So
+34:08 this is kind of my last ask is to go
+34:11 back to what I mentioned before, to have
+34:12 that kind of shared policy language.
+34:14 Infrahub has done a great job of setting
+34:16 that up, but being able to keep this
+34:18 full change policy end to end is a great
+34:20 idea. We don't need another standard for
+34:23 it.
+34:24 So
+34:25 this is somewhere reliable for me to
+34:27 break and create networks and set
+34:29 everything up. So I want to go ahead and
+34:30 pause for a second. I know we've only
+34:32 got about a little bit time for
+34:34 questions, but is there any questions on
+34:35 the environment, the setup, the repo? I
+34:38 invite anyone to uh
+34:41 fire away.
+34:42 >> Uh
+34:42 >> you say more about Scrapli?
+34:45 >> Yeah, so Scrapli there are a couple of
+34:47 versions. There are the 1.x version is
+34:49 written in both Python and Go. Like I
+34:51 mentioned, I'm a little biased against
+34:52 Go.
+34:53 It is a framework that essentially lets
+34:55 you, you know, put another level uh on
+34:59 top of not just saying, you know, here's
+35:01 my config, but here's a normalized way
+35:03 to apply configs to whatever devices
+35:06 that I want to.
+35:07 So there are a couple different ones out
+35:08 there, but Scrapli is really, really
+35:09 good for that. 2.x completely unifies,
+35:11 so it's just got a binding for Python or
+35:13 Golang, so whatever language you want to
+35:15 use. But it's very easy, works with a
+35:17 lot of different devices. SSH only, so
+35:20 if you're working with more APIs and
+35:22 things like that, you might need to look
+35:23 at different things. Like if you're
+35:24 doing cloud stuff, this might be
+35:26 Terraform, which I do as well. If there
+35:28 are more API related things, you might
+35:29 need to use those SDKs. But as long as
+35:31 your things are limited to what we
+35:33 mostly do is SSH style access, Scrapli
+35:35 is a really, really good choice for it.

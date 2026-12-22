@@ -1,0 +1,774 @@
+0:03 [music]
+0:05 Compliance as an enabling constraint,
+0:07 that is a hell of a topic. Uh but it's
+0:10 kind of a fancy way of saying you play
+0:12 the hand of cards you were dealt. Uh so
+0:15 don't you just wish that when you are
+0:17 designing a new system, you could build
+0:19 it the way that it should be done. Uh so
+0:22 maybe it's aligned to a reference
+0:24 architecture. It's simple, it's elegant,
+0:27 it's supportable, minimal baggage. All
+0:30 these things that just sound really good
+0:33 in your mind.
+0:34 Uh but then you come into the real
+0:36 world. There's a wrinkle. The reference
+0:38 architecture does not fit with your org
+0:41 policy. Uh the network's complex and
+0:45 securing complex networks at scale can
+0:47 be difficult.
+0:48 It also um oh man uh be much easier for
+0:53 me if I could just have an exception. Uh
+0:55 but this talk is about being a a bit
+0:58 intentional about exceptions and not
+1:02 keeping in mind that that exceptions are
+1:03 a debt that you will need to uh need to
+1:07 pay eventually.
+1:09 Uh so first about us or about me. Uh I
+1:12 work on network automation for
+1:13 Microsoft's critical infrastructure. Uh
+1:15 think of the networks behind power,
+1:18 cooling, uh physical security.
+1:21 Um though I work for Microsoft today,
+1:23 I'm just going to be speaking about my
+1:24 own personal experience. And Jeff.
+1:27 >> Yeah, Jeff Cayla. I am a architect at
+1:30 Network to Code. So my day-to-day
+1:32 responsibilities are helping great
+1:35 clients like Microsoft and Joey solve
+1:38 the most complex problems.
+1:40 >> Cool.
+1:42 All right. So
+1:44 uh when we're thinking about a design,
+1:47 uh we have lots of requirements, but for
+1:50 the sake of time today, I'm just going
+1:51 to focus on two main requirements.
+1:54 Uh the first one is that we want to
+1:56 honor network boundaries. So what I mean
+1:58 by this is even if we own multiple
+2:01 networks, like my team, we have multiple
+2:03 networks globally, that doesn't mean
+2:05 that those networks should be able to
+2:07 talk to one another. And I'm not talking
+2:09 about just data plane, I'm talking about
+2:10 management plane as well. And so we have
+2:12 to be really intentional about that. So
+2:14 like if you're going to have some sort
+2:15 of tool and you're supposed to keep this
+2:18 segmentation, you can't just have a tool
+2:19 that can reach into all of those things
+2:21 that becomes a very high value target.
+2:24 Uh so that's the first thing, we have to
+2:26 honor that. The second is that a source
+2:29 of truth needs to actually be true. And
+2:31 the TLDR there is just that I'm not
+2:34 going to rely or we can't rely on humans
+2:36 to do that.
+2:37 Um so um you could make the case Joey,
+2:41 if you just made all your changes
+2:43 through the source of truth, then you
+2:45 would never have to worry about drift
+2:46 detection and all the things that you uh
+2:48 need to to basically account for in
+2:50 order to make sure that the source of
+2:51 truth is true.
+2:52 And while that is true, it is a layer
+2:54 eight problem and not solved by
+2:57 engineering.
+2:59 So uh before we get into the the
+3:01 solution, I think it helps just for
+3:04 those unaware, there's two, I think
+3:05 functional things that uh that Nautobot
+3:09 provides.
+3:10 The first is we'll call it the
+3:12 automation platform aspect. This is how
+3:14 we do a thing. So on one hand, we can
+3:18 say uh we have scripts out the wazoo,
+3:22 right? We have so many scripts for
+3:23 different things, but what we really
+3:25 want is to be able to create a have a
+3:27 platform for how those scripts run, to
+3:30 have things like Rback and logging and
+3:31 auditing, monitoring, all those things.
+3:34 The second thing is the data platform.
+3:37 Data platform is think more source of
+3:39 truth, inventory, DCN.
+3:42 We we so the the inevitable problem we
+3:45 have here is that we want the aggregated
+3:48 view of the data in the data platform,
+3:50 uh but we also need to have the
+3:53 confidence in the the data from the
+3:56 network, which is only achievable by
+3:59 having either direct connections to
+4:01 systems which can log into the devices
+4:03 or if we log into the devices ourselves.
+4:07 Uh so here's the problem statement. I
+4:08 kind of teed it up a little bit before
+4:11 is that how do you do that when those
+4:14 systems by design cannot talk to one
+4:16 another?
+4:17 And I'll preface by saying can't talk to
+4:19 one another as in like an Autobot
+4:21 instance cannot directly communicate
+4:22 with another Autobot instance. Um so
+4:25 [clears throat]
+4:26 there are some instances where the
+4:29 ownership model gets a little dicey
+4:31 here, right?
+4:32 Like an automation platform instance is
+4:34 going to be able to go and interrogate a
+4:36 device, get whatever information it
+4:37 needs. I trust that data more than
+4:40 anything else in the entire fleet.
+4:43 But I need to be able to see that in the
+4:45 data platform. So from an ownership
+4:47 perspective, automation platform I would
+4:49 say is my top owner. On for for devices,
+4:53 things like devices, interfaces, IP
+4:55 addresses that they find on the network,
+4:56 stuff like that.
+4:58 On the flip side, the data platform is
+5:00 really beneficial for say
+5:01 organizationally, how do we think about
+5:04 things? Cool, what manufacturers are we
+5:05 going to support? What's our device
+5:06 types look like?
+5:07 Contracts, device lifecycle management,
+5:10 yada yada yada. So there's a need here
+5:13 where I need to basically I need to sync
+5:15 both ways.
+5:18 Uh so what I'll do is I'll I'll talk
+5:20 about the different solutions that we
+5:22 evaluated. And part of this, like if you
+5:24 just want to imagine a a scale, the far
+5:27 left hand side of the scale, not so
+5:29 complex. Far right hand side of the
+5:30 scale, more complexity. So we'll look at
+5:33 the three um the three uh solutions
+5:37 here. Uh and and the way that I like to
+5:39 think about design is that uh I think of
+5:43 complexity as almost like the currency
+5:44 for design.
+5:46 So the bare minimum of what I need in
+5:49 order to even get the solution working,
+5:51 I'll have at least some complexity
+5:53 there. But inevitably, we as architects,
+5:56 engineers, we have to make choices,
+5:59 tradeoffs when it comes to cool, um
+6:03 here's this compliance in order for us
+6:05 to to meet that. Okay, well that's a
+6:07 little bit of complexity. Well, is it
+6:08 going to scale? Is it Is there a new
+6:12 feature that I need? Um these are all I
+6:15 think of these are all just as being
+6:16 purchased with complexity.
+6:18 So the the idea here is that the
+6:20 ceiling, so I talked about the floor,
+6:21 the ceiling is really variable and it
+6:24 really depends on I would say like not
+6:27 only what your team is is capable of,
+6:29 but also what you want to support.
+6:33 This is like when you have like like
+6:34 that inflection point where you're like,
+6:35 yeah, we could but should we? Like who
+6:39 wants to get that call at 2:00 in the
+6:41 morning about whatever this thing is?
+6:43 What are we kind of getting ourselves
+6:44 into?
+6:46 So for the first first solution, we
+6:49 said, okay, Nautobot instances, they can
+6:52 publish changes. As changes are made, we
+6:54 can go ahead and publish those. We'll
+6:55 send them to a to a message bus. What
+6:58 does that look like? Data platform has a
+7:00 topic. It updates it and we have
+7:02 subscribers kind of a, you know,
+7:05 subscribers for all the automation
+7:06 platforms downstream.
+7:07 And then flip that. Basically a fan in,
+7:10 fan out model, pub sub. Um we solve a
+7:15 couple things here. One, now I don't
+7:17 have to talk to from Nautobot instance
+7:19 to Nautobot instance. I just talk to a
+7:20 private endpoint to service bus. Um
+7:23 which great, meets my network boundary
+7:26 conditions, but like there are a lot of
+7:28 things about a message bus that does not
+7:31 seem very desirable to me.
+7:34 The first of which is that like there's
+7:36 a lot of them. And ultimately my team,
+7:39 we're network engineers and architects.
+7:40 We're not primarily software engineers.
+7:44 And so we look at this and I
+7:48 I look at this as saying, well, I don't
+7:49 really want to support this at the end
+7:51 of the day. This is more than I think
+7:53 what we can chew. Also, a message bus is
+7:56 events that happen in real time.
+7:59 Um and we wouldn't be able to leverage
+8:01 tooling that exists in the ecosystem. So
+8:03 a big one that exists for in is for in
+8:05 world is single source of truth, which
+8:08 is just your way of of sort of
+8:10 aggregating data from disparate systems.
+8:13 [clears throat]
+8:14 And SSOT under the hood uses diff sync.
+8:17 And diff sync is, you know, load data
+8:20 from two different data sources, diff
+8:21 them, and then sync them according to
+8:23 some rules. Hard to do that with a
+8:25 message bus. Also really hard to do that
+8:27 when you have all the message buses.
+8:31 So I didn't want to get into that. Total
+8:33 custom code. Next up, we'll look at the
+8:36 other end of the spectrum. What if we So
+8:39 SSOT, we we let's say we lean into the
+8:41 SSOT model. SSOT runs as jobs. Jobs run
+8:46 on workers. Workers can be segmented. So
+8:49 maybe what we start off by saying is
+8:50 like, cool, we have a single Nautobot
+8:52 instance, and it has some workers that
+8:55 are in the, we'll call it like high wall
+8:57 privileged space, which can talk to
+9:00 network devices.
+9:02 And then we have another set of workers
+9:04 which can talk to the data platform.
+9:07 Cool. But uh what we've effectively done
+9:11 is we kind of bent the rules around our
+9:13 design.
+9:14 So we didn't really
+9:17 maintain this type of of segmentation.
+9:19 Instead, what we did is we multi-homed a
+9:21 Nautobot instance um and made it such
+9:24 that it still has an attack surface in
+9:26 an area that I don't want it to have an
+9:28 attack surface in, and it has line of
+9:30 sight to my devices.
+9:32 The other problem is that if you think
+9:35 about
+9:37 uh data platform being northbound and
+9:39 automation platforms being southbound,
+9:41 we'll call it the the high security area
+9:45 is southbound.
+9:46 Automation platforms going from higher
+9:49 security to lower security.
+9:52 Hi security person. Yes, I need to to,
+9:55 you know, do this particular flow.
+9:56 Okay. The opposite is much is a much
+10:00 more difficult conversation because the
+10:02 entire way in which we authenticate, how
+10:04 we get the like the visibility into the
+10:07 data platform allowing it to communicate
+10:10 down into the automation platform
+10:12 instances is problematic. I should I
+10:14 should be clear SSOT is an outbound
+10:18 thing. Like I don't have an inbound
+10:20 session going to a celery worker or a
+10:22 Kubernetes job or something like that.
+10:24 This only really focuses on the outbound
+10:26 side. So for me to sync things from data
+10:28 platform down, I need to go from a
+10:30 celery worker down into an Autobot
+10:33 instance into a high security area.
+10:36 This is I would say
+10:40 uh complexity wise maybe not as complex.
+10:43 I don't have to implement some sort of
+10:45 mediary or like intermediate layer. I
+10:48 don't have to do any custom things. Uh
+10:50 but I would have to ask for an
+10:52 exception. And I know that I would get
+10:54 some heartburn on this.
+10:56 And honestly, exceptions for for for us
+10:59 and I'm sure for a lot of orgs, you
+11:00 don't get perpetual uh exceptions.
+11:03 It's like, cool, you get an exception
+11:04 for 6 months and then we have to have
+11:05 this conversation again for eternity.
+11:09 Uh so the last solution is let's take
+11:13 the good parts of service bus where we
+11:16 don't talk directly to Nautobot
+11:17 instances, but maybe we have uh a NoSQL
+11:20 database layer, right?
+11:22 Um and here, instead of us pushing
+11:25 messages around,
+11:27 maybe we push state. So each instance
+11:30 can write its state to the Cosmos DB
+11:33 layer.
+11:34 And then you still have a pub sub type
+11:36 of model, um but now you can have your
+11:41 actual state pushed in there and it's
+11:43 much easier to leverage diff sync
+11:46 because now you can load that data and
+11:48 do like kind of sit in that sweet spot
+11:49 of what SSOT is supposed to provide.
+11:53 So same thing. Um
+11:58 met our security boundary compliance
+12:00 side of things and we get to leverage
+12:02 the SSOT framework. So for me, this is
+12:04 like a good middle ground for us to say,
+12:07 okay, this seems like a reasonable way
+12:09 that we should solve this.
+12:12 Uh and with that, I
+12:14 transfer over to Jeff.
+12:15 >> Thank you, Joey. So, I'm going to be
+12:18 covering um three main topics um on what
+12:22 I'm going to be doing. The option that
+12:23 we chose, how we built it, and then
+12:27 finally, the challenges that we
+12:28 obviously hit along the way, or we
+12:30 wouldn't be giving this talk.
+12:33 So, let's dive into the winner.
+12:37 So, the winner, we chose option three.
+12:39 Option three fit, as Joey mentioned,
+12:42 really nice inside the rules that we
+12:44 were provided upfront.
+12:47 If we look at the shape of it, at the
+12:50 top, you have a data platform, and there
+12:52 will only ever be one data platform.
+12:55 Down below, you have n number of
+12:58 automation platforms.
+13:00 And those are all deployed in their own
+13:02 network, walled off from each other. In
+13:05 the center, you have your Cosmos
+13:07 database. Cosmos is our shared store.
+13:11 Um within that shared store, everything
+13:13 now communicates over the networks using
+13:16 the private link. Uh sorry, private
+13:18 endpoint. And um
+13:24 Sorry. Finally, as Joey mentioned, um
+13:27 one of the biggest elements of this was
+13:30 no new firewall flows had to be given.
+13:33 No new uh um security reviews had to be
+13:37 done.
+13:39 So, the very thing is we didn't build
+13:41 the sync engine. The sync engine is
+13:43 Nanobot SSOT with diff sync underneath
+13:47 that will load data from both sides.
+13:50 It will um create find the differences
+13:54 and then reconcile them. So, one thing I
+13:57 just want to mention is that already
+13:59 approved part.
+14:01 Uh I thought about it more and more as
+14:03 we went further on in the engagement of
+14:05 how important that was. I predict, I
+14:08 don't know if Joey would agree, but we
+14:10 probably saved tens, hundreds of hours
+14:13 uh and of delays. So, we didn't have to
+14:15 wait the security review. We didn't have
+14:17 to wait for firewall policy to be
+14:19 updated.
+14:21 So the the first big decision we had to
+14:23 make was how to set up the Cosmos
+14:26 database.
+14:28 And what that comes down to for Cosmos
+14:30 is something called a partition key. So
+14:33 a partition key, you can think of it as
+14:35 a drawer inside a filing cabinet.
+14:38 If you know what drawer you need to
+14:39 search, you're not searching the entire
+14:41 filing cabinet to find what you're
+14:43 looking for. So how we ended up setting
+14:45 this up is our primary partition key is
+14:50 going to be the instance name.
+14:52 Do you see there you have notbot
+14:53 instance? And then we decided, it's an
+14:56 optional feature inside Azure Cosmos, uh
+15:00 to do like nested content um within the
+15:04 partition key. So we we decided to do a
+15:07 secondary partition key and we use
+15:10 content type. So how many folks in here
+15:13 raise your hands are using not a bot or
+15:16 another Django app uh and you know what
+15:19 a content type is?
+15:23 Okay, three people.
+15:26 Um so that that's what that is. But what
+15:27 kind of data is it? And then finally,
+15:31 the data key is what holds all of the
+15:34 attribute uh attribute level details for
+15:37 an object.
+15:40 So when an instance does the sync, now
+15:43 we're talking about because we designed
+15:45 it this way, a uh model now is one slice
+15:50 of one model and that's a very fast and
+15:53 cheap query in Cosmos.
+15:56 So if you're not aware, Cosmos bills on
+15:58 request units.
+16:00 And if you need to query and that query
+16:02 has to search all partition keys, it
+16:05 slows down and it costs a lot more.
+16:08 So that was a very important part that
+16:10 we wanted to cover upfront was how do we
+16:12 make this fast, effective, and even
+16:14 though Joey owns the infrastructure,
+16:18 keep the bills, you know, decent.
+16:23 So, where three main problems ate most
+16:26 of our budget. Uh we have ownership.
+16:30 Who has permission to write and what?
+16:33 And then finally, what has to happen if
+16:36 that needs to change.
+16:38 Two, item potency. If I run the sync
+16:41 twice, the second execution should not
+16:44 result in any changes.
+16:47 And three, the most complicated is
+16:49 delete propagation.
+16:51 Deletes have to be predictable
+16:54 even when a connection might not be.
+16:58 So let's start with uh ownership.
+17:01 So you can see here, um our our general
+17:04 rule of thumb is if you create it, you
+17:07 own it.
+17:09 And what I mean by that is is per uh
+17:11 platform type that Joey talked about
+17:13 already. So you can see on the left, you
+17:15 have your data platform.
+17:17 That holds our global models, things
+17:20 like location types, manufacturers,
+17:22 prefixes. Those are globally going to be
+17:24 used by the automation platforms so that
+17:28 we are building objects based on the
+17:30 same reference data.
+17:33 Uh over on the right hand side, you have
+17:35 your automation platform.
+17:37 And that one will sync into the data
+17:39 platform and that owns the local models.
+17:42 Locally to that automation platform, in
+17:45 that environment, what does it know
+17:46 about?
+17:47 Things like devices,
+17:50 interfaces, racks, and so on. So, the
+17:56 model itself is enforced by SSOT.
+17:59 So SSOT really diff sync, okay? So what
+18:02 diff sync is going to do here is it
+18:05 knows the ownership and how we wrote the
+18:07 adapters is you can only write what you
+18:10 own.
+18:11 Simple, right? So this model worked
+18:13 really great out of the box until we hit
+18:16 two problems pretty much right away. Um
+18:20 the problem is around
+18:24 Joey's first task. I have a new data
+18:27 center. I need to plan it.
+18:30 And I need to plan racks. How do I do
+18:33 that? You can't build racks in the data
+18:35 platform. Our own rules specify if you
+18:38 don't own it, you can't create it. So
+18:41 what we had to do was essentially I'll
+18:45 I'll back up one one step and just say
+18:48 their solution for the planning is they
+18:51 have an Autobot app that helps them plan
+18:54 greenfields.
+18:56 Um it will um request all the resources
+19:00 and then it also generates all their
+19:02 configuration.
+19:03 So the SSOT adapter itself had to be
+19:06 built intelligently.
+19:07 And what we decided to do was build that
+19:09 with a basically a temporary ownership
+19:12 model.
+19:13 So um what we ended up doing with that
+19:17 is inside the SSOT adapter, we decided
+19:21 to say, okay, for planning only, for
+19:24 this temporary state, the data platform
+19:27 is indeed allowed to create objects that
+19:29 are owned by the automation platform
+19:31 under these conditions.
+19:33 That might be something like status
+19:35 planned. Um and we will write a generic
+19:40 transfer logic inside the SSOT adapter
+19:43 so that when that site comes online, so
+19:46 in this case, automation platform comes
+19:48 online, it now does have local objects.
+19:52 It can say, I own these now. And when
+19:55 the SSOT publishes from the automation
+19:59 platform side and the data platform side
+20:02 sees, oh, I own this specific object and
+20:06 now I'm learning it in the reverse
+20:07 direction.
+20:09 That must mean ownership needs to flip.
+20:12 And that's what we decided to do is flip
+20:14 the instant name the instance name on
+20:17 the Django, oh, sorry, excuse me, the
+20:19 JSON document.
+20:21 And that's what we do. that, that
+20:24 ownership transfer happens, it's simple.
+20:27 All of the original rules take over
+20:30 again.
+20:32 So, uh problem two.
+20:35 Uh uniqueness.
+20:37 So, Joey came to me and said, I might
+20:40 have data center one and it might have a
+20:44 rack called rack 01.
+20:46 And then I go to data center two and it
+20:48 might have a rack called rack 01. How is
+20:51 that going to be handled in the data
+20:52 platform?
+20:54 So, for this, um essentially I'll give
+20:57 you the non answer.
+20:59 Um what we decided to do is use
+21:01 location. So, in Joey's uh scenario, he
+21:06 does not actually have location names
+21:10 that are not unique.
+21:12 So, Natobot by default does have many
+21:15 objects that require location. They also
+21:19 have some that do not require location,
+21:21 but they're optional fields.
+21:23 So, we had to ensure that we um
+21:29 require location type on on our objects.
+21:33 So, for racks, you have a rack plus the
+21:35 location. Now you have a uniqueness
+21:37 value for the data platform to uh
+21:39 ingest.
+21:42 So, that was ownership.
+21:45 The next problem that we were uh making
+21:48 sure we got right was item potency.
+21:50 If I run a sync once or 100 times, I
+21:52 should always get the same result. This
+21:55 is the most boring feature in the whole
+21:57 system, but it is the most important.
+22:00 So, it's important to realize that we
+22:03 got this natively from diff sync and
+22:06 SSOT.
+22:07 We did not build this. We didn't have to
+22:10 build it. But it's important not to get
+22:13 in that trap, especially with AI right
+22:16 now, to go build something that already
+22:17 exists and works well.
+22:19 So, we decided to tune it.
+22:22 So, we we kept it simple. We used diff
+22:25 sync. It works well. There was a few
+22:27 things we had to tune.
+22:30 Which brings us to um where we were not
+22:33 good enough.
+22:35 So, I'm going to tell you
+22:39 the scariest part of the whole system.
+22:42 So, you can imagine
+22:44 um the sync is running.
+22:48 That sync runs
+22:50 Cosmos blips for 30 seconds. Don't know.
+22:53 I'm not going to give an example of what
+22:54 that would mean, but no data is
+22:57 returned.
+22:59 If you put yourself in DiffSync shoes,
+23:02 what is the difference? Locally, I have
+23:05 thousands of objects. I query Cosmos to
+23:08 get the remote instances objects,
+23:11 and it came back with empty data.
+23:14 Are those deletes or is that actually
+23:17 empty data? So, we had to solve that
+23:20 problem.
+23:22 So, um
+23:24 what we decided to do is obviously we
+23:25 looked through some options. Cosmos on
+23:28 the first hand has a change feed, but by
+23:33 default, it doesn't monitor deletes.
+23:36 DiffSync, on the other hand, has many,
+23:38 many flags where you can tune how
+23:40 deletes actually operate, and those
+23:43 would have worked really well, but we
+23:45 decided we wanted something explicit.
+23:49 So, what we decided to do
+23:52 was um
+23:54 soft deletes. So, you can see here in
+23:56 the uh on the screen, we have a we added
+23:59 a key called deleted.
+24:02 Deleted is created on every single
+24:03 document that is created, so every
+24:05 single sync, and it's on it's set to
+24:08 false by default, obviously.
+24:11 And what will happen is essentially when
+24:14 a owning instance deletes an object, on
+24:17 the next sync that it does upstream
+24:21 into Cosmos, it sets that flag to true.
+24:25 Now, every consuming Nautobot instance,
+24:27 in this case, we can say all of the uh
+24:30 automation platforms
+24:32 have an explicit trigger to know this is
+24:35 actually deleted
+24:37 versus the data I got back was empty.
+24:41 So that's a very key thing to remember
+24:43 here is that those are not the same
+24:46 thing. So if you can take one thing out
+24:48 of my half of the conversation, I would
+24:51 say when you're building a sync, empty
+24:53 is not the same as deleted. So the key
+24:56 thing at the end there is we stopped
+24:57 inferring deletes and we made them
+25:00 explicit. So I'm going to hand it back
+25:02 over to Joey. He's going to take you
+25:04 through kind of our final key takeaways
+25:06 and then uh we should have some time for
+25:08 Q and A.
+25:09 >> All right.
+25:11 Three things.
+25:14 First, when you are designing a system,
+25:16 pay in complexity, not exceptions. Uh
+25:19 exceptions a lot of times feel like the
+25:21 path of least resistance, but
+25:23 [clears throat]
+25:24 uh there's a saying like you don't
+25:26 really remove complexity, you just shift
+25:27 it to somewhere else.
+25:29 That's basically all you're doing is
+25:30 you're making it someone else's problem.
+25:34 Uh know your budget. Uh not monetary, uh
+25:37 that's important too, but what do you
+25:39 want to support? Like, you know, what's
+25:41 what's your operational budget of uh
+25:44 what you
+25:46 just really for you and your team,
+25:48 what's going to make sense in terms of
+25:49 like that complexity sweet spot for you
+25:51 to solve the the problem that you're
+25:53 trying to solve uh but not overpaying
+25:56 for it.
+25:58 And uh last, this part of just
+26:00 mitigation a little bit, but just own
+26:02 what you need to own. In our case, yes,
+26:05 we could have probably
+26:08 sent a bunch of our of our folks with a,
+26:12 you know, some copilot and Claude and
+26:14 built our own sync engine.
+26:17 Uh but I didn't want it doesn't make
+26:19 sense to uh reinvent the wheel. Uh so in
+26:23 our case, we took SSOT, looked at the
+26:26 delta of what was missing and then we
+26:28 just added just that part. So, um be
+26:31 thoughtful about what ownership means to
+26:34 you and your team. Uh and you know, it
+26:39 it it always feels it feels nice to
+26:40 build things.
+26:42 Uh but part of it is like living with
+26:45 the consequences of of what you've built
+26:47 over the next three to five years. And
+26:50 so just be thoughtful about it.
+26:53 Questions.
+26:56 >> I'll I'll take a little bit of moderator
+26:57 privilege and I have one. The soft
+26:59 delete you talk you talked about
+27:00 deletes. I was like, oh yeah, okay, I
+27:02 know that problem.
+27:04 How long do you keep that soft delete,
+27:06 you know, delete true in there before
+27:09 you have confidence that you can
+27:10 actually just remove the information?
+27:13 >> Yeah, so we are still using the default.
+27:16 So that's probably one bullet point I
+27:18 missed with the nerves, but um yeah, so
+27:21 Cosmos by itself has its own native TTL
+27:24 for deletes. So we can set that however
+27:28 we choose to. Right now it's set the
+27:29 default, which I think is three months,
+27:31 180 days. Um I think that'll be
+27:35 something we have to tune as we get a
+27:36 little bit further in the journey.
+27:38 >> Okay, I didn't know if you had some sort
+27:39 of close loop all the depending systems
+27:43 have now deleted it so I can go ahead
+27:44 and remove it or anything like that in
+27:45 there.
+27:46 >> Yeah, not not today.
+27:47 >> Okay.
+27:48 Cool.
+27:49 >> And maybe I can ask one of just just for
+27:52 hand, you know, raising.
+27:54 >> Yeah.
+27:54 >> How many people have like a source of
+27:56 truth that they would think they need it
+27:58 to be federated similar to this due to
+28:02 security constraints or
+28:05 anything like that.
+28:06 Okay. So we we hear it quite a bit. I'm
+28:10 just curious with this audience, how
+28:11 many we have.
+28:15 >> All right. Other questions? Okay. I see
+28:17 you back there on the start up here.
+28:21 >> I'm just going to ask what might be a
+28:22 stupid question and this doesn't need a
+28:24 long answer, but what is DiffSync?
+28:28 >> Okay. Yeah, DiffSync is a network to
+28:30 code Python library. That library
+28:34 was built to do this exact thing. Take
+28:38 source data, so load the source data.
+28:41 You load the destination uh remote
+28:43 system data.
+28:44 And in the middle of this sync, you're
+28:46 actually uh able to define a base model
+28:49 and map how those would actually map
+28:51 between the two systems. So if you had
+28:55 uh system A, maybe the field comes back
+28:57 from the API as SN for serial number,
+29:00 but on notabot, it comes back as serial.
+29:02 Inside that base model, you're able to
+29:04 do that mapping. And then its um base
+29:07 capabilities are to do loading all those
+29:11 models together, doing an actual diff,
+29:13 finding only the differences, and then
+29:15 you can use the default or write your
+29:17 own crud methods to the remote system.
+29:21 >> Hey, just curious with um with you being
+29:23 at Microsoft, how much um did you use um
+29:28 AI in this whole development process and
+29:32 yeah.
+29:34 >> I would say
+29:36 I'm much more friendly towards AI on
+29:39 implementation.
+29:41 I'm much more confident in my ability to
+29:45 look at our ecosystem and figure out
+29:47 where landmines are going to be.
+29:49 So if I was asking AI about what are
+29:53 good intermediate data stores that I
+29:55 could use for something like SSOT,
+29:59 that I think is fair game.
+30:01 But taking a look at say what I think
+30:04 our team can operationalize, what I
+30:07 think about what fits within our
+30:09 security model, those things are just
+30:13 That's the value I think that as a as an
+30:15 individual contributor that I bring to
+30:17 the table that AI can't supplant.
+30:19 >> Uh a question on the ownership side, do
+30:22 you do it on a per resource basis or per
+30:24 field within the resource itself?
+30:26 >> Uh today that is all basically the full
+30:28 object. We we haven't done any type of
+30:31 mix uh say device
+30:34 name is owned by one, but the the serial
+30:36 number owned by another. We're not doing
+30:38 any mixed uh objects.
+30:40 >> Because I think potentially you could
+30:41 solve the problem of your rack thing
+30:44 >> Yeah.
+30:45 >> that you have to now flip the ownership
+30:47 uh if you would do it at a more granular
+30:49 level potentially, but yeah, that's
+30:51 right.
+30:52 >> Yeah.
+30:52 >> Maybe we have to discuss offline.
+30:54 >> Maybe in the future.
+30:55 >> Yeah. All right.
+30:57 >> Um, I'm I'm curious, what's next for you
+31:00 guys? You you've built this.
+31:02 Um, what other automations are you
+31:03 looking to take advantage of moving
+31:05 forward um that you feel comfortable
+31:07 managing with what you built now and
+31:10 what you you think your team can handle
+31:11 moving forward?
+31:13 >> I would say for for us
+31:16 implementing anything has like a really
+31:18 long tail. Like when I first started
+31:21 here, it was like, cool, I'm going to do
+31:22 a design for a data center.
+31:25 It's like and I completed that design
+31:26 and then two years later, they're like,
+31:28 cool, that data center just went live.
+31:30 It's like, oh
+31:32 my gosh. So what's next is honestly the
+31:37 it's not building.
+31:39 The next is is operationalizing,
+31:41 building process, you know,
+31:44 gaining momentum. Like momentum is super
+31:47 hard to to get um at scale.
+31:51 And so it's it's about
+31:55 cool, now that we've built it, let's get
+31:57 the value out of it.

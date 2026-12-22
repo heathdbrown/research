@@ -1,0 +1,937 @@
+0:03 [music]
+0:04 I'm happy to be back. So I guess, you
+0:06 know, welcome to AI con. I mean,
+0:08 AutoCon. Uh, who's sick of hearing AI
+0:10 talks?
+0:12 Yeah. Well, sorry. Uh, you're a captive
+0:14 audience. There's no other tracks, you
+0:15 have to listen to AI yet again.
+0:17 Um, also thanks, uh, welcome to Tucson.
+0:19 This is my hometown. So I hope everybody
+0:21 gets, uh, had a chance to get out, enjoy
+0:22 some nature, find some good Sonoran hot
+0:24 dogs, uh, get out from the hotel and
+0:27 find some good beer around town. Um,
+0:28 there actually is a lot of fantastic
+0:30 beer they're making, uh, around Tucson.
+0:32 Um, and again, thanks to, to Scott and
+0:34 Chris for putting this on and actually
+0:36 accommodating my schedule. Um, I was
+0:38 originally supposed to be at another,
+0:39 uh, conference the first half of the
+0:41 week to talk about, to talk about the
+0:42 same thing here.
+0:43 Um, but you know, somebody decided to
+0:45 deploy, uh, to prod on a Friday and
+0:48 grounded all the air traffic. And that
+0:50 all just kind of, uh, you know, held
+0:52 over until my flights got canceled last
+0:54 minute and I couldn't get up to, get up
+0:56 to Chicago.
+0:57 So I'm going to talk about, uh, the
+0:58 stuff we've been doing for the past
+0:59 couple years. I did present sort of the,
+1:02 the alpha version of this, uh, at the
+1:04 last AutoCon. Uh, and you're going to
+1:06 see where we've gotten, uh, you know,
+1:08 where we've ended up since then. And I,
+1:10 you know, hopefully part of it is to,
+1:11 you know, share our journey but also
+1:13 show like what we've done, what we've
+1:14 developed, and how we've made changes,
+1:17 um, changes to all that. Um, so why are
+1:20 we doing, you know, why, why, why do we
+1:23 want to use AI and LLMs for network
+1:25 troubleshooting?
+1:27 So I'm going to talk about context, uh,
+1:29 but not LLM context. Uh, this is human
+1:32 like situational context.
+1:33 So when, when something happens, there's
+1:35 an alarm, uh, or you get a ticket, an
+1:39 engineer gets it and they has to, they
+1:40 have to establish context. You know,
+1:42 who's the customer? They have to look up
+1:43 the CRM.
+1:44 They have to look at what the outage is.
+1:46 Maybe they have to pull in telemetry.
+1:48 They have to pull in configuration from
+1:49 the configuration database, uh, the
+1:52 runbooks from the documentation. So an
+1:54 engineer spends a lot of time collecting
+1:55 all this information. So we had this,
+1:57 uh, you know, idea developed over, over,
+2:00 you know, the past couple years is:
+2:02 could we use AI and agents to help
+2:04 collect that information, provide better
+2:06 context to the engineer, uh, so they
+2:08 could, you know, reduce their, you know,
+2:09 mean time to, uh, mean time to repair?
+2:13 Um and so I'm going to, you know, talk
+2:15 about what we've done and what we now
+2:16 actually have uh finally uh in
+2:18 production. And it and it sort of
+2:21 started I've been doing this for about
+2:23 just over two years. Um you know,
+2:27 LLMs were taking off. Uh you know, we
+2:29 were we had a couple people poking at
+2:31 what could we do, you know, with AI in
+2:34 our space.
+2:35 What could Internet 2 do to help its
+2:36 members, you know, figure out what was
+2:38 going on with AI uh and how to develop
+2:41 tools? Um so I wrote an original chatbot
+2:45 um back in this was back in the rag days
+2:47 uh just to see like, you know, could we
+2:48 use it against our documentation to help
+2:50 engineers get, you know, get information
+2:52 out of our documentation.
+2:54 Um and then uh my VP sort of asked, you
+2:57 know, we we also had the we had a
+2:59 looking glass that we developed with an
+3:00 API and he was like basically, you know,
+3:02 can we use our looking glass to ask
+3:05 questions about the network?
+3:07 And I was like, no, that's crazy.
+3:08 There's no way an LLM can like ingest an
+3:09 API and ask questions and do the right
+3:11 thing and but I I did it anyway. I wired
+3:13 it up and amazingly it worked. Um it
+3:16 surprisingly, you know, I was surprised
+3:17 at how well it worked. Um and this was
+3:20 right around the same time that the uh
+3:22 Anthropic MCP blog post came out. So
+3:24 right around the same time we were
+3:25 we were pointing LLMs at APIs uh to to
+3:29 run our APIs to collect operational data
+3:31 for our network uh and then MCP came
+3:33 out. Um and so um what I'm now going to
+3:36 talk about is, you know, the sort of the
+3:38 the the journey we had for that. You
+3:39 know, that first uh that first chatbot
+3:42 uh internally it's code named called
+3:43 Howat. Um I've explained that before and
+3:45 maybe if there's time at the end, I can
+3:47 go through that again. And how we've
+3:48 transitioned, you know, since that
+3:50 original one um that you know, we
+3:52 presented uh last year at Autocon, you
+3:55 know, into, you know, migrating to
+3:57 LibreChat and Kagen and eventually just
+3:59 migrating to using um plugins for our
+4:01 harnesses and and why we got to that.
+4:05 So the first one we built, um we we used
+4:07 Streamlit UI. Um it was kind of they'd
+4:10 done some work. It's for data
+4:12 scientists, but they they'd done work to
+4:13 uh make it more uh make it, you know,
+4:15 user friendly for building chatbots. Um
+4:18 fast API backend to do some of the tool
+4:20 calling.
+4:21 Um the original, actually the first
+4:22 version was LangChain and LangGraph, and
+4:24 then I migrated to Pydantic uh Pydantic
+4:27 AI because we're a Pydantic house. I
+4:29 wanted to see what that looked like. On
+4:31 again, uh you know, on the back of this
+4:33 was the Looking Glass uh Looking Glass
+4:35 API.
+4:36 And this, you know, this kind of proved
+4:38 proved the concept. We showed it could
+4:39 do something. So you're going to see
+4:41 this this kind of diagram repeated over
+4:43 and over. Um this is sort of how I like
+4:46 to ask LLMs just to, you know, kind of
+4:48 gives me some understanding like can
+4:49 they go out to the network, pull enough
+4:52 information and draw draw a topology of
+4:54 the network.
+4:55 Like this is my ping test, you know, I
+4:57 I've built I designed and built, you
+5:00 know, big networks, high speed networks,
+5:01 and what's the first test network
+5:02 engineers always do like on a 400
+5:04 gigabit network is they send a ping. And
+5:06 they said they're, hey, look, we're
+5:07 done. So this is my ping test. Can you
+5:08 draw a diagram of my network? This is
+5:10 all in the lab still. Um so these are
+5:12 these are just lab devices. Um but we
+5:14 showed that, you know, with a with a
+5:16 simple uh uh uh uh single prompt, the
+5:19 agent go out, gather the data and draw
+5:21 and draw an ASCII diagram.
+5:23 Um
+5:26 Couple problems we had. One one the
+5:28 biggest problem we had were again,
+5:29 context, but situational context. Um
+5:31 this was only connected to the Looking
+5:33 Glass uh API. So if I were to ask a
+5:36 question about one of my member networks
+5:38 like, you know, where are all the routes
+5:39 coming from Sun Corridor? Sun Corridor
+5:41 is the Arizona regional network uh here
+5:43 in Arizona. Um I always use them as an
+5:45 example. I, you know, I helped operate
+5:47 that network uh many years ago. Um
+5:51 but it didn't know who Sun Corridor was.
+5:52 It didn't know what routers to log in or
+5:53 what to do. So the chatbot would just
+5:56 log in, start logging into random
+5:57 routers, start trying to figure
+5:58 something out and eventually time out,
+6:00 hit too many tool calls or just uh time
+6:02 out.
+6:03 Also we realized we were just
+6:04 maintaining we were maintaining this
+6:06 chat uh this chatbot, you know, 2,000
+6:08 lines of code, um just to maintain the
+6:11 UI, the background, the conversation,
+6:13 the memory. I mean, it was really great
+6:15 to do all that. I got a lot of
+6:17 understanding about how that's how those
+6:19 systems work, how the messages work, how
+6:21 memory works, how context works, but I
+6:23 shouldn't be maintaining all this. Um
+6:26 and we just we needed more. Like we
+6:27 needed a connection to more MCP servers.
+6:29 We needed a feedback mechanism so when
+6:31 it was answering questions for our
+6:32 network engineers, they could, you know,
+6:34 provide immediate feedback like did this
+6:36 answer your question? Yes, you know, yes
+6:37 or no, why or why not?
+6:39 Um and alert us to when things were uh,
+6:41 you know, weren't working the way
+6:42 expected. We needed authorization on a
+6:45 multi-user support. And there were
+6:47 already lots there were even when we
+6:48 built this, there were libraries out
+6:49 there like LibreChat and Onyx. Again, we
+6:52 just we built our own to see what it was
+6:53 like. So, we went down the path of
+6:55 deciding, you know, should we, you know,
+6:57 which one should we use? Um so we
+7:00 evaluated LibreChat, Onyx, even just
+7:02 doing it purely in, you know, Claude
+7:04 desktop or Claude code.
+7:06 We didn't choose the Claude approach uh
+7:08 at that time, and you'll see that
+7:09 changes. One, I didn't want to be vendor
+7:12 specific. I didn't want to, you know,
+7:13 paint us into a corner. But also part of
+7:15 what we're doing here is we're we're
+7:17 developing a framework that we we
+7:19 release to the community. We want our
+7:20 members to be able to leverage this.
+7:22 It's a it's a lot of what we do in the
+7:24 in the kind of higher ed internet 2
+7:26 community. We, you know, there's a lot
+7:27 of collaboration just like there's
+7:28 collaboration here, and our members were
+7:30 asking if we could, you know, provide
+7:32 something to them. Uh so that wasn't
+7:33 going to work with Cloud desktop because
+7:34 not everybody, you know, was using
+7:36 Claude or, you know, had enterprise
+7:37 accounts.
+7:38 Um Onyx at that time was still primarily
+7:40 a rag platform. Um it had MCP
+7:43 capabilities, but they were pretty new.
+7:45 Uh whereas LibreChat was pretty mature
+7:47 as a as a chat front end. And its
+7:49 primary feature uh that helped us make
+7:52 that decision, it has
+7:53 multi-conversation. So I can I can ask I
+7:56 can have a chat session with uh, you
+7:59 know, ask one question of two different
+8:00 LLMs and I can see that output side by
+8:02 side. I can see how fast um the LLM's
+8:04 responding, and I can also see the the
+8:06 quality of the output. Um and that was
+8:09 sort of our first evaluation framework.
+8:10 Uh nothing programmatic, it was just
+8:12 human evaluation. You know, ask a
+8:13 question, see the answer side by side.
+8:17 Um
+8:19 And so here, like I said, you see that
+8:20 diagram repeated, you know, it started
+8:22 to look a little bit nicer. Um like this
+8:24 is without um we didn't install anything
+8:27 here. We didn't install Mermaid or any
+8:28 kind of backend, but this is LibreChat
+8:31 uh talking uh uh uh you know, asking the
+8:35 question, getting back and generating a
+8:37 diagram.
+8:38 And yeah, and this is still our, you
+8:41 know, lab environment. So what what does
+8:43 it what does that stack look like? Um so
+8:45 I mentioned LibreChat. Um in that in our
+8:48 case, we just use it as a chat front
+8:49 end. We actually didn't use any of the
+8:50 agents built in. Uh on the back end, we
+8:52 were using KAgent, which is a Kubernetes
+8:55 operator um for standing up declarative
+8:57 agents. Um once it's installed in
+8:59 Kubernetes, you just have to install you
+9:02 just have to define an agents file in
+9:03 YAML. And that's really just your
+9:04 prompt, what MCP servers you're
+9:06 connecting to, on what to and which of
+9:08 those tools it can call on that MCP
+9:10 server. Makes it super easy to stand up
+9:12 uh uh an agent or a collection of
+9:14 agents.
+9:14 And we sort of had this idea that we
+9:16 wanted to, you know, try a multi-agent
+9:18 approach. Um so we have LibreChat on the
+9:21 on the as the UI, the front end, um
+9:23 talking to KAgent, uh talking to um and
+9:26 then each of those agents, you know,
+9:28 talks to an MCP server. And we kind of
+9:30 designed it that it was, you know, one
+9:31 to one. We'd have a we'd have an agent
+9:33 uh mapped to a single MCP server. So,
+9:36 you know, we started also expanding the
+9:38 uh the access that we had to enter the
+9:40 data we had. So we we wrote an MCP
+9:42 server for our configuration database.
+9:44 Um we wrote one for um TSDS as our time
+9:47 series uh data service. Uh so pulling
+9:49 our metrics. Uh NSI is a layer two uh
+9:53 provisioning service that we use for our
+9:55 international collaboration.
+9:56 And once again, you know, stellar
+9:57 looking glass.
+10:00 Uh again, I I I mentioned we I wanted to
+10:02 try the multi-agent approach. Part of
+10:04 that was to isolate context for each of
+10:06 the sub agents. They had a very specific
+10:08 task. They'd collect their data, they'd
+10:09 return that up. So we have a a
+10:11 supervisor agent. Um its job, it's it's
+10:13 the main entry point into our stack. Um
+10:16 you ask a question, it it you know, kind
+10:18 of follows a workflow um of how to do
+10:21 network troubleshooting and then
+10:22 determines which of those, depending on
+10:24 the question you're asking, which of
+10:25 those sub agents it can farm work out
+10:27 to.
+10:27 And it can also do this in parallel. So
+10:29 if it knows that it can get answers from
+10:31 three agents at once, it'll ask those
+10:33 three agents at the same time, let them
+10:35 go out, collect the information and come
+10:37 back. Um so again, so we have a
+10:39 supervisor uh that can do
+10:40 troubleshooting. We're also at the same
+10:42 time trying to work on alarm correlation
+10:44 engine. Um the biggest task our service
+10:47 desk has is you know, what, you know, if
+10:49 you have one or two alarms come in,
+10:51 something's down, that's pretty easy to
+10:53 feel out, you know, figure out that's
+10:54 related to this incident. But what
+10:56 happens when we have a, you know, a
+10:57 fiber outage? We get a fiber cut. We're
+10:59 going to get alarms in that fiber cut.
+11:01 We're going to get alarms on any
+11:02 services that might be running over that
+11:04 or if we have a node outage. You know,
+11:06 so one event can, you know, result in
+11:08 50, 100 or hundreds of alarms at once.
+11:11 And we're doing a lot of there is some
+11:12 automation behind that, but we're still
+11:14 doing a lot of manual correlation. So
+11:16 we're also trying to see what we can do
+11:18 with agents uh
+11:20 uh around alarm correlation. And
+11:21 actually one thing we found we figured
+11:23 out, um we're still working on this, is
+11:25 that the multi-agent approach doesn't
+11:26 always work for something like this
+11:28 because uh think some data gets lost in
+11:30 in the in the translation. And remember,
+11:32 the sub agents are only giving a summary
+11:33 back. Um and we actually figured out
+11:35 having kind of one monolithic agent
+11:37 working on alarm correlation was a lot
+11:38 better than the the uh the kind of
+11:41 multi-agent troubleshooting approach.
+11:42 Whereas on the other side, just generic
+11:43 troubleshooting, we we have a lot we've
+11:45 had a lot of success with again, having
+11:47 a single agent uh with a single task,
+11:49 you know, reporting back uh to the
+11:51 supervisor.
+11:53 Um
+11:54 and one reason we weren't with K agent
+11:56 is we're also working with Surf, who is
+11:59 the Netherlands uh research and
+12:00 education network, um on an agent to
+12:03 agent proof of concept. Uh they were
+12:05 already running K agent. Uh and nice
+12:07 thing about K agent is it automatically
+12:09 exposes all of your agents using the
+12:11 agent to agent protocol. So we wanted to
+12:13 see what that was like. And so, you
+12:15 know, Surf had their troubleshooting
+12:16 stack, kind of similar to ours,
+12:18 multi-agent. Um and we had um, you know,
+12:21 our stack and we would we would we set
+12:23 it up so their agents uh could call, you
+12:26 know, call our stack. Um we demoed this
+12:28 this past um summer at TNC, which is a a
+12:31 European networking conference. Um and,
+12:35 you know, showed, you know, we actually
+12:36 we demoed this live. Um the funny
+12:39 anecdote is that morning we're we're
+12:41 doing this Monday afternoon. Uh that
+12:44 morning, Peter and I were getting
+12:45 together working on this and it was from
+12:49 when he would, you know, start his query
+12:51 on his agentic stack to when he would
+12:52 get data back, it was taking about 6
+12:54 minutes.
+12:55 And we're like, well, one for a live
+12:56 demo, that's not great, obviously. But
+12:58 we were just kind of frustrated like,
+12:59 man, 6 minutes, this should be a lot
+13:00 faster. But when you when you think
+13:02 about it, you know, this is uh an
+13:04 international, you know, network
+13:06 engineering collaborate network
+13:07 troubleshooting collaboration.
+13:09 6 minutes is pretty good. Like normally,
+13:11 you know, that's going to, you know,
+13:12 take a lot more than 6 minutes. It's
+13:13 going to take hours, days, and we've
+13:15 seen it take weeks, you know, like we
+13:17 have a 6 to 9 hour time difference. You
+13:19 know, they're not calling our NOC
+13:20 coordinating, okay, what's whose whose
+13:22 end is it is is the problem really on?
+13:25 Getting people on the phone at the same
+13:26 time across time zones. 6 minutes is
+13:28 pretty darn good. Um we did get it down
+13:31 to 3 minutes, um some prompt tuning and
+13:33 switching stuff to high Q and doing some
+13:35 other stuff, which was good for the
+13:37 demo. But we did successfully demo
+13:38 demonstrate this. So, live on stage, we
+13:41 provision a circuit with our circuit
+13:43 circuit provision software. Um Peter
+13:45 Borz uh he's presented at uh the
+13:47 European Auto Cons.
+13:49 Um then, you know, asks his his agentic
+13:52 stack to, you know, go look at this
+13:54 circuit the circuit we just provisioned.
+13:56 Um, you know, is it operational? You
+13:58 know, and his his agentic stack looked
+14:00 up his side, saw everything that was
+14:02 working, called out to our side, got
+14:04 data back on the circuits, you know, our
+14:06 everything was good on our side and
+14:07 reported back. And so, you know, we use
+14:08 an agent to show, you know, across our
+14:10 networks um that you can ask uh, you
+14:13 know, an agentic stack um about, you
+14:15 know, networks. And so this this is
+14:17 continuing on. Um we are going to expand
+14:20 this. We're also looking to expand with
+14:22 some of our other international partners
+14:24 and, you know, is this something we're
+14:25 that people are interested in having our
+14:27 stacks talk to each other?
+14:29 Um I mean the biggest issue we're we're
+14:30 kind of dealing with right now and sort
+14:32 of waiting on the uh the the rest of the
+14:36 ecosystem uh to to figure this out is,
+14:38 you know, authorization. You know, how
+14:40 do we deal with authorization from, you
+14:41 know, that it's my agent stack is
+14:44 representing me and who's it allowed to
+14:46 call into on these uh across these other
+14:48 organizations?
+14:52 But we did change uh yet again. So uh
+14:56 basically version three. So something
+14:58 that something happened one day.
+14:59 Actually these two events happened on
+15:01 the same day which was was pretty
+15:02 interesting that that triggered this
+15:04 change. Um
+15:07 One, I mean just uh three months ago
+15:09 now, I I got um resources to spin up a
+15:13 new team. So I'm now running an A we we
+15:15 call it AI Ops. I'm running an AI Ops
+15:17 team um to kind of put more resources
+15:19 behind this and figure out what else we
+15:20 can do at, you know, to solve our issues
+15:22 at internet too, but also, you know,
+15:24 what can we do to help help our
+15:25 community? So one of uh one of the the
+15:28 members of my team, uh you know, he came
+15:30 over uh he was doing some uh AI
+15:33 development work but on the cloud side.
+15:35 Um he he knows nothing about network
+15:37 engineering. Um and so like AJ brought
+15:39 up in his talk the other day, there's a
+15:42 there there's an advantage to that
+15:43 because he's going to ask questions. He
+15:44 doesn't have assumptions on on on how to
+15:46 operate networks. Um and so he was
+15:48 sitting down with our engineers asking,
+15:50 you know, what what what do you do? Like
+15:52 how do you interact with the network on
+15:53 a daily basis?
+15:54 Um and you know, he saw that most
+15:56 engineers were logging into a, you know,
+15:58 into a CLI, you know, log into terminal
+16:00 SSH into routers and doing it all on
+16:01 CLI. Something he hadn't seen before um
+16:04 in in the work he did.
+16:06 Uh so one thing he did because he wanted
+16:07 to, you know, uh put something together
+16:09 to help them out is he uh vibe coded a a
+16:13 a terminal MCP server. I mean those
+16:15 definitely exist now. now I don't I'm
+16:17 not saying it was one of the first ones.
+16:18 It was more of an idea he had and he
+16:20 also just kind of wanted to mess around
+16:21 with vibe coding um and writing it in
+16:23 rust. Um and he showed that off to me
+16:26 that day and it just was it kind of
+16:27 struck me how this is really
+16:28 interesting. Um it's it's read only, you
+16:30 know, the the the LLM can't, you know,
+16:33 the uh the agentic stack can't write
+16:35 anything to the terminal. But it means
+16:37 it at least an engineer is only copying
+16:38 one, you know, copying one way. They're
+16:40 they're writing they're running a
+16:41 command, they're getting some diagnostic
+16:42 output, they're getting logs, and the
+16:44 LLM's immediately ingesting that and it
+16:46 can start to make inference on that. You
+16:47 can ask it questions and then it might
+16:48 say, oh hey, I need more information.
+16:50 Here's the command you can run.
+16:51 At least the, you know, and the engineer
+16:53 copies and pastes that back over.
+16:55 The second thing that happened that day
+16:57 is um you know, I was working on our um
+17:00 uh you know, tweaking our stack and I
+17:02 got a slack message from one of our
+17:03 network engineers.
+17:04 Uh a few weeks prior to that, I had just
+17:06 um
+17:08 uh posted in Slack all of our MCP
+17:10 servers we had written. Nothing with
+17:12 really any instructions just saying, hey
+17:13 folks, here's some MCP servers.
+17:15 You know, we they didn't they didn't
+17:17 have access to our stack yet because,
+17:19 you know, it was pretty fragile. Um
+17:21 things weren't working. I didn't want to
+17:22 put something in front of them that was,
+17:24 you know, going to fail because they
+17:25 were never going to come back to it.
+17:26 But I so I just put our MCP servers out
+17:28 there. Um little did I know some of our
+17:29 network engineers, you know, ran with
+17:31 it. They took those MCP servers, uh they
+17:33 configured them in Claude code and they
+17:35 were using them actively. They were
+17:37 pulling configuration from the database,
+17:38 they were uh pulling operational
+17:41 information uh from the live network. Um
+17:44 he went into uh he had an issue with one
+17:46 of the MCP servers. I think it was the
+17:47 configuration database.
+17:49 Um and I think he was using Claude code
+17:52 to troubleshoot it, try to figure out
+17:53 what was wrong. Claude code realized, I
+17:56 don't know how, um figured out the I
+17:58 wrote the MCP server and then slapped
+18:02 me, you know, through his Claude code.
+18:04 His Claude code was connected to Slack.
+18:05 So I got a message from, you know, Matt
+18:07 Hoffman, network engineer, but the at
+18:08 the bottom it said at Claude. And so I I
+18:11 honestly I hadn't even done that myself,
+18:12 didn't know that was possible. So I I
+18:14 slacked him back and was like, well one,
+18:16 how did you just slack me?
+18:18 Uh that's really cool. And he basically
+18:19 said, oh, Claude I Slack you with all
+18:21 this information uh about the MCP
+18:23 server. I was like, that's awesome. Um
+18:25 that it figured out that I was the one
+18:26 who did wrote it, that I was in the
+18:28 Slack instance and it could message me.
+18:30 Um and then, but also what was more even
+18:32 more interesting and more important that
+18:34 I realized our network engineers were
+18:35 using this. It's not something that I
+18:37 had, you know, told them to use. I just
+18:38 provided it and they were actively using
+18:40 it and it was becoming a an important
+18:42 part of what they did.
+18:44 And that's the day I had this
+18:45 realization. Uh well, one, that one, I
+18:48 should release this as a, you know, as a
+18:51 at least a Claude plugin. So, Internet
+18:52 to around the same time also um went to
+18:55 Claude Enterprise uh nonprofit.
+18:58 Um so now everybody in the organization
+18:59 has access to Claude, um desktop, Claude
+19:02 code, all the Claude tools. Um I should
+19:04 make it easier for them to install uh
+19:07 these MCP servers because there's six of
+19:09 them at this point.
+19:11 Also, like I hadn't ever written a
+19:13 Claude plugin before, realized, well, it
+19:14 can define skills. Skills are just like
+19:16 my my sub agents uh that I already
+19:19 written. So we basically mimicked the
+19:21 same prompt prompt in the sub in those
+19:24 sub agents in my agentic stack as skills
+19:27 for Claude code.
+19:28 And Claude code actually also Claude
+19:30 also can do sub agents. Um so we we we
+19:33 basically those are just loading those
+19:35 skills, but I basically have some top
+19:36 matter that says, you know, if this is a
+19:39 complex task, if there's a few things
+19:40 you need to do, well, launch a sub agent
+19:42 instead of just running it in your
+19:43 normal session. So we released that, um
+19:46 installed that org wide, let let people
+19:48 run that. And then we have the
+19:50 realization
+19:53 that
+19:54 you know, this whole agentic stack what
+19:56 we had, LibreChat, K agent, you know, we
+19:59 were spending a lot of time maintaining
+20:00 that. Um I always considered it fragile.
+20:02 Um I mean, it does work, but you know,
+20:04 you have timeouts at every piece of the
+20:06 stack, you have to tweak, you have to
+20:07 understand. And never once, you know,
+20:09 while using Claude as my interface to
+20:12 our plugins, did I ever see any issues
+20:14 like that. It doesn't time out. Now, a
+20:16 query might take 10 minutes because
+20:17 you're asking something complex, but you
+20:19 know, they've done a the engineers, you
+20:21 know, Claude, Anthropic pays their
+20:23 engineers a lot than it pays me. And
+20:25 they can write good, you know, they're
+20:26 writing good code. Well, actually,
+20:27 they're not writing code anymore. I
+20:28 don't know the current stat. 90% of all
+20:30 new code in in Claude code is written by
+20:33 Claude code.
+20:35 Um
+20:36 but they have a really good platform and
+20:38 it works really well and it does sub
+20:40 agents and it knows how to, you know,
+20:42 coordinate that and, you know, I don't
+20:44 see any timeout issues and we're getting
+20:45 really good data back from it.
+20:47 So we made the decision to, at least for
+20:50 now,
+20:51 that we're going to drop our whole, you
+20:53 know, web stack
+20:55 and just go all in on Claude code.
+20:58 Um now that again, that works for us
+20:59 because we're Claude enterprise. It
+21:01 doesn't work for our community. Um
+21:05 but we also decided, well, we can just
+21:07 release this as plugins for any of the
+21:08 harnesses out there. Um our value is not
+21:12 in in, you know, maintaining a software
+21:14 stack. Our value is in defining these
+21:17 skills and these sub agents and having
+21:19 the right MCP servers on the network.
+21:21 It's, you know, I know how to do network
+21:22 troubleshooting. I know how LLMs think.
+21:25 Our value is, you know, combining those
+21:26 two and and and curating them into a set
+21:30 of, you know, essentially skills, uh,
+21:32 you know, and sub agents that can do
+21:33 that work. And, you know, so now I'm
+21:35 just a, um, a markdown editor. I mean,
+21:39 that's what I do. Like I'm just like I'm
+21:40 just editing markdown. Um but but it
+21:43 works really well. Um so we actually
+21:45 right now we have this and I'll and I'll
+21:47 have links later on. Um so we our
+21:50 current framework is we we sort of have
+21:53 this core we call Holla core. It's it's
+21:55 our skills. It does contain our MCP
+21:57 servers that are specific to our
+22:00 network. We got to figure out, you know,
+22:01 we got to do some repo management and
+22:03 figure out what makes the most sense to
+22:04 make this uh easier for people to use
+22:07 and understand.
+22:08 Um but then we have a compose script. Uh
+22:11 you so you clone our repo, you create a
+22:13 new repo, um you know, that that points
+22:16 at that one and you have a compose
+22:17 script that you basically say, you have
+22:19 an overlay file that says what skills do
+22:21 you want to use? Or by default, it just
+22:22 takes all the skills you've already
+22:23 written. You can add your own skills.
+22:24 You can add your own MCP servers for
+22:26 your network, and you're going to need
+22:27 to. Your network is different than my
+22:28 network. You're going to want an MCP
+22:30 servers that talk to the tools on your
+22:32 network. Um but you generate it and
+22:34 it'll it generates the Claude code
+22:35 plugin, and just to show that we could
+22:37 do it, we also generate the open code
+22:38 plugin.
+22:39 And we just haven't gotten around to it,
+22:40 but we can generate, you know, the
+22:41 plugins for uh, you know, any of the
+22:43 major harnesses or somebody else that
+22:44 wants to collaborate on this or wants to
+22:46 use it can do the same thing. I mean,
+22:47 all all those are are just, you know,
+22:49 your set of skills with various, you
+22:51 know, JSON manifest files that just, you
+22:53 know, show the layout of what that
+22:55 plugin does and how it works.
+22:56 So this is what we have now today. Uh
+22:58 this is this is what actually is I
+23:00 finally in production. Um so our
+23:01 engineers have this. Um so we we again,
+23:04 we install this org wide, so any user in
+23:06 our organization has access to some of
+23:08 the tools.
+23:09 Our network engineers have access to to
+23:11 more um of the MCP servers or Claude
+23:13 calls them connectors. Um they can just
+23:16 go in that enable that, and when they do
+23:17 that in their cloud desktop, it's
+23:18 automatically enabled in Claude code
+23:20 and, you know, and then some of our MCP
+23:23 servers uh require authentication.
+23:26 Um so that's built in now um using
+23:28 OAuth. Um I'd like to extend that all
+23:30 the way down the stack to the API calls,
+23:31 but that's not that doesn't exist yet,
+23:33 but we're, you know, we're working on
+23:35 it. We're collaborating with the um
+23:37 Indiana University Globenoc. They are
+23:39 now they've they've stood up most of
+23:41 similar similar MCP servers that solve
+23:43 all these issues for us, so we'll be
+23:44 migrating to their stack. I don't want
+23:46 to maintain code that I don't have to.
+23:47 Like, yeah, cuz it, you know, like uh um
+23:51 as said, if you, you know, you build the
+23:52 car, you build the code, you own the
+23:53 code. I don't want to own all this code.
+23:56 So our plugin now defines skills and sub
+23:58 agents in our MCP servers. Again, our
+24:01 configuration database, our alert
+24:02 database, time series database, uh
+24:04 Rootbeer is a routing project uh that
+24:06 another uh member of Internet2 has been
+24:09 entirely vibe coding to kind of help
+24:11 people understand um routing and most
+24:13 more more importantly routing anomalies
+24:15 um on our network and globally.
+24:17 Um again, the Welsupa is the uh the NSI
+24:19 stack I mentioned and then our Periscope
+24:21 looking glass. So we've also kind of
+24:22 rewritten Periscope um
+24:26 or rewritten the looking glass that's
+24:28 under the project called Periscope.
+24:29 Periscope is eventually going to become
+24:31 sort of an entry point into our network
+24:33 and and it's being distributed. It's
+24:35 open source entry point into other
+24:36 people's networks. It it'll be the entry
+24:38 point for your you know, your looking
+24:39 glass, potentially your network
+24:40 automation suite and Christopher and I
+24:42 were just talking about, you know, how
+24:44 do we actually bring, you know, AI into
+24:46 this and LLMs in a chatbot and maybe
+24:48 even have Periscope the, you know, the
+24:49 entry point uh into our plugin system.
+24:54 Again, here's that diagram. Um it's
+24:56 starting to look even nicer. Um uh this
+24:58 so this is Claude generating it. And the
+25:00 coolest thing I I, you know, point out
+25:01 in this diagram, I think you can see it.
+25:02 See that dotted line uh between Phoenix
+25:05 and or well, Phoenix and Goodyear.
+25:07 Um
+25:09 What does it say? Uh CDS import
+25:11 disagree. So CDS is the configuration
+25:12 database. So this was Claude and you
+25:15 know, I just I just asked it, you know,
+25:17 draw me a topology diagram of the
+25:19 Southwest because I didn't want to do
+25:20 the whole network. It we'll do the whole
+25:21 network. It just takes a long time. Um
+25:23 but it went in it it it uses
+25:25 configuration database to see all the
+25:26 routers that it thinks that it
+25:28 determines as whatever Southwest means.
+25:30 Um and then it it pulled information on
+25:33 that, but it also went in using our
+25:34 looking glass, logged into each of the
+25:36 routers, ran LLDP to see what their
+25:38 neighbors were. And low and behold, like
+25:40 without me asking it, it found that
+25:41 there's actually a disagreement between
+25:43 our configuration database and the live
+25:45 production network um and that link
+25:47 between Goodyear and Phoenix.
+25:49 Um so something that we kind of want to
+25:50 expand possibly expand like have it do
+25:52 that network wide. Like where are there
+25:54 differences between our source of intent
+25:55 and what's actually deployed on our
+25:56 network?
+25:58 Again, so this is what we have. We have
+26:00 a Howart core you uh you generate
+26:02 overlays. Um
+26:05 Again, trying to figure out how to
+26:06 present this the right way and and make
+26:07 it clear in the code. We have a we have
+26:09 a what we call the internet to public
+26:10 overlay that anybody can install as a
+26:13 plugin, but that's it'll allow you to
+26:15 ask questions about not my network. Uh
+26:17 that's its intent. And so like our
+26:18 members might do that because they want
+26:20 to ask questions about, you know, what
+26:22 does their interface or their routes
+26:23 look like to internet too.
+26:25 We have our internal overlay and that's
+26:26 just a larger or broader suite of tools
+26:28 that our network engineers use that, you
+26:30 know, requires authentication. But you
+26:32 can go take this uh repo and add your
+26:34 overlay and again, add your skills, add
+26:36 your MCP servers and then deploy this as
+26:37 a plugin, any plugin. Again, Cloud Code,
+26:39 Open Code are already there.
+26:41 Uh pretty easy to add some more.
+26:43 Um so these are QR codes to the two
+26:45 repos. Um again, the core uh that's what
+26:48 you would base the new system off of and
+26:50 the current internet 2 overlay if for
+26:52 some reason you wanted to, you know, uh
+26:55 query our network. This is all I mean,
+26:56 these are already public services. The
+26:58 looking glass is already public to
+26:59 anybody out there that wants to query
+27:00 it. And same thing with uh the the our
+27:03 telemetry service, that's already public
+27:04 data. So we just enable that to to come
+27:07 through uh via uh, you know, if you want
+27:10 to uh slap it into your uh your agent.
+27:12 Um I'll leave it on this slide just so
+27:14 people have time to look at this. Uh you
+27:15 know, I think the next slide. Oh, sorry.
+27:17 Actually, I'll go to this. I'll go back.
+27:19 Uh next steps. Uh we want to do
+27:20 evaluations. We're looking at that, you
+27:22 know, evaluate our prompts, evaluate
+27:24 models. We're also looking at open
+27:26 weight models. Um evaluate our MCP
+27:28 servers. Again, all just more data
+27:30 sources to add more context. Um uh you
+27:33 know, performance, you know, uh network
+27:35 performance and perf sonar. Uh we don't
+27:37 have Syslog yet. We got to get that in.
+27:38 Again, do configuration analysis like I
+27:40 mentioned. Where does that differ from
+27:42 what's in the network? Um and we still
+27:44 have to figure out what we're going to
+27:44 do with that backend Cagen stack. It's
+27:46 still running for the ADA stuff and we
+27:47 have to uh migrate to something
+27:49 something else and have some ideas
+27:50 around that.
+27:52 Uh
+27:54 questions. I'll put it back to there.
+27:58 Thank you.
+28:11 90 seconds.
+28:14 >> All right. Thanks for uh disclosing
+28:16 everything we've been doing internally
+28:17 for two years. Like it's a copy paste.
+28:19 So that's really great. We're on the
+28:20 same track. But uh when it comes to the
+28:23 securing of the packages, so you've just
+28:25 created a huge supply chain of open
+28:28 source happy-dappy software, which is
+28:31 great. My boss loves it. Loves not
+28:32 paying for software.
+28:34 Uh but the supply chain has gotten
+28:36 really weak when it comes to open source
+28:37 software. Like nobody's reviewing pull
+28:39 requests anymore. We have a lot of
+28:40 projects where a certain, well, country
+28:43 in the world could sneak in a lot of
+28:45 things.
+28:46 >> Yep.
+28:46 >> And so long as it makes it past Claude,
+28:48 we're good to go. Um how you like we're
+28:51 doing a six month delay basically and
+28:53 then patching in security things one by
+28:55 one. Like we've forked pretty much
+28:56 everything we're using right now. How
+28:58 are you dealing with it?
+29:00 >> Um I don't know. Security, I'm not
+29:02 dealing with it. That's somebody else's
+29:04 problem.
+29:04 >> That's another conference.
+29:05 >> No. Yeah, exactly. Uh we have a whole
+29:07 team for that. No, that's a great
+29:08 question. I you know, and yes, I I'm
+29:09 aware of that. We're aware of that.
+29:11 We're, you know, that's something we do
+29:12 need to figure out. Um uh and and and I
+29:15 know I know we're doing that actually a
+29:17 lot of our software development.
+29:18 Um we we do have like a delay on any new
+29:20 packages coming in to make sure, you
+29:22 know, there's not a supply chain hack or
+29:24 just like there's not issues with them.
+29:25 Um with this so far, I mean it's this is
+29:28 out this is just this is just out there
+29:30 now. Uh you know, we haven't had anybody
+29:31 interact with it. Um so I don't know
+29:33 what we're going to do. Um and we'll
+29:34 see. I mean, if there's suddenly a slew
+29:36 of, you know, hundreds of PRs, then, you
+29:38 know, maybe that's maybe it maybe it
+29:40 maybe it's not something that's it'll be
+29:42 open but not open for people to
+29:44 contribute. I I don't know what it's
+29:45 going to look like. And again, the
+29:46 advantage to this, you know, all that's
+29:48 in that repo, other than my MCP servers
+29:50 which are probably going to get ripped
+29:51 out and put in a different repo, is just
+29:54 a bunch of markdown files.
+29:56 And so I I hope that would be easy to,
+29:58 you know, go through and diff and
+29:59 understand what's happening. But yeah,
+30:01 you could easily sneak in something
+30:02 that's like, oh, once you pull this
+30:03 data, ship it off to China. Um yeah,
+30:06 we'll see what happens. I don't know.
+30:07 >> Let's see what happens.
+30:08 >> Yeah, thanks.

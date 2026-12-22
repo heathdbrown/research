@@ -1,0 +1,1424 @@
+0:03 [music]
+0:05 So, I'm very happy to be here. Glad that
+0:08 some of you made it to the to this
+0:11 track. Um for everyone else who is
+0:14 watching the recording afterwards. So,
+0:17 we have now
+0:19 about 50 minutes of fun together. Um
+0:23 There are the two mics. If you have I
+0:26 don't think that everyone can keep his
+0:28 questions for 40 minutes. So, if you
+0:30 have questions, just stand up to the mic
+0:32 and then I will realize that there are
+0:34 some questions. Because it's kind of a
+0:36 long time together, we need to have some
+0:39 interaction.
+0:40 We have to need some breaks. So, feel
+0:42 free at any point go to the stands and
+0:45 ask questions. Um
+0:49 Yeah. So,
+0:51 I love Yang. Who of you loves Yang?
+0:55 Okay, at least three hands. That's good.
+0:59 Who does not love Yang?
+1:01 Now, all the other hands should go up,
+1:03 right?
+1:06 So,
+1:07 Yeah. I will use a simple
+1:12 kind of story just to for the examples,
+1:15 right?
+1:16 We have here detective Dylan. I think he
+1:20 very much can wear this this hat. Um
+1:25 Yeah. He wants to configure
+1:29 simple our spans.
+1:32 And how would you do this? We have
+1:35 multiple options.
+1:37 And one option, of course,
+1:40 we do it on the CLI.
+1:42 And that is probably what a lot of
+1:45 people are doing.
+1:47 You log into the CLI, you do it. But
+1:49 now, if he wants to have a system where
+1:52 automatically on an event this is
+1:54 configured and we can lock some traffic
+1:58 and afterwards it is removed we need
+2:00 some automation, right? So, what we
+2:04 normally would do
+2:07 in a classic way, probably we make a
+2:09 template out of it.
+2:11 Who has never done CLI templates?
+2:16 Okay, that's well I thought.
+2:19 Um, that's totally fine. But as you
+2:22 already see, one of the things here is
+2:25 because we are very lazy, or at least I
+2:28 am lazy, we probably do something like
+2:31 no monitor session ID and we remove
+2:34 everything and then we configure what we
+2:36 actually need.
+2:38 That makes the deprovisioning of old
+2:40 configurations very simple and easy and
+2:43 depending on the CLI you have, this is
+2:47 more or less convenient on a box.
+2:51 But yeah, that is one thing we could
+2:53 definitely do.
+2:56 What challenges do we have with CLI and
+2:59 templates?
+3:03 You can scream, I will repeat. You can
+3:06 sleep, all good.
+3:10 Humans?
+3:10 >> Yeah.
+3:11 >> Yeah, humans are a pain, absolutely. So,
+3:16 that is definitely a challenge. And
+3:18 misfingering stuff, um, yeah.
+3:22 So, I will not go into too much details
+3:25 because you got the talk should not be
+3:28 about why we don't use CLI for
+3:30 automation, but I just want to have some
+3:33 of the context.
+3:34 So, this is just one random box I chose
+3:39 and we can see
+3:41 we have, for example, an error message.
+3:44 Not sure if it works. Oh, it works.
+3:47 Here, description should only be 32
+3:50 characters, right?
+3:53 If I just paste this in, it is very hard
+3:57 to um
+4:01 to realize. Especially what we also see
+4:03 is we have two kind of error messages.
+4:06 So this one starts with error. This one
+4:09 here starts with
+4:12 with um the percentage symbol. So if we
+4:17 do all this greenscaping and all the
+4:19 things, we need to handle and detect
+4:21 this error. If we paste hundreds of
+4:23 thousands of lines, we need to catch
+4:25 this. And of course, there's a lot of
+4:27 great tooling. So for example, Netmiko
+4:31 will catch most of this.
+4:34 Hopefully 99%, right? So there is
+4:38 someone or a community who put a lot of
+4:40 effort to find all of these different
+4:43 things. They do a lot of heavy lifting
+4:45 for you. That is the reason why it is so
+4:49 nice to use just Netmiko or either any
+4:53 other tool.
+4:56 That is one of the points I wanted to
+4:57 make is we should have more tooling to
+5:00 make it nice to work with YANG.
+5:04 It should be more convenient. It should
+5:06 not be a pain. We should not need to
+5:08 hate the whole YANG ecosystem.
+5:14 Yeah. So this is kind of hard to
+5:16 validate and there must be a better way,
+5:20 right?
+5:23 And CLI, my opinion is not designed for
+5:29 automation. Of course, you have a lot of
+5:30 CLIs they nowadays provide you with with
+5:34 options to return JSON. So that is
+5:37 great. So you don't have to um pause.
+5:41 You don't need to use text FSM or TTP or
+5:45 all this regex
+5:48 features. I'm not features, but yeah, we
+5:51 have tooling to make it easier to work
+5:53 with regex.
+5:54 But yeah, there should be something
+5:56 better. There is something better, of
+5:59 course.
+6:00 So CLI is great for humans and sadly
+6:05 agents, but yeah, APIs are great for
+6:08 everything.
+6:10 So
+6:12 one of the questions we should ask
+6:13 ourselves is what is the rest of the
+6:16 world doing?
+6:17 If you talk to
+6:20 uh cloud providers, hypervisors,
+6:23 um some very nice automatic
+6:28 automation first operation systems, they
+6:31 all have their APIs, right?
+6:35 Who has never used REST API?
+6:39 Everyone.
+6:41 Um gRPC, maybe it's not the most common
+6:44 one, depending what you're dealing with,
+6:47 depending if you're coming from a
+6:48 microservice software engineering
+6:50 background.
+6:52 But yeah, it is a very nice API as well.
+6:57 I wish I would have more examples for
+6:59 GraphQL. I know that the free big intent
+7:04 tools we have here, I believe all of
+7:07 them somehow have GraphQL.
+7:10 I just put one as an example, but
+7:13 they're all APIs and everything they
+7:16 have in common, they have a nice schema
+7:19 and it's easy to interact with it.
+7:23 So we should look how do they use these
+7:27 APIs? How do I how is the ecosystem? And
+7:31 one of the problems I see is
+7:34 what do you think?
+7:36 Are more people using REST API in the
+7:38 world or our network APIs?
+7:46 REST is with a huge difference
+7:50 definitely much more used, right?
+7:53 So there's
+7:56 by design, not by design, but there it's
+7:58 a logical choice that we have much more
+8:01 tooling for dealing with REST APIs.
+8:04 We have much more toolings to deal with
+8:06 gRPC because the people that using this
+8:09 day by day, they are software engineers.
+8:13 And we can be software engineers too,
+8:16 but
+8:17 we have a second job as well.
+8:20 So what we have is Netconf, Restconf,
+8:24 gNMI. And I'm sure you have all heard
+8:26 about this. So
+8:29 um I think that um I am the RFC was
+8:34 finished in 2006.
+8:36 I assume the process to finish or to
+8:40 make it a standard was probably 2004 and
+8:44 before it was already used by one of the
+8:47 vendors.
+8:48 And I have great appreciation for the
+8:51 work they have done. I mean, this is the
+8:55 one thing we have. We have Netconf,
+8:57 Restconf, gNMI, and we have structured
+9:01 data.
+9:02 So depending which one we use, we can
+9:04 use XML, we can use JSON, we can use
+9:08 RPC, um
+9:11 Protobuf definitions, all this kind of
+9:14 things.
+9:15 So who has never used one of these
+9:19 protocols?
+9:22 Great.
+9:24 Only one, and I don't believe it.
+9:27 [laughter]
+9:28 No, that is great. So I will not go into
+9:32 all the details. Um I have a couple of
+9:35 slides um like um reference slides.
+9:40 Um you can check them out if you need
+9:42 more details. You will find a lot of
+9:44 information about YANG. There are a lot
+9:46 of presentations. If you have still not
+9:49 found a good resource, uh find me
+9:52 afterwards at the coffee, beer, or
+9:54 whatever we will have, and I'm happy to
+9:57 talk how to get better information about
+10:00 how the whole thing works.
+10:06 This APIs give us a lot of capabilities.
+10:09 And I will not list all of them. I think
+10:12 you are aware of them. But transaction
+10:16 based um configuration. So the whole
+10:20 configuration transaction is done or is
+10:22 not done.
+10:23 We have atomic operations, so there is
+10:26 not someone else doing changes at the
+10:29 same time. It's one change after the
+10:32 other. We have different data stores
+10:34 with the candidate data store. So that's
+10:37 amazing to have, my opinion. And we have
+10:40 a very hierarchical
+10:42 um
+10:44 hierarchical model with with trees. It
+10:47 can be overwhelming to have so many
+10:50 knobs that we can trigger. Yang with all
+10:54 the models we have is wide. We have so
+10:58 much stuff and yeah.
+11:01 Some of you probably are thought
+11:03 thinking like, wait, he showed rest comp
+11:06 in the previous slide. And now he is
+11:09 saying we have all these capabilities.
+11:12 So I have to say most rest comp
+11:15 implementations
+11:17 have not really the data stores, right?
+11:20 We directly would go to the running
+11:22 configuration or at least the
+11:24 implementation I have seen.
+11:26 One thing that is not so known, and I
+11:28 just want to have it on the slide so
+11:29 that if you walk out today, you can say,
+11:32 at least I learned something. There
+11:34 would be Yang patch. With Yang patch,
+11:37 you can have multiple um changes, edit
+11:43 um sections in one big JSON and you can
+11:46 send it as a blob and it will do all of
+11:49 it in a transaction based thing. So the
+11:52 transaction based we can also have with
+11:55 rest comp, but to be fair, I don't see
+11:57 [snorts] so many rest comp
+11:59 implementations in the wild.
+12:04 Yeah. So the biggest or one of the
+12:07 biggest benefit for me is we get a clear
+12:11 error message. And clear, sometimes
+12:14 dealing with Yang, it is not very clear
+12:18 in the beginning what is the error. But
+12:20 at least we have an error message and
+12:23 it's very clear we have something that
+12:25 we have to check.
+12:26 There is a specific RPC error and we
+12:30 know something went wrong. And we also
+12:33 know that the change we wanted to do did
+12:37 not happen because of the error. It's
+12:39 not like I'm pasting 200 lines of code
+12:43 and at some point half of it was
+12:46 applied.
+12:51 So,
+12:52 how do most of you probably deal with
+12:56 the Yang payload we have to generate?
+13:00 Who has done templating for XML?
+13:05 I see a couple of hands. And who of you
+13:08 afterwards needed to take a shower
+13:10 because you feel dirty?
+13:14 I mean,
+13:15 it is kind of the logical quick
+13:18 workaround, right?
+13:21 You are used to do CLI templates. That
+13:23 is the thing you know and you do um CLI
+13:29 templates with
+13:31 with Jinja2. Jinja2 is amazing. I like
+13:34 Jinja2. But sometimes it is just
+13:39 yeah, this is structured data.
+13:42 We should not use Jinja2 in my opinion
+13:45 because this is very hard to test.
+13:49 Who has done nice Jinja testing?
+13:57 Who has debugged Jinja templates?
+14:00 Who loves it? Who has lost all their
+14:03 hairs?
+14:06 So, yeah.
+14:08 That is in my opinion not the thing we
+14:09 do or we should do. And that is one of
+14:12 the points I say we need better
+14:14 toolings. we need better ecosystem that
+14:17 dealing with this is easier in another
+14:20 way.
+14:22 And we should validate.
+14:24 Validate, of course, we could validate
+14:26 the result, the XML afterwards against
+14:30 the the schema, but I'm also not seeing
+14:33 a lot of people doing that.
+14:35 So would you do this? If you would work
+14:39 with a rest API, would you create the
+14:41 Jason with changer too? Who would?
+14:45 If you would, please, there's the door.
+14:48 I
+14:50 mean, it does not make sense, right?
+14:53 Because the Jason is so easy to handle
+14:56 in Python.
+14:58 So
+14:59 we would not do this. So the question
+15:01 for me is, how does the rest of the
+15:04 world do this? And one thing would be
+15:08 if we have a rest API,
+15:11 who has done something with fast API or
+15:17 another framework to build the backend?
+15:21 Most of you. Great. So
+15:25 if you would do this, you probably,
+15:28 yeah, wait.
+15:31 And by the way, if you in the slack, you
+15:34 probably saw already that uh the repo
+15:37 where all the code is and maybe I have
+15:40 to fix something on the fly.
+15:42 So I will push the all the changes we do
+15:46 afterwards you find them. So I know it
+15:49 is sometimes hard to read. I will go
+15:52 through some of the stuff quickly and
+15:55 please take the chance and go to the mic
+15:58 if you have any input, if you wanted to
+16:00 say that uh Ginger and XML is amazing.
+16:04 Feel free to speak up. There is a
+16:07 recording, so be aware.
+16:12 But
+16:13 yes, we have
+16:17 for example a simple fast API. I took
+16:21 the example of the Rspan API and I need
+16:25 some endpoints. So what I normally did
+16:29 in the past was I wrote
+16:32 I was thinking about the schema I want
+16:34 to have, but then I wrote the
+16:35 implementation.
+16:37 Because I go there and I would say
+16:41 um I have a get Rspan session. I will
+16:46 list here everything. And what you see
+16:48 here, I have a in in memory um
+16:53 in memory database. That's not a
+16:55 database, but a dictionary where I can
+16:57 put stuff. So this is a very
+17:00 how can I say, exemplary
+17:03 implementation. So please don't use this
+17:05 in production.
+17:06 It's not meant for that. It's more to
+17:08 show how we would define something like
+17:11 this.
+17:13 And the one thing you can already see is
+17:15 here I have this include in schema
+17:18 false.
+17:19 So what I did here is defined that on
+17:22 the root, I don't really want to have
+17:24 this in my schema. And you heard schema
+17:28 a lot because what I want to do now in
+17:30 this demo is I want to show that with
+17:34 this simple implementation, we will get
+17:37 the schema.
+17:38 And with the schema, we can generate an
+17:41 SDK. And with the SDK, it is then quite
+17:44 easy for anyone to interact with my API.
+17:47 Or I generate the documentation and
+17:50 everyone can use it.
+17:52 So we have the typical
+17:56 get for the list of resources. We have
+18:00 the post to
+18:03 create something new.
+18:04 We have the get with the specific name
+18:08 to get the instance we want. And of
+18:12 course, we always have some error
+18:14 handling.
+18:16 We have the put
+18:21 and and we have the delete. So the
+18:24 classical thing you will see on a on a
+18:26 API. Another thing I added here, but
+18:29 it's not really typical. I just wanted
+18:31 to show that this is how we could
+18:34 generate the JSON schema.
+18:37 We have a model JSON schema function on
+18:40 this on this object, on this class. So
+18:44 this is now the API, right?
+18:47 One thing you will see is what is this
+18:50 Airspen session? Because you saw it a
+18:53 lot like the
+18:56 to anyone. The response model that is
+18:59 used in this case is Airspen session. So
+19:03 if I would go to the models,
+19:05 I see that I modeled
+19:10 Airspen session and this has a name.
+19:13 This has a name of length more than one
+19:17 or at least one. We have
+19:22 a description, we have enabled or not
+19:25 enabled. We have a source and
+19:26 destination nested. We see this ones
+19:30 over here. So I created this by hand.
+19:34 Of course, I could use some artificial
+19:38 help to generate this, but basically it
+19:41 is code. It is easy. It is easy to test.
+19:44 It is easy to debug. And what you see
+19:47 here is Pydantic. And a lot of things I
+19:50 will talk about is heavy lifted on
+19:53 Pydantic because I'm a huge Pydantic
+19:55 fan.
+19:56 Who has never heard about the Python
+19:58 library Pydantic?
+20:00 I see one, two, three hands. So I highly
+20:04 recommend check it out. I don't believe
+20:07 every hand in the room, but uh
+20:11 I know that some people will not raise
+20:13 their hand, but it's totally okay to not
+20:15 heard about it.
+20:17 Um I will throw a lot of information to
+20:20 you. Feel free to ask. Feel free to ask
+20:24 in the Slack channel. I'm happy to
+20:27 discuss afterwards. So, what we
+20:29 basically now can do,
+20:32 if I don't mess it up.
+20:36 Um
+20:37 Wait.
+20:43 I'm using UV a lot. So, if you never
+20:46 heard about UV, for example, that's
+20:48 another nice tool I would recommend to
+20:51 check out. Um
+20:56 It's just, in my opinion, way easier to
+20:59 handle Python dependencies.
+21:02 But yeah. So,
+21:07 Right.
+21:09 That's the wrong one.
+21:13 I made some notes so that I don't waste
+21:15 too much time because otherwise I will
+21:17 definitely make some mistakes.
+21:23 When I'm
+21:25 So, what we are doing now is basically
+21:27 run
+21:29 the backend. So, I do UV run fast API
+21:33 dev. This works not as I expected
+21:38 because of
+21:41 not in the wrong uh wrong directory.
+21:48 Now it should run. Uh yeah. Oh, good.
+21:53 So, basically I have here in the demo
+21:57 one folder, I have a backend that is the
+21:59 one we are now seeing. That is the one
+22:02 that in my opinion has the most clean
+22:05 Python code because this beautiful hands
+22:08 did it. But I have a second one and we
+22:13 will see that we also can generate the
+22:16 backend. If we would first create the
+22:18 schema, we could even generate the
+22:21 backend and the SDK. So, if you would go
+22:25 to the open API spec, there must be a
+22:30 one of the how to um articles that they
+22:35 say the preferred way would be to first
+22:38 defined your schema and then generate
+22:41 backend and frontend SDK.
+22:45 All this kind of things. So
+22:49 I think which part is it? 800
+22:56 [snorts]
+22:57 I immediately have a documentation. This
+23:00 is all defined. It's quite small, I
+23:02 guess.
+23:05 This is all out of the box.
+23:09 If I go here to my get, I can see the
+23:13 expected response
+23:16 is a 200. The 200 has this format, but I
+23:21 can also see if I go more to the right,
+23:25 the schema of the data. I know exactly
+23:28 how the data will look, how I can
+23:30 interact with it, and I can create my
+23:33 bindings and I can work in the SDK with
+23:36 this.
+23:39 Right. I will not spend too much time on
+23:42 this because actually we wanted to talk
+23:44 about how we would do something similar
+23:46 with Yang, right?
+23:47 Because Yang is nothing else than the
+23:50 schema language and it defines us how
+23:54 the structure of our data looks.
+23:57 What we would have here also the error
+24:00 messages, everything and you have seen
+24:02 this, I'm sure nice defined. So
+24:07 um there's also another one, I think.
+24:12 You maybe have seen this this swagger
+24:15 documentation
+24:17 where we even can I think try it out.
+24:21 Execute.
+24:22 And we see there is an empty list
+24:25 because we don't have anything in our
+24:26 memory. Um one thing you also see here
+24:30 is open API JSON.
+24:33 Doesn't look so nice, right? But in the
+24:35 end, this would be the schema.
+24:39 Very small.
+24:43 So we have defined
+24:46 the paths and this path we can do a get,
+24:48 we can do a post.
+24:50 We have the error messages, we have
+24:52 references to JSON schema. And
+24:56 yeah, it's nice to work with it because
+24:59 we have an ecosystem.
+25:03 We go back to the code. You will see
+25:06 this code here and you can check it out
+25:10 in the repository is generated. So it is
+25:14 a little bit more verbose.
+25:16 Um for example,
+25:18 there would be in services
+25:21 in default most likely. We see we have
+25:26 the get our spend session, right?
+25:29 What we now have is not implementation
+25:32 and not implemented error because when I
+25:34 generate the API
+25:36 just from my schema,
+25:40 no one knows what my business logic is.
+25:42 So I would need to go now and just
+25:44 implement all this this functions. I
+25:48 don't really have to configure all the
+25:50 rest. I don't have to think about
+25:53 serialization, deserialization because
+25:55 all the Pydantic models are generated.
+25:58 Everything is ready. I can go here and I
+26:01 can plug in my database or my in-memory
+26:04 storage and it's very happy, right?
+26:08 And it is simple code. It is simple to
+26:11 test. We can easily do um
+26:16 debugging with it. And
+26:20 agents are very good with code because
+26:22 that is what they're trained on.
+26:27 Any questions to how the rest of the
+26:30 world deals with schemas.
+26:34 No questions?
+26:36 No questions means most of the time two
+26:39 things.
+26:41 Everyone is sleeping
+26:44 or it is so easy and I'm talking so slow
+26:48 that it is clear for everyone. So I
+26:51 always assume the second one. So if I
+26:53 don't get any questions from you, I
+26:55 assume what I'm telling you is too easy
+26:57 and I should go much deeper. I hope
+27:00 that's correct.
+27:06 So
+27:08 Looking for the control.
+27:10 Yes. So if we deal with Yang or with
+27:15 interfaces or with network devices, what
+27:17 we want and I assume you want this too.
+27:21 At least I want to do it is I want to
+27:23 have the same experience. And to be
+27:26 clear, I don't really care if it's Yang
+27:30 with Netconf, Restconf, GMI or if it's a
+27:33 vendor API.
+27:35 I anyway are used to deal with so many
+27:37 APIs. Every API is different. As long as
+27:40 I can work in a programmatic way with
+27:43 the API, I can work with code.
+27:45 I don't really care what kind of API it
+27:48 is. I just care that it is easy to use,
+27:51 that there is a ecosystem and I can work
+27:55 nicely with it.
+27:56 And I personally probably one of the
+27:58 few, I don't really care if it's the
+28:00 same model. Because yeah, we have open
+28:04 config who is a mess in my opinion
+28:07 because every vendor has 300 deviations
+28:10 from it.
+28:11 Or we have native models. If I have the
+28:14 choice, I normally go with the native
+28:16 model because I know these are the
+28:18 closest to the vendor implementation and
+28:22 most likely the one that works the best.
+28:26 So
+28:28 I would be happy if any vendor just
+28:31 would have rest APIs.
+28:33 It not be happening because yeah, we
+28:36 have yang. It is what we have. It is
+28:39 what we have to deal with. And I see two
+28:42 issues.
+28:43 One issue is it is heavily invested in
+28:47 yang and all the big service providers
+28:49 most likely have solved the issue in C
+28:52 decades ago and this code is closed.
+28:56 So we will not see this code and maybe
+28:59 you don't want to see it, but it is a
+29:01 fixed problem for the big service
+29:02 providers.
+29:04 And then there is us who are probably
+29:07 sitting here and wondering, how can I
+29:10 deal better with yang?
+29:13 And we are a niche of a niche. So not
+29:17 many will build tooling around it. There
+29:20 is some tooling and hopefully there will
+29:23 be more tooling and hopefully it will be
+29:25 better to interact with it.
+29:27 But we have to be aware that just the
+29:29 pool of people working on the rest APIs
+29:32 or gRPC
+29:34 is huge compared to the tooling and the
+29:38 people on the Python yang side, right?
+29:43 Or any language yang side besides of the
+29:46 big companies. So we will be able or we
+29:49 will have to deal with it and what we
+29:51 want is probably this kind of things.
+29:54 I want to have the IDE to help me. If I
+29:58 write some data structure, I don't want
+30:00 to go to a box and make a show run
+30:04 something pipe XML, take out the output
+30:08 and then convert it to a template.
+30:11 Because as soon as the model changes,
+30:14 I need to do the whole process again. If
+30:17 I need to debug something. It's a huge
+30:19 pain.
+30:20 I would lose all my hair again if I
+30:22 could. Or my beard would maybe get gray.
+30:28 >> No.
+30:29 >> Horrible.
+30:30 Yeah, so we need better, better tooling.
+30:35 How are you doing for the I have no
+30:37 idea. Oh, we have plenty of time. So,
+30:41 existing ecosystem, and I believe this
+30:44 is not complete. Um there would be, for
+30:48 example Yes.
+30:50 Oh, there's a question. Yes.
+30:52 >> One? Um
+30:54 I agree with that list. If people want
+30:57 like a true REST implementation, like
+30:59 token-based authentication, persistent
+31:01 session, I'm assuming is what you're
+31:02 asking for.
+31:03 Um you guys need to speak up and tell
+31:06 your vendors that, as a lot of us also
+31:08 want that.
+31:10 >> Yes, go to the vendor. Tell them they
+31:13 suck.
+31:14 [laughter]
+31:18 No. No, no, no. That was me saying. Um
+31:20 yes.
+31:22 I advocate for better ways to work with
+31:27 the things we have.
+31:28 Tell them this list. Tell them you want
+31:30 to have better experience. Tell them you
+31:33 don't want to debug, change the
+31:36 templates when you deal with XML. And
+31:40 yes, and more people would tell this,
+31:43 this will definitely make an impact.
+31:47 Thank you. So, yeah. We have Pyangbind.
+31:52 Um it was for a long time not maintained
+31:55 anymore.
+31:56 I think it saw some maintenance
+31:58 again. Um I would need to check. So,
+32:02 everything I'm telling you, please
+32:04 trust, but verify. So, maybe I'm
+32:06 completely lying about everything. So,
+32:09 go and make your own picture. Um
+32:14 yeah, I was never feeling so comfortable
+32:17 with Pyangbind.
+32:20 It just did not feel like I would like
+32:22 to program. So, I think it's a great
+32:26 tool. It was not my kind of way to work
+32:30 with it, so, and it was at the time not
+32:32 maintained.
+32:33 Then if we would be more in the open
+32:37 open API, open config uh spec
+32:42 division we will have in go a Ygot or
+32:46 however you pronounce this tool.
+32:48 Amazing tool. You can generate protobuf
+32:51 and from there you can have your
+32:54 objects, your classes, your structs. Um
+32:57 last time I checked, it only supported
+33:00 YANG 1.0
+33:01 because openconfig only uses 1.0.
+33:05 Um yeah. And then there was long time
+33:09 ago YDK. I don't think it is maintained
+33:12 for the last 10 years. I'm not sure. Um
+33:16 I'm sure there is more tooling. I think
+33:18 there was YANG Jason or Jason YANG. Um
+33:22 but in the end, I put myself to the
+33:25 point, why don't we use Pydantic like we
+33:28 saw before in FastAPI?
+33:33 Would be nice, right? If we could use
+33:35 Pydantic models, work with normal
+33:38 classes and objects and generate it. So
+33:43 that was kind of how then Pydantic was
+33:47 born.
+33:48 And back in the days in 2021
+33:52 and then 22, I was in a good position
+33:56 that I had free labors. And these free
+33:58 labors were called students.
+34:00 And so I put them to work and with my
+34:06 hand of guidance, with my requirements,
+34:09 they started to build something.
+34:10 What we came up with is Pydantic, a tool
+34:14 that should allow us to make
+34:18 where dealing with YANG data Pydantic or
+34:23 yeah,
+34:24 more
+34:25 more easy to use. There are a couple of
+34:27 versions. There's a couple of
+34:28 improvements. But one point I need to
+34:31 point out is YANG is an extremely
+34:35 powerful schema language.
+34:37 It's way more powerful compared to JSON
+34:40 schema. And Jason Schema is
+34:44 yeah. Jason Schema is not as old as
+34:48 Yang, so
+34:50 I can no one blame that we have Yang. I
+34:53 think it's an amazing work they have put
+34:56 there to have Yang. It is just if I need
+34:59 to deal with Yang, there's some advanced
+35:02 features that make my life a little
+35:04 harder.
+35:05 And yes, service provider have fixed
+35:07 these issues. They must be very happy
+35:09 with Yang. For me, for example, context
+35:12 aware validation, that meaning you can
+35:15 have anywhere in your Yang tree a
+35:18 constraint or a reference to any other
+35:22 point means I need to render the tree at
+35:27 least twice if I wanted to do this
+35:29 properly.
+35:31 Um
+35:32 so there are some features and some
+35:35 things we will lose if we use identify
+35:38 because we cannot have the full spec for
+35:43 the validation.
+35:44 What you still have the option is you
+35:46 can deal with it in a nice way, my
+35:48 opinion, and in the end you can validate
+35:52 the XML against the schema.
+35:54 So depending how much validation you
+35:56 want to have, you have a lot of freedom.
+35:59 I think this one is one way to
+36:03 to uh have a better ecosystem, but I
+36:06 wish there would be more.
+36:08 And I know that for example, um Wim
+36:11 Hendrickson is working on tooling to
+36:14 also make dealing with Yang easier on on
+36:18 his kind of uh site.
+36:20 And maybe after this tutorial you walk
+36:24 out and you have a great idea to program
+36:29 or wipe code something.
+36:31 And
+36:33 You will find all of this, of course,
+36:35 it's open source. I think we chose MIT
+36:38 license if I'm not completely mistaken.
+36:42 And yeah, it uses a lot of other tools.
+36:45 So there is no reason to reinvent the
+36:47 wheel.
+36:49 But what we want to have is want to be
+36:52 able to have this kind of tree, a very
+36:56 simplified example.
+36:58 And I want to have Pydantic to generate
+37:00 this payload. This now is just simple
+37:04 JSON. You could use uh GNMI or you could
+37:07 use uh RESTCONF.
+37:09 And with some simple Python code, you
+37:12 can also generate then the XML, right?
+37:18 So this is basically the representation
+37:22 I want to have.
+37:24 I have an endpoint container and I want
+37:28 to have the address, the port, the
+37:31 description, and I have the validation.
+37:33 If I now would create this object,
+37:37 Pydantic would complain if I misfinger
+37:41 the the port.
+37:45 So the port needs to be in this range.
+37:47 They're very simple, right? So it's not
+37:50 much that you would
+37:53 would need to validate. But if you think
+37:55 of hundreds or maybe thousands of
+37:58 different models and points, this can
+38:00 make a difference. Doing this and
+38:03 testing this just in your changer
+38:06 template, good luck.
+38:08 Right? And I can serialize this, get to
+38:13 JSON, and everyone is happy.
+38:17 That would be the goal.
+38:19 So if I wanted to use it, I would just
+38:21 import this container and I would say I
+38:25 need endpoint
+38:27 and it has an address and the port.
+38:30 The good thing is the IDE,
+38:34 it's just Python for the IDE, so it can
+38:36 help you. If you use tooling like
+38:38 linting, if you use um type checking,
+38:42 and I hope everyone here uses types in
+38:45 Python, even if they are kind of
+38:47 optional, highly recommend
+38:50 to to use typing in Python, in my
+38:52 opinion. You can check if there is
+38:55 anything.
+39:00 So we would, for example, get a
+39:03 validation error even before we think
+39:06 about sending data through an endpoint.
+39:12 Doesn't there does not this is much
+39:15 nicer than dealing with ginger and XML.
+39:19 Nicer. Yes. I agree. So how does this
+39:24 Pydantic do this?
+39:26 So no reason to reinvent everything
+39:29 because who wants to write their own
+39:32 Yang parser?
+39:34 Probably no one. Or at least not me.
+39:37 And I also did not want to give this
+39:39 task to my students at the time because,
+39:42 well, most likely the result in their
+39:45 time they have will be not great.
+39:48 I have great students or I had great
+39:49 students, but it's just
+39:53 completely new parser for a new
+39:56 language. Does not make sense. So what
+39:58 we did, we used Pi Yang as a base. From
+40:02 Pi Yang, we can parse all the files, we
+40:04 can deal with all the deviations and
+40:07 augmentations
+40:09 and we can get the AST, right?
+40:12 And with the AST, what we do, we
+40:15 internally create Pydantic objects on
+40:18 the fly to then generate the JSON
+40:21 schema.
+40:22 So we can define a JSON schema. We can
+40:25 even dump this out and you can do use
+40:28 your tooling as you would use for
+40:30 generating
+40:31 um your SDKs to deal with this kind of
+40:35 data.
+40:36 What we then use is another tool uh very
+40:39 heavily used in generating, for example,
+40:43 um
+40:45 Python SDKs or fast API code is this
+40:49 data model code generator.
+40:52 With this, you can generate a couple of
+40:55 different outputs. You could use data
+40:57 classes, you could use whatever you
+41:00 want. We chose at the time PyDantic
+41:03 version one. In the meantime, luckily we
+41:05 could go to PyDantic version two. So
+41:08 what we get here is one file with all
+41:11 the options.
+41:15 And I can show this, of course.
+41:18 Any questions so far? Yes?
+41:22 >> Do you do um separate models for each um
+41:27 vendor deviation or do you have an
+41:30 overarching model and then you do the
+41:33 deviations as like submodels?
+41:36 >> So because Yang itself is so huge, the
+41:40 tree, what I normally do is I look where
+41:44 in this kind of subset is the data I
+41:47 need, and then I only generate the
+41:49 models for this small part.
+41:51 Because if I would take one vendor
+41:54 native model and convert everything,
+41:58 most likely would fail because I don't
+42:00 have implemented all of the Yang
+42:02 features.
+42:03 And I would need to implement them. So
+42:05 if there is something, please contribute
+42:08 or make an issue. Even testing is is
+42:11 contribution, right? Um So yeah, I would
+42:15 focusing on a very small part and only
+42:17 deal with this because otherwise you end
+42:20 up with a Python file who is uh
+42:24 a couple of megabytes big.
+42:27 So
+42:32 here we go. If you follow on the repo,
+42:36 there is the demo two.
+42:39 And I just have some simple Python
+42:43 script for people who are interested how
+42:45 you would do this with the new scrapli
+42:48 version who was released, I think one or
+42:50 two months
+42:52 Just as an example.
+42:55 Um but yeah, the main goal now would be
+42:59 I want to generate this uh
+43:03 this models. So, let me get my notes.
+43:15 If I have them.
+43:18 Huh.
+43:19 I have too many demos, I realize. Or I'm
+43:23 just unstructured.
+43:26 So,
+43:28 I hope it is kind of big enough to read.
+43:34 But if you
+43:37 check, I'm now in the repository.
+43:41 Maybe I can make it bigger.
+43:49 I'm in a repository in the vendor.
+43:52 Um I chose a vendor that I just had a
+43:54 box by hand. So, we have all the yangs,
+43:58 files, all the thing. And what I
+44:00 normally do if I work with it, I use
+44:03 pyang to get a feeling for it first.
+44:06 So, what I would now do is and I use UVX
+44:10 just to use the latest package without
+44:14 dealing with installing it.
+44:16 Um it's UV tool, just a shortcut. So, I
+44:20 use pyang. I would do a minus f because
+44:24 I want to have the tree form.
+44:27 And I use the native model of this box.
+44:32 And what we can do now is just for fun,
+44:36 we can count how many lines would be
+44:39 here. You quickly saw it installed the
+44:42 package and now it is pausing the whole
+44:46 thing and
+44:49 yeah, we not even 50,000 lines. They're
+44:53 not so bad, That's a We don't want to
+44:57 convert all of this in one model. Um How
+45:01 is the size?
+45:03 Let me try to make it as big as
+45:08 as this.
+45:10 So, yeah.
+45:14 Now, what I normally do is I want to see
+45:19 where would I find my data.
+45:22 So again, I would have it as a tree,
+45:25 but then I would
+45:28 use options
+45:30 to make it
+45:32 smaller. And now in this case, I'm
+45:35 interested
+45:37 in
+45:39 span because as we saw in the beginning,
+45:41 our Dylan, he wants to configure span
+45:44 ports with netconf.
+45:47 So I reduce the output to only two
+45:53 levels and I look for any keywords,
+45:56 span, for example. Of course, I can use
+45:58 grep and search in the files to find
+46:01 something, but if I'm not used to this
+46:03 model, I somehow maybe need to find a
+46:06 way how to deal it or ask your vendor to
+46:10 provide nice tooling to work with it. If
+46:14 I go up, you see a lot of top level
+46:16 things we can configure.
+46:19 I'm not interested in most of them. And
+46:22 maybe if we are lucky, and we are lucky,
+46:26 we see there is a span items.
+46:29 Of course, I checked before because it
+46:31 would be weird if I would standing here
+46:33 showing you stuff and I did not check
+46:36 it. So yesterday I did all the checking
+46:38 and at least yesterday it works.
+46:42 So
+46:43 I know now the path. So what I now can
+46:47 do is I will use the tree path option
+46:51 and I will say under systems span items,
+46:55 I want to see how the tree looks here.
+47:04 Yeah.
+47:07 No questions so far? Good.
+47:10 We see this is kind of a small example,
+47:13 and I chose a small example by choice,
+47:16 just to not have huge outputs. But we
+47:18 can see we have um our monitor items
+47:24 using a list of monitor lists with IDs,
+47:28 um a lot of optional values, um some
+47:32 read only values.
+47:34 We have, yeah, decent amount of of
+47:39 options, right? So,
+47:43 what I now want to do is I want to
+47:45 generate
+47:47 the
+47:48 the Pydantic models. So what I would do
+47:51 is I would use this amazing tool some
+47:54 weirdo created.
+47:57 So I would use UVX
+47:59 identify, and we can first do minus help
+48:03 just to see. And it will download the
+48:06 newest version.
+48:08 There was
+48:10 someone last night released a new
+48:12 version, so it's kind of freshly
+48:16 maintained. So we have all these options
+48:19 now.
+48:20 We would need the input file, and then
+48:21 we can define some things. One thing
+48:22 that in my opinion is important is this
+48:24 trim path that is exactly used to say
+48:25 which part of the tree I'm interested
+48:26 in.
+48:37 And you see, you could also just say I
+48:40 only want the JSON schema of my rest of
+48:42 my tooling. That is how I want to do it.
+48:45 And you can define if you only are
+48:47 interested in the config or only in the
+48:50 state information.
+48:52 I will not talk a lot about state
+48:55 information uh or observability, this
+48:58 kind of thing. I'm more focusing on
+49:01 configuring in in this use case.
+49:05 So,
+49:07 I would then do something like
+49:10 minus T for trim the path and I would
+49:15 define
+49:18 the path. I would define which model I
+49:22 would say I have the output and I want
+49:25 to have it in my demo repository in the
+49:28 folder model.
+49:31 Yeah, let's keep model two because this
+49:33 one is empty. Or let's so that you know
+49:37 that I'm not cheating. Let's say
+49:43 model AC6,
+49:45 I think.
+49:48 And I define I only interested in the
+49:50 config. This will now take a bit because
+49:53 it has to parse everything and create
+49:57 the output. But it will create the
+50:00 models and afterwards I can use the
+50:02 models to generate code.
+50:06 Um, we still have, I think, 15 minutes.
+50:10 So if I will I think I can talk another
+50:14 two hours if you want to. But yeah,
+50:16 maybe then I will be kicked out. If you
+50:19 have questions, please already raise
+50:22 them because otherwise I will fill this
+50:24 15 minutes.
+50:28 So there is a question. Yes.
+50:31 >> Um, so how are you dealing with the Yang
+50:35 list and the keys of Yang list because
+50:38 lists in Python is a very different
+50:41 thing.
+50:42 It does not have keys, but lists in Yang
+50:44 has one or more keys.
+50:47 >> Yes, that's a good question. How I deal
+50:48 with keys uh in lists?
+50:52 Um, let's go to the code because I'm if
+50:56 we go back here,
+50:58 we see this one monitor list is an is a
+51:03 list, right, with the key ID.
+51:06 So if I now
+51:13 go to key in my output,
+51:15 I should see in the end here I see now
+51:18 all the generated thing. And one thing
+51:21 that is in my opinion very
+51:25 unsexy is all the naming.
+51:27 And I would need to spend more time to
+51:31 improve it a little more. The question
+51:33 is at the moment I only know about
+51:35 someone else that actually uses this.
+51:39 So how much time should I spend in
+51:42 something that maybe only two in the
+51:45 world are interested in? So if you find
+51:47 this interested, please raise some
+51:51 feedback or at least say that you find
+51:54 it interesting so that the people are
+51:56 maintaining the projects have some
+51:58 motivation to do it in their free time.
+52:00 Because all of this I'm showing today is
+52:03 from my past life and not related to my
+52:06 day job at any point.
+52:10 So
+52:12 I can show how I deal with lists and I'm
+52:14 not sure if you will like the answer.
+52:17 Um so
+52:20 Where was the list? Monitor items.
+52:24 And then I think it was monitor list.
+52:28 At the moment I don't deal with the
+52:31 keys.
+52:33 So I need to add when I generate it, I
+52:37 would need to add some code. I can
+52:39 definitely add a function now to this
+52:42 model by hand.
+52:43 But the thing is because I generate all
+52:46 of this from JSON schema and there there
+52:49 is nothing there with keys and lists. I
+52:54 cannot auto generate it at the moment.
+52:56 One thing I can work on afterwards is
+53:00 adding a function to add capabilities,
+53:04 right?
+53:05 Um
+53:07 I have a second project now that is
+53:09 called pyidentify common where I
+53:11 actually for example also do all the XML
+53:14 parsing.
+53:15 So there I would be able to to probably
+53:20 add some functions to deal with it
+53:22 nicer. But this is one of the key points
+53:25 that Yang is powerful and Yang is
+53:29 superior to JSON schema features.
+53:32 So that is the reason why we lose some
+53:34 of the information.
+53:36 Um
+53:38 But you still can deal it in your Python
+53:41 code if you know if you program
+53:44 something, you know this is a list. So
+53:46 at least there you can deal with it. You
+53:48 can replace the whole list or you can
+53:51 iterate over the list and have the the
+53:54 the logic.
+53:56 >> Yeah, and and that would be a very
+53:57 common use case. Uh so it could be nice
+54:00 if that was built in because otherwise
+54:01 you would have to make that on your own
+54:04 every every time.
+54:05 Uh another question I had was how about
+54:08 leaf references?
+54:09 >> Yes.
+54:10 >> Uh because Pyangetic can do validation
+54:12 of fields and Yang does the same thing
+54:14 for instance with leaf references.
+54:17 >> So references directly, I would say are
+54:20 done with using the same model. But it's
+54:24 not you instance the data twice. It is
+54:27 not a pointer or anything at the moment.
+54:30 But if you would take a blob
+54:32 configuration, it would just generate
+54:35 all the objects and references is
+54:38 another thing that is not very cleanly
+54:41 handled at the point.
+54:42 >> Okay.
+54:43 >> Yes. And there's a quite a big list of
+54:46 things that sadly is not nicely handled.
+54:50 And that comes back to my point. We need
+54:52 more people working on nice ecosystem
+54:55 for doing this.
+54:57 >> Okay, and then a final question for me.
+54:59 Um which may take us on a detour, so
+55:02 don't spend too much time on it. How are
+55:04 you actually generating this code? Is it
+55:06 a ginger template or is it something
+55:07 else?
+55:09 >> I don't generate it myself, right? I use
+55:11 the data model code generation. And yes,
+55:15 they have some of Ginger templates
+55:18 there,
+55:18 but I find it more acceptable there
+55:21 because what they can do, they do in
+55:24 code. What they not can do to generating
+55:27 the files, they do in Ginger.
+55:29 But because I figure it has a couple of
+55:32 10,000 of stars and kind of big
+55:35 sponsors, it is well tested. It is a lot
+55:38 of people using it. So
+55:40 the chance that I hit a bug is smaller
+55:44 than in an ecosystem who 20 people using
+55:47 it at all. If that answers the question.
+55:50 >> It does. Yeah, thank you. Another
+55:52 question?
+55:54 >> Yeah, so my question is here, you're
+55:56 using Pydantic specifically to take your
+55:59 Yang and create your Pydantic models. Is
+56:02 that correct? You're saying this is the
+56:04 part of the tree I want to look at, feed
+56:06 it in and then create me my Python based
+56:10 Pydantic models for use for enforcement
+56:13 for further development.
+56:14 >> Yes.
+56:15 >> Okay. So this would be like somebody
+56:18 says we're automating ER span in this
+56:21 instance and you're saying, okay, well,
+56:22 I don't know that tree. I'll go figure
+56:24 out where it is, scope it out, pull that
+56:26 out, generate the models, and now I know
+56:29 that I want to create somebody's ER span
+56:32 widget. And I've got the enforcement in
+56:34 the model, so that way I'm validating in
+56:36 the code before I go and fire it off and
+56:39 break a box
+56:41 effectively.
+56:42 >> Yes.
+56:43 >> Okay, cool. Just making sure I
+56:44 understand how that all
+56:46 >> I think you do.
+56:49 Okay. Um
+56:52 If you look at the model itself, if you
+56:54 use to Pydantic, this makes sense,
+56:57 right?
+56:57 Um I will jump directly to the third
+57:02 demo. It's like a cooking show here. I
+57:05 have prepared many things and put in the
+57:08 oven.
+57:10 I have here an example where and yes,
+57:14 this is probably not best practice. I
+57:16 was lazy. So I import all the objects
+57:20 from my module. So you saw it generated
+57:23 the output.pi.
+57:25 I renamed it and put it in a nice place
+57:29 and I have it now here. One other thing
+57:32 I did, and I have to kind of point this
+57:35 out, I went and I replaced all the bow
+57:39 base models we see here with a XML
+57:42 pyidentify model who comes
+57:45 from this pyidentic common Python
+57:48 package. So you do pip install
+57:52 uh pyidentify common. I put this in a
+57:55 separate package because in your
+57:58 day-to-day work, you don't want to have
+58:01 all the tooling with Pi Yang, who maybe
+58:04 has very old dependencies and state the
+58:06 model code generation just to work with
+58:09 the XML data. So that's a separate
+58:12 library who can provide new features to
+58:15 work with it. And in the future, I hope
+58:17 to deal with the list issue and maybe
+58:20 with the references.
+58:23 So what we now can do here is, and this
+58:28 is hardcoded for now, but if you know
+58:30 Python, you do a couple of nice
+58:32 functions, you do maybe recursive
+58:35 function calling, you do some loops and
+58:39 of course you do a lot of pie test and
+58:40 you test it.
+58:41 We can generate now our data structure
+58:45 by going and saying, I have interfaces.
+58:48 This is a list of this object. And if I
+58:51 go my IDE knows this is now an object
+58:57 and it has an ID who is a string.
+59:01 So I know if I would set here
+59:05 an an integer as an ID
+59:09 because ID could also sound like, oh, I
+59:12 need an interface ID. Right?
+59:15 I already see when I'm programming,
+59:17 wait, this cannot be. There is a
+59:21 mistake.
+59:22 For this, of course, I need to have
+59:24 typing activated in my PyLance in my
+59:27 case now. So, yeah. But this will very
+59:33 much help me to create it nicer and
+59:36 easier
+59:39 for me or
+59:41 or my artificial all my super
+59:44 intelligence.
+59:46 Right?
+59:47 Um
+59:49 You see this is not very sexy.
+59:53 But at least if I'm typing it, I know
+59:56 already, okay, now this data type comes,
+59:59 this data type comes.
+1:00:00 So half a function, I return the whole
+1:00:04 model with all the data and what I now
+1:00:09 do is have another function generate XML
+1:00:13 because we love XML. The JSON is very
+1:00:17 simple. If you want to get the JSON, I
+1:00:19 can also show that
+1:00:22 here quickly.
+1:00:24 Demo to um create data.
+1:00:30 For one get JSON, I basically do on the
+1:00:34 model model dump JSON and I will get the
+1:00:36 JSON I can directly send with net rest
+1:00:40 comp or GMI.
+1:00:41 So that is normally how I do it. Um now
+1:00:46 for this demo, I added the XML parts.
+1:00:50 The other thing that is easy, if I get
+1:00:53 data, I can just feed it in in the model
+1:00:56 dump and I will get all the data and I
+1:01:00 can then create a nice table or
+1:01:02 something and iterate over the data.
+1:01:04 So it is in a Pydantic way how I deal
+1:01:07 with it. Well, I have four minutes left,
+1:01:10 so if there's another question, please
+1:01:12 stand up. And otherwise, we go here. And
+1:01:18 we always are catching the newest thing,
+1:01:20 right? Or at least I'm also one of this.
+1:01:24 You probably are also one.
+1:01:27 You probably already know all about AI
+1:01:29 because otherwise you would sit in the
+1:01:30 other room. And you're now here to learn
+1:01:33 the real stuff.
+1:01:37 So, what we have here now is an alpha,
+1:01:40 public alpha version of Nonius async and
+1:01:45 Scapy um using Netconf.
+1:01:49 So, we see here we initiate
+1:01:53 um our Nonius inventory.
+1:01:56 We will have a task. It's called
+1:01:59 configure.
+1:02:01 And this configure will use another
+1:02:04 task, generate config, where we saw the
+1:02:07 function. This will return us XML. And
+1:02:11 then we will lock the candidate store. I
+1:02:15 use the candidate store in this example
+1:02:17 because uh could be that someone else is
+1:02:19 using the device, so I'm misusing some
+1:02:23 of the lab devices. Don't tell my boss.
+1:02:26 Um this card, I get rid of everything
+1:02:30 that could be in a candidate store. I
+1:02:32 configure the new things I want to do.
+1:02:36 And I do I needed to do an RPC because I
+1:02:40 did not have time to debug.
+1:02:42 Um I do a validate. I do a commit with a
+1:02:47 confirm and I do the commit. I would of
+1:02:50 course do some test before and then I
+1:02:54 would unlock the box.
+1:02:55 So, if I'm lucky
+1:02:58 and we have two minutes.
+1:03:04 Now it demo free.
+1:03:10 Um
+1:03:14 Yes. Let's hope that my VPN is up.
+1:03:21 Why is it taking so long? Oh.
+1:03:25 We see it worked perfectly, right?
+1:03:30 Everything is green. We love green.
+1:03:33 Or we love blue. How is it now in the
+1:03:35 US? Um
+1:03:38 Everything works. What you also see
+1:03:40 here, that is a feature I added
+1:03:42 yesterday. We can change the operation
+1:03:45 to replace. So if I would have anything
+1:03:48 else already configured, it would just
+1:03:51 atomic replace all the monitoring items.
+1:03:56 So with this, so that you are the first
+1:03:59 at the coffee, you have 30 seconds left
+1:04:02 to run out and
+1:04:06 Oh, we have time? Oh. Oh, look, oh. I
+1:04:11 stressed for nothing.
+1:04:15 Oh, so let's start at the beginning.
+1:04:20 Now, no.
+1:04:22 That's good.
+1:04:26 Let's talk about some unsupported
+1:04:28 challenges we have. So one thing I said
+1:04:30 was context aware validation. It's
+1:04:33 absolutely not there yet. Not sure if it
+1:04:36 will be ever be there. The
+1:04:38 representation of some data types like
+1:04:41 bits and decimal 64 are not one to one
+1:04:46 the same as uh I would expect. So for
+1:04:51 example, I think decimal 64 is a string.
+1:04:56 So
+1:04:57 there's some challenges.
+1:04:59 Um
+1:05:02 Yang uses a regex dialect from XML that
+1:05:08 is not really implemented in Python.
+1:05:11 They have some characters you could use
+1:05:14 and what we are doing is a simple
+1:05:17 replace with something that makes sense
+1:05:20 in Python. It is not 100%.
+1:05:24 I would say at the moment what I have
+1:05:26 seen it is close to 100%, but there
+1:05:29 could be that one model uses some very
+1:05:31 special uh regex thing and then we would
+1:05:36 probably need to fix it.
+1:05:38 So that is another thing that is
+1:05:41 challenging because Yang just, yeah.
+1:05:46 Otherwise you would need to start
+1:05:48 writing C code and work for a service
+1:05:50 provider and then you would have all of
+1:05:52 this fixed.
+1:05:55 Um yeah.
+1:05:58 Reference validation.
+1:06:01 We don't really do the references,
+1:06:03 right? Um so that is another thing you
+1:06:06 would need to validate with the
+1:06:10 generated XML if you have or then with
+1:06:14 the candidate store and with the
+1:06:15 validate on the box itself.
+1:06:17 But I think you can already a lot of the
+1:06:20 data you generate validate before you
+1:06:22 send it. If the model changes, you have
+1:06:27 better feeling to change your data
+1:06:30 structure to you will have tests to deal
+1:06:33 with it.
+1:06:34 So it's easier. Um another challenge we
+1:06:37 had is the representation of empty. How
+1:06:41 do you send empty in JSON? So of course
+1:06:45 it is defined in the RFC.
+1:06:47 So empty is a list of null and it
+1:06:50 exactly has one thing. This is something
+1:06:54 we kind of have fixed, but I would say
+1:06:57 in an ugly way.
+1:06:59 So an empty now is a field of a list
+1:07:04 of Nuns, but we only accept to have one
+1:07:09 max and min.
+1:07:12 Kind of I don't feel it is very sexy,
+1:07:17 but sometimes
+1:07:18 we have to have something and then maybe
+1:07:21 someone of you has the perfect idea how
+1:07:24 to make this more pytonic.
+1:07:28 That's maybe another thing we could do
+1:07:30 in the custom pygentic class to add this
+1:07:36 functionality.
+1:07:40 So
+1:07:41 key takeaways.
+1:07:45 Um the simple things like range
+1:07:48 constraints works perfectly. We have the
+1:07:51 enum identity
+1:07:53 types and as the structure we can
+1:07:55 generate netcom json all this kind of
+1:07:58 thing. It's a little more difficult if
+1:08:01 we would have stuff with Xpath.
+1:08:05 Um
+1:08:07 validation,
+1:08:09 all these kind of things is a little
+1:08:11 harder. So it is not the perfect
+1:08:13 solution. And I would love if someone
+1:08:16 would come and replace this library with
+1:08:18 something better.
+1:08:19 Yes.
+1:08:20 >> So this only works with netconf, right?
+1:08:23 >> This works with netconf, restconf and
+1:08:26 GMI.
+1:08:27 >> Yeah, all okay. So it generate it can
+1:08:29 generate restconf and GMI.
+1:08:31 >> Yeah, the JSON is out of out of
+1:08:33 pygentic. That is very easy and we use
+1:08:36 the alias to generate the namespaces in
+1:08:39 this JSON format we need. So that works
+1:08:42 out of the box.
+1:08:43 Um there is one guy that most likely
+1:08:46 goes into production next year with I
+1:08:49 think it's GNMI and the models.
+1:08:53 Yeah.
+1:08:56 >> Um in our case we are mostly converting
+1:09:00 network engineers. Have you ever taught
+1:09:01 this to a network engineer? How do they
+1:09:03 feel about it?
+1:09:04 >> Can you repeat?
+1:09:05 >> Have you ever taught this to a network
+1:09:07 engineer?
+1:09:09 How do they feel about it?
+1:09:10 >> If I have talked to network engineers?
+1:09:12 >> Taught. Like teaching network engineers
+1:09:15 to use this.
+1:09:17 >> Um
+1:09:19 I would say I have because I worked at
+1:09:21 the university and I taught students.
+1:09:25 Well, to be they all have also some
+1:09:28 lecture of uh of software engineering,
+1:09:31 right? So they are in the sweet spot of
+1:09:33 learning both. I have used this in a
+1:09:37 couple of projects with network
+1:09:39 engineers, but I was fortunate to work
+1:09:42 with a lot of skilled network engineers.
+1:09:46 So I'm very happy to hear feedback if
+1:09:48 someone says this does not make any
+1:09:51 sense. Um yeah, very happy for feedback.
+1:09:55 I still have
+1:09:57 60 more slides, but as I said, it's for
+1:10:00 reference.
+1:10:02 So feel free, the PDF is there. Um I
+1:10:06 hope it was useful. I hope I could kind
+1:10:10 of keep you awake for 70 minutes.

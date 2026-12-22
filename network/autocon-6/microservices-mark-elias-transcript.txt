@@ -1,0 +1,166 @@
+0:03 [music]
+0:05 So, microservices for network
+0:06 automation.
+0:08 Problem that we had, and this is goes
+0:10 back about 12 years ago when I was at
+0:11 AT&T. We had to update 3,000 routers. We
+0:14 needed to add a specific sub interface,
+0:16 multiple device types.
+0:18 Target interface was defined only in the
+0:20 present router configs. So, we didn't
+0:22 have any kind of database that we could
+0:25 update, that we can do anything with. We
+0:27 had built multiple network automation
+0:29 tools. We put them into pretty much a
+0:32 circular task and circular uh cycle
+0:34 here. I'm going to walk through that
+0:36 real quickly. So, we have what we call
+0:38 the network management cycle. You'd
+0:40 query the device because that was where
+0:41 the single source of truth is for the
+0:43 network.
+0:44 You'd parse the configuration running an
+0:45 a generalized audit tool. That could
+0:47 give us a uh if we had any questions
+0:50 about the configuration, we could then
+0:52 turn around and generate uh a
+0:53 remediation script from there.
+0:55 So, that that kind of drops down into
+0:57 that create update uh problem. We could
+0:59 also take data that we had that was
+1:01 coming in, which is our source of intent
+1:04 as opposed to our source of truth.
+1:06 Run it through again uh a scripting tool
+1:08 that would give us either a brand new
+1:10 config if we needed or simply an
+1:12 incremental change. So, that was where
+1:15 we were, you know, what the cycle was
+1:17 and the tooling that we had.
+1:18 So, the the audit tool could actually
+1:20 then turn around. We did have a way to
+1:22 do that and to actually take and create
+1:24 a remediation file for it. So, those
+1:26 think those are the three things that
+1:28 you need to understand about where we're
+1:30 going with this.
+1:31 So, what the idea was, no no centralized
+1:33 SIM. Those network the single source of
+1:36 truth for the network happened to be the
+1:38 configurations that were out there in
+1:40 the data in uh that we were at least
+1:42 backing up in the database. So, we could
+1:43 track those. What we did was we ended up
+1:45 going through, we used our backup and
+1:48 our audit tools to find the specific
+1:50 interfaces that we needed to update for
+1:52 all of these devices. So, as I said,
+1:55 multiple uh there are actually about
+1:56 eight different deployment models, so it
+1:58 wasn't just as simple as writing a
+1:59 simple template. We to know what the
+2:00 device type was. We had to know what
+2:02 interface things were on already, so
+2:04 that we can we knew where to add the sub
+2:06 interface to. So we put that all
+2:08 together, and then what we ended up
+2:10 doing is we end up using our fix tool,
+2:12 but instead of this time creating a
+2:14 remediation script file, which actually
+2:16 had configuration changes in it, we
+2:19 actually used that tool to create a
+2:21 template that we that was customized for
+2:23 each of the devices, added it into our
+2:26 configuration tool, and now we were able
+2:28 to take the new data that was coming in,
+2:30 uh IP addresses, VLAN IDs, etc., merge
+2:34 those two together and actually then
+2:36 create all of those um configuration
+2:39 files, the individual config files we
+2:40 needed for the devices.
+2:43 Next issue then we had was delivery. How
+2:45 do we deliver all of these incremental
+2:47 changes out to the device? So this is
+2:49 where our other we had a multi-threaded
+2:51 tool that would actually reach out, talk
+2:53 to the devices, push configurations out
+2:55 to them.
+2:56 Um the good news with this customer,
+2:59 because it was such a large network, um
+3:01 we were actually had restricted
+3:02 bandwidth on most of our network
+3:04 management systems. They had a much
+3:06 larger bandwidth path. We were able to
+3:08 actually bump up the link. We were able
+3:10 to push 50 changes simultaneously. Multi
+3:14 the tool was multi-threaded. We just
+3:16 grabbed the next file in in the sequence
+3:18 and really push it out to the to each of
+3:20 the uh switches that we had or routers
+3:22 out that we had out there.
+3:25 So here's the results.
+3:27 Our develop our audit code took about an
+3:29 hour to go through. We we got some
+3:31 sample models for each of the different
+3:34 uh deployment models that they had. Ran
+3:36 through the audits. Took a little while.
+3:38 Again, the tool was heavily um regex
+3:41 based, so it did take a while to go
+3:42 through everything.
+3:43 Um we ended up taking and developing the
+3:46 custom template that we needed that now
+3:48 read in the template file uh the
+3:50 template files and then the
+3:52 configurations, ran that through.
+3:55 We spot checked things. Took that it
+3:57 took about 2 hours to spot check the
+4:00 devices because they wanted to make sure
+4:01 everything was working before we started
+4:03 pushing everything out. And then we
+4:05 pushed out the code. So altogether,
+4:06 we're looking at about 17 hours, two
+4:09 days that we ended up taking to do all
+4:11 of this work.
+4:12 Um our fallout rate was about a half a
+4:16 percent. We ended up with about 10 or 15
+4:18 routers. Turns out that there was a
+4:20 deployment model they they hadn't told
+4:21 us about. Um again, going back to the
+4:24 previous talk, planning and execution.
+4:26 Um but they were more than happy to deal
+4:29 with those few exceptions on a manual
+4:31 basis. Um so it end up what we ended up
+4:34 with, as I said, um time it took for all
+4:36 of this ended up down to about 20
+4:38 seconds per device, which is just huge
+4:41 uh savings for them. They had planned
+4:43 they had budgeted three to four months
+4:45 to do this manually. So, um key takeaway
+4:49 from this is really not we're not going
+4:51 to do questions, but a key takeaway from
+4:53 all of this is that basically what we
+4:55 ended up doing um, you know, with these
+4:58 microservices, it's very similar to what
+5:00 we're building today.
+5:01 Some of the backend stuff that we're
+5:02 building, we're talking about agents. Uh
+5:04 I don't care whether you call them
+5:05 plugins, microservices, agents. There's
+5:08 a lot of things that we're doing today
+5:09 and it's just a matter of how you
+5:11 actually put all the tools together to
+5:12 make it work.
+5:13 Um and I think that's one of the things
+5:15 that we did here was just looked at the
+5:18 tooling that we had and what really what
+5:21 we changed about it was looking at we
+5:24 weren't creating a configuration, we
+5:25 ended up creating a template that fed
+5:27 into the next tool in the sequence.
+5:29 Uh so we took things out of sequence,
+5:31 reform the the LEGO blocks into a
+5:33 different structure and were able to
+5:35 make this all happen. So, um I know I'm
+5:39 way under time, which I'm hoping is a
+5:41 good thing for Scott.
+5:43 Um but that's really where I where we're
+5:45 at and uh thank you very much.

@@ -1,0 +1,962 @@
+0:03 [music]
+0:05 How's everybody today?
+0:07 Good. Awesome. So as I understood, uh
+0:11 Wednesday, Friday, there's only one
+0:12 track, but Thursday there's, you know,
+0:14 two tracks, right? So I want to be the
+0:16 first to congratulate everybody for
+0:18 picking the right track.
+0:23 Yeah, and also, you know, we should like
+0:25 cheer as loud and laugh as loud as
+0:27 possible just to make them jealous.
+0:28 That's that's what how I am. You know,
+0:30 when I see my neighbors who throwing a
+0:32 party, I'm just like, oh my god, they're
+0:34 just having so much fun. It's so unfair.
+0:36 But uh yeah, you know, so can I see a
+0:38 show of hands even though the light is
+0:39 super bright that uh how many how many
+0:41 of us are using AI in some sort of
+0:43 capacity? Chat, you know, coding agent.
+0:46 Yeah, so like let's just say 100%,
+0:49 right? Lightning 900%. How many of us
+0:52 are using in production by some sort of
+0:54 agent is doing stuff for us? And um and
+0:58 uh you know, fully autonomous at 1 2 3
+1:01 4.
+1:01 So five. So five. I mean, that's a
+1:04 that's uh expected, right? So I think a
+1:07 few months ago, um
+1:10 a few months ago, you know, I started
+1:12 down this path of thinking right now it
+1:14 seems like anybody could build anything
+1:16 nowadays. And uh however, we have all
+1:19 these apps that seem to be seemingly put
+1:22 into production and the user essentially
+1:25 become your QA testers, right? And um
+1:29 what what is this disconnect between uh
+1:32 let's just call them beta into a
+1:35 production network that um uh that's
+1:39 struggling a little bit to to uh gain
+1:42 usability. So this is where I started to
+1:44 down this path and this talk essentially
+1:47 is the result of, you know, kind of kind
+1:49 of my thoughts in that. How do we how do
+1:51 we go from just, you know, some sort of
+1:53 beta and you know, beef it up enough so
+1:56 that we could um we have a production
+1:58 system and uh having that loop going
+2:00 back, having some sort of feedback loop.
+2:04 So just a little bit about myself, who's
+2:05 this person? I mean, I won't repeat what
+2:07 Justin already said.
+2:08 Um I think the bottom line is I've been
+2:10 to some hyper scalers. I was with a
+2:12 service provider and uh I talked to a
+2:15 lot of people on a bi-weekly, weekly
+2:17 basis on their automation. I truly care
+2:19 about our community.
+2:20 I am one of us and I do want to, right?
+2:23 Want all of us to be seen and I want all
+2:25 of us to succeed. So, um just coming
+2:28 from a good intention, that's what I'm
+2:30 trying to drive at.
+2:32 So this is the road map for today. This
+2:34 is what we're going to do. So first of
+2:36 all, you know, the first two steps
+2:37 essentially is we're going to describe
+2:39 what is the problem, right? And why
+2:41 can't we just wait for a better model,
+2:43 wait for a better frontier model? Maybe,
+2:45 you know, nowadays we have so much
+2:47 context windows. I mean, before we have
+2:50 limitation on context window, but now we
+2:51 have a million token contact window. In
+2:53 the future, we might have two million
+2:55 contact window. So why can't we just
+2:57 wait for a better model or just throw
+2:59 all of our knowledge base and throw all
+3:00 of our, you know, entire text into the
+3:02 context window in the hope of that the
+3:04 agent will give you the right answer. So
+3:06 to me, the answer is no on both fronts
+3:08 and we'll talk about why that's the
+3:09 case. And for the next part is, you
+3:12 know, if that's that's not it, how can
+3:15 we be better? What are some of the stuff
+3:17 that we could take? This is one way that
+3:19 we could uh be better at uh using this
+3:22 development loop on uh essentially, you
+3:24 know, AI evaluation. I heard that term
+3:26 that being thrown out a few times.
+3:29 So what are some of the ways that we
+3:31 could do to make that development cycle
+3:32 a little bit better? And how is there
+3:34 like a best practice? Is it a framework
+3:37 that we've done that? And here's here's
+3:39 a summary of suggestions, right? And I
+3:41 also want to went out and did some uh
+3:43 case studies. I want to research a case
+3:45 studies. I want to find parallel
+3:46 industries. So there's some case studies
+3:48 that I found and the links will be in
+3:50 the deck once it's being available. We
+3:52 have some healthcare, we have uh
+3:54 DoorDash for customer service. And more
+3:56 importantly, I found a few case studies
+3:58 on network that are being published
+4:00 using AI to troubleshoot network, uh
+4:02 namely for Alibaba Cloud and also the
+4:05 Tokyo Shownet. Cool. So I think by now
+4:08 everybody this should be a given, right?
+4:10 Why does it not work? So models are
+4:13 probabilities, right? And um we could
+4:16 get it as close to 100% as possible, but
+4:18 because it's probabilities, I mean we
+4:20 will never get 100%.
+4:22 We could increase the odds of the model
+4:24 giving us the right answer, but it's
+4:26 never guaranteed. However, most of our
+4:28 business operations, most of our
+4:30 operations are need to be deterministic,
+4:33 right? Like a a good enough is really
+4:35 not good enough. So in that in that
+4:37 sense. So there's like a joke about, you
+4:39 know, like the the CEO of a parachute
+4:41 company that make parachutes military.
+4:44 So they're in the middle of their flight
+4:45 and then the general said, hey, how good
+4:47 is your parachute? And the guy said,
+4:48 hey, 99%. And then the CEO says, go put
+4:51 on that parachute and jump out of the
+4:52 plane, right? And then the CEO hesitated
+4:55 and uh the CEO hesitated and never never
+4:57 did that. Two months later, same
+4:59 situation. And the general asked, how
+5:01 good's your parachute? 100%, right? So
+5:03 like it it's it's it's only good enough.
+5:06 99 sounds 99% sounds pretty good until
+5:08 your life depends on it. So I think
+5:10 that's one of the things I want to
+5:12 stress is, you know, um you know, we
+5:15 want to be as uh uh deterministic as
+5:18 possible.
+5:19 So again, models are probabilities.
+5:21 Network operation needs to be
+5:22 determinist, as do most business
+5:24 operations. And the gap is, and this gap
+5:28 I see is one of the major reasons why,
+5:30 you know, AI pilots um do well, AI tools
+5:34 that we build do well in pilots, but
+5:37 kind of fall short in production.
+5:39 Um
+5:41 So also another thing is if it doesn't,
+5:44 if it's probability and we can't fully
+5:48 trust it, we really come to this
+5:50 decision about how much control should
+5:52 we give AI, right? On one end, we're
+5:54 already making making um making
+5:57 decisions. AI is kind of just this tool
+5:59 that help us. On the other hand, we have
+6:02 um we have totally give 100%, you know,
+6:04 AI doing everything for us without us
+6:06 intervening. And um so when is it okay
+6:10 to give up control? And when do we need
+6:12 to limit AI access? And I I think for
+6:15 most of us, we could decide that this
+6:16 need to be on workflow by workflow and
+6:19 it needs to be based on evidence so that
+6:21 we could all agreed on preferably the
+6:24 team could run and just just not, you
+6:26 know, Bob or Eric that think it's good
+6:28 and we say good enough and then it just
+6:30 goes into production, right? So it needs
+6:32 to be on workflow by workflow, not a gut
+6:33 feel. And agency, so, you know, this
+6:36 agency problem should grow slowly,
+6:38 deliberately, and we have to have a way
+6:40 to constantly evaluate it. So if
+6:42 something changes, let's just say we
+6:44 switch a model, we switch the context,
+6:46 we have a better tool, we have a new MCP
+6:48 server that um I would drive business
+6:51 outcome that uh it should be slowly and
+6:53 deliberately uh on this continuum.
+6:56 So I think today, you know, most team
+6:59 most team most of the apps that, you
+7:01 know, going from beta into production,
+7:04 sometimes ship on hope, right? And um um
+7:08 so I I kind of just jokingly named this
+7:10 hope driven development, right? And why
+7:14 why are
+7:16 why why do those fail, right? So
+7:19 typically, you know, fall into two
+7:21 buckets and the third is kind of the
+7:22 result. So because when we do pilots, we
+7:26 actually the demos we actually use good
+7:29 examples.
+7:30 Right? The data is curated, the
+7:32 questions are curated, and therefore the
+7:34 demo looks great. However, when we put
+7:37 into production, there's fall of edge
+7:39 cases, the user behave in the ways that
+7:41 we don't anticipate, and therefore it
+7:43 just kind of fails.
+7:45 And also there's a silent drift, right?
+7:47 There's a new model that comes out,
+7:48 somebody would decide to go switch to
+7:49 that frontier model and and the model
+7:51 behaves a little bit different or
+7:53 intuitively something breaks and
+7:55 somebody will, you know, go install a
+7:57 new skill or got somebody will create a
+7:59 new MCP server and somebody will, you
+8:01 know, find a new MCP server or whatnot.
+8:03 However you want to do it, it's
+8:04 intuitive, like we all want to fix
+8:05 stuff. However, those are usually
+8:07 documented and those are not measured.
+8:10 And therefore, you know, something
+8:12 change and makes it better or for worse,
+8:14 and we can't actually pinpoint the the
+8:16 causation of those changes.
+8:19 And those two buckets actually drive to
+8:21 that third bucket where the, you know,
+8:23 essentially we actually lose trust.
+8:25 Either ourselves lose trust, our
+8:26 leadership will trust, we lose budget
+8:28 and uh the the project goes nowhere.
+8:32 So if those are the problem, how do we
+8:34 solve that as the um how do we
+8:37 transition from that problem and I will
+8:40 argue the the fix is uh is not a better
+8:42 prompt, right? We can't just go and ask
+8:44 AI that, you know, please don't
+8:46 hallucinate.
+8:47 Um and it's not so so we have to have
+8:50 something else. We want to build
+8:52 evaluation as a product discipline. Um
+8:55 that's what I I argue that we should do.
+8:58 So how should we start with with
+9:01 building product? And I think if nothing
+9:03 else, if you don't go to the other
+9:05 slides on, you know, best practices,
+9:08 case studies, whatnot, it's okay. This
+9:10 is kind of the most important thing that
+9:12 we want to do. We want to start with the
+9:14 ground truth, right? We want to start
+9:16 with what is good or bad or what is
+9:19 right or wrong. We want to start
+9:21 thinking about what is the outcome we
+9:23 want.
+9:24 And from there, we can actually
+9:26 determine whether the pass fail. What is
+9:28 good, what is bad, what constitute pass
+9:31 and what constitute fail. And we want to
+9:34 from there build a reference data set
+9:36 before any production rollout, right? We
+9:39 want to write those down and what the
+9:40 criteria consist of for pass and fail.
+9:43 And we want to turn those into a
+9:45 reference data set and then we want to
+9:47 document those uh hopefully
+9:49 automatically through um uh through the
+9:52 evaluation process that I'm going to go
+9:54 about to in in just a little bit.
+9:56 So bottom line, if you can't write down
+9:59 what right looks like, you just can't
+10:01 measure it. So you need to write it down
+10:03 first. It's not just intuitively
+10:05 somebody looking at the tool and say
+10:06 good enough.
+10:07 It has to define what it's it's it's a
+10:11 pass or fail ideally, or you know, at
+10:14 least you want to say on a on a scale,
+10:16 this is a four, this is a five, this is
+10:18 a one on a scale of 1 to 5.
+10:21 So the first question, then you might
+10:23 say, that looks like a lot of work. Why
+10:25 do we need to do it? Why can't we just
+10:27 look at all these LLM leaderboards? And
+10:29 there's a bunch of them, right? Like
+10:31 there's public benchmarks. Somebody have
+10:33 done the work on, hey, this model is
+10:35 good for healthcare. This model is good
+10:37 for lawyers, for legal issues. It's good
+10:40 for marketing.
+10:41 So in the foreseeable future, and I
+10:43 already saw a project that started on
+10:46 creating a model or train a model that
+10:48 is best for network engineering. So why
+10:52 can't we just do that?
+10:54 I think the answer is no for me. You
+10:57 can't do that is because those model
+10:59 benchmarks are using um they're using
+11:02 public reference data set.
+11:04 You they're not using your data set.
+11:06 They're not using your ground truth, and
+11:07 they certainly are not using uh they're
+11:10 not using your judgment on being a good
+11:12 or bad, right? So these the model
+11:15 benchmarks are great. They're great as
+11:17 being a a uh starting point. So you do
+11:20 want to start there, look at the LLM,
+11:23 you know, leaderboard and see this model
+11:25 is what we want to start with, but
+11:27 certainly you want to overlay your
+11:28 ground truth, your data, your reference,
+11:31 your evaluation over that model.
+11:33 Because at the end of the day, what you
+11:35 care about is not the model. You care
+11:37 about your application, your rules, and
+11:40 you want to prove um even if there's a
+11:42 new model coming out, you could still
+11:44 use the same process and evaluate that
+11:46 model.
+11:47 So the model needs to prove itself that
+11:49 they they're better for your application
+11:50 and your process.
+11:52 So what are some of the uh um what are
+11:56 some of the best practices uh that I
+11:58 aggregated um for uh
+12:02 for for evaluation, right? So now that
+12:05 you say I've convinced you that we want
+12:06 to give evaluation a try, how should we
+12:09 do it? And this is uh um the following
+12:12 references taken from the Maven course
+12:14 on um problem first um problem first AI
+12:18 approach. I just the font's a little bit
+12:20 small. Build a a genic application with
+12:22 a problem first approach. So they did a
+12:24 good job. I they they have this
+12:25 elaborate reference. I kind of just
+12:27 simplify them into a few steps on and
+12:30 you know, kind of fit the slide a little
+12:32 bit better. So I would argue that before
+12:36 the evaluation should start with the
+12:37 offline evaluation before you deploy
+12:40 into production.
+12:41 So what we want to do is to understand
+12:43 the evaluation context first. Which
+12:46 workflow you want to determine the
+12:48 specific workflow, who are the target
+12:50 users and which business roles that we
+12:52 want to use them for.
+12:53 And then from there, you want to build
+12:55 your reference data set. You want to
+12:57 have hopefully real examples and if not
+12:59 a real example, you could probably just
+13:01 do some synthetic ones until uh later on
+13:03 in your phase two, I'll I'll you know,
+13:05 kind of show how we could aggregate
+13:07 those real examples back into your
+13:09 offline example data set.
+13:11 But you know, to begin with, hopefully
+13:14 you have some sort of knowledge base,
+13:15 you have some sort of wikis or you have
+13:18 some sort of ticketing system that
+13:20 already show you some example data sets.
+13:22 You want to turn those into your
+13:23 reference data set and uh with real
+13:25 examples with good answers. And you want
+13:27 to implement your evaluation traffic, uh
+13:29 evaluation metric, right? You don't want
+13:31 to just say good or bad. You want to say
+13:34 what constitute good? Right? If it's a
+13:36 configuration assistant, you want to say
+13:38 this is good and this is bad, right? So
+13:41 you want to actually have um real
+13:44 examples. You want to have define your
+13:46 metrics on what actually means good that
+13:48 everybody agrees on, right? What does it
+13:50 mean? Like the whole networking team
+13:52 will say this defines good and this is
+13:54 bad. And you want to uh you also
+13:58 you only then, you know, after you uh
+14:00 you do these three processes and keep in
+14:02 mind these are all in the offline stage,
+14:04 right? You're not deploying to
+14:05 production. You want to have 10, 20, 30
+14:08 examples and keep on evaluating them.
+14:10 And this is when you could actually
+14:11 change your prompt is change your model
+14:14 sets until a point where everybody's
+14:16 accepted that and then you actually want
+14:18 to commit it, right? You want to treat
+14:20 everything that your contacts, you want
+14:22 to treat your prompt, you want to treat
+14:23 your model selection as code. You want
+14:25 to check it in. Nobody needs to change
+14:27 that in production unless they they have
+14:30 a good reason, they have documented,
+14:31 have accountability, and this is why
+14:33 we're, you know, changing this line for
+14:35 for your prompt or changing this line
+14:37 for your contacts or whatnot. So at that
+14:39 point, you can actually deploy into
+14:41 production on um and at this point,
+14:44 you're done with offline evaluation. Um
+14:47 you're still maybe doing some offline
+14:48 evaluation, but you're focus now turning
+14:50 to your production, right?
+14:53 So this is where, you know, that phase
+14:55 two comes into place and at this
+14:57 continuous loop and you want to have
+14:59 additional verifiable trust. So in phase
+15:03 two, now you're deployed, you're in
+15:05 production.
+15:06 You know, if you treat your
+15:07 pre-production offline evaluation as
+15:10 ground truth like kind of labeling
+15:12 because essentially you have a label
+15:13 set, right? You determine what's good,
+15:15 what's bad. But in production, it's very
+15:17 messy. There's as we said before,
+15:19 there's going to be user behavior that's
+15:21 unpredicted, there's going to be edge
+15:23 cases, there's going to be prompt uh
+15:25 that are just unpredicted. So what do we
+15:28 need to do? I mean, we need to continue
+15:30 to document them. We want to continue to
+15:33 put traces into a centralized location
+15:35 so we could look at, but we can't look
+15:37 at every single one, right? So here's
+15:39 some of the steps that
+15:41 that I think we should do in order to
+15:43 have a more narrow set to um to still
+15:47 continue on with our evaluation,
+15:48 continue to improve our application.
+15:51 So the first is you want to start
+15:52 filtering. You want to start filtering
+15:54 some of these traffic and obviously in
+15:56 the offline evaluation, humans are
+15:59 you're heavily heavily involved. But in
+16:01 this production, humans just don't
+16:02 scale. So at this point, you probably
+16:04 want to put a LLM judge. So the LLM is
+16:07 constantly, you know, wherever you point
+16:08 it to, the LLM is constantly looking at
+16:10 these results and they're actually
+16:12 looking at your rubric and this is where
+16:14 your offline rubric comes in very handy.
+16:16 Is you hand it off to the LLM judge. So
+16:18 of the telling the LLM judge to say, is
+16:20 this response good or bad, you're giving
+16:22 them a rubric and say, these are the if
+16:25 they fit A, B, C and D, then it's good.
+16:28 Or if they just fit three out of four,
+16:30 it's pretty good and so on and so forth.
+16:32 So we start with with log and uh and
+16:35 filtering, so you score the traces that
+16:37 that actually matter.
+16:38 And you want to select and deploy
+16:40 production metrics to score traffic,
+16:42 live traffic continuously, as we
+16:44 mentioned before. And step six is kind
+16:46 of optional. I mean, in the case studies
+16:48 later on, we'll see, you know, some
+16:51 companies like DoorDash, for example,
+16:53 they actually do a lot of guardrails and
+16:55 a lot of uh judges going back into your
+16:57 production uh production evaluation and
+17:01 improvement. But this is kind of, you
+17:03 know, to me, optional. Um you could have
+17:06 uh you don't need to go out elaborate on
+17:08 on just like DoorDash, but you could,
+17:11 you know, selectively do a few of the
+17:12 guardrails and uh changes for these
+17:15 improvement loops. And at the end of the
+17:17 day,
+17:19 after you collect enough cases, you will
+17:22 have a few buckets that you start to uh
+17:25 issues start to emerge, right? Like this
+17:27 tool is very good at configuration. It's
+17:29 okay at troubleshooting and it's great
+17:32 at being empathetic of the poor network
+17:34 engineers on the other end, for example,
+17:36 right?
+17:36 So there there are going to be buckets
+17:38 that you could start classifying uh
+17:41 these uh these traces on and then you
+17:43 can make those into your new reference
+17:45 set for your offline evaluation. So this
+17:48 uh this slide actually the phase two
+17:50 actually corresponds back to phase one
+17:51 at this point. You actually take those
+17:54 real world use cases, bucketize them,
+17:56 aggregate them into a few more examples
+17:59 going back to phase one.
+18:01 Now you have your new label ground
+18:03 truth, then you could, you know, uh
+18:04 going back to uh do you do your
+18:07 evaluation loop again. So two faces
+18:09 both, you know, ideally continuously
+18:11 running that um that kind of complements
+18:14 each other. So this is where, you know,
+18:16 from phase one where we mentioned
+18:17 before, if you have synthetic data at
+18:20 that point, this is you get real data
+18:22 and coming back to it.
+18:25 So
+18:27 the question might be, okay, now do we
+18:30 buy or do we build? Right? So that's
+18:32 that's actually a very common question
+18:35 for network engineers. Do we buy or do
+18:36 we build?
+18:37 And uh I have this uh a great answer.
+18:40 It's called it depends.
+18:43 And so like, okay, you know, we just
+18:46 spent like those those times listening
+18:48 to you, but hear me out, right? Hear me
+18:50 out. So for agents, you know, there are
+18:52 a a bunch of I mean, list a few options.
+18:55 You could build your agent, you know,
+18:56 using LangGraph, LangChain or whatnot.
+18:59 You could buy it. I mean, you could go
+19:00 out and buy some vendor AI assistance or
+19:02 applications. And so it really depends.
+19:04 And some of the things that we want to
+19:06 think about, obviously your your skill
+19:08 sets for your team or, you know, how
+19:11 much stomach, how much um budget you
+19:13 have and so on and so forth. And the
+19:15 same thing goes for your evaluation,
+19:17 right? There's open source tools like
+19:19 arise Phoenix, and there's also, you
+19:21 know, vendor tools for arise AX or
+19:23 LangSmith and and so on. So both of
+19:26 those you could either build or
+19:28 outsource. However, the thing that you
+19:30 don't want to outsource is your ground
+19:32 truth, right? You should always own your
+19:34 truth. You should always own your data.
+19:36 You should always own your application
+19:38 so that doesn't really matter these
+19:40 components whether you build or buy, but
+19:42 you care about your application and
+19:43 therefore you want to evaluate whatever
+19:45 tool you build, whatever tool you buy
+19:47 against your ground truth.
+19:49 You just want to own it.
+19:51 And uh so as promised, this is actually
+19:53 my favorite part of the uh of the talk
+19:56 is just let's look at some uh case
+19:58 studies, right?
+20:00 Here's how it So what I wanted to do is
+20:02 just look at other industries first,
+20:04 then how it played out in other
+20:05 industries and what does it mean for uh
+20:09 for networks, you know? Um I think
+20:12 initially we there was a a lack of
+20:15 public information on um, you know,
+20:17 especially for network uh operators to
+20:20 have these public information knowledge
+20:22 sharing. But now it's been two two years
+20:25 or so that uh some somebody have
+20:27 actually published good data based on,
+20:29 you know, GPT-4 actually. So a lot of
+20:31 these case studies you will see is
+20:32 GPT-4.
+20:34 But um but at least we have something
+20:36 that we could compare from. So I found,
+20:39 you know, I want to kind of lay out
+20:41 three case studies. So the first one is
+20:45 is a a bridge it's a healthcare case
+20:47 study. It's a clinical uh study. So
+20:49 basically um we'll have the links but
+20:53 that you could read it in in detail. But
+20:54 essentially what they're making is a uh
+20:57 AI note taking tool between doctors and
+20:59 patients. And they want to do it in real
+21:01 time on um
+21:03 on uh uh talking. So essentially, you
+21:07 know, they followed the same kind of the
+21:10 the the process that we talked about,
+21:11 right? So they establish a ground truth.
+21:13 Um they have a documented 10,000 plus a
+21:17 realistic encounters and they have had a
+21:19 thousand uh plus hours of board
+21:21 certified physicians actually going
+21:22 through those examples and label them
+21:24 good, bad or, you know, how a pass or
+21:27 fail or, you know, uh this tool how do
+21:29 how do they do. And each claim were
+21:31 graded how well supported and uh severe
+21:34 and error would be. So it's kind of an
+21:36 interesting use case because um because
+21:39 it's a real time conversation, right?
+21:41 You could actually, I mean, just for
+21:43 just for those of us who have been to
+21:44 doctors, you you don't want your doctor
+21:46 to be, you know, looking down writing
+21:48 notes. You want them to pay attention to
+21:50 our conversation. On so you could
+21:52 actually see if it works out well, how
+21:54 great the results would be.
+21:56 But at the same time, you know, when you
+21:58 read their study, when you read their
+22:00 published white paper, you start
+22:01 realizing all these issues that you
+22:03 didn't realize you didn't think of
+22:04 before. For example, if the doctor said,
+22:06 hey, you know, you seem a little bit
+22:07 down, were you, you know, taking any
+22:09 medication?
+22:10 And the patient will be like, yeah, you
+22:11 know, I'm taking some medication. Doctor
+22:13 say, hey, is it Prozac? And it's like,
+22:15 oh yeah, Prozac. Oh no, no, wait, wait.
+22:16 No, it's not Prozac. It's that, you
+22:18 know, option B or whatnot. So during
+22:20 that conversation, if it's a chat
+22:22 window, you could totally see the the
+22:23 agent would get it the LLM get it
+22:25 correct, right? But there are
+22:27 conversations very, very possible, in
+22:30 fact, documented cases where the agent
+22:32 just saying Prozac and now the the claim
+22:35 would be the the patient is taking
+22:36 Prozac and that claim would be false. So
+22:39 things like that, there's a many, many
+22:42 different use cases that you don't
+22:44 realize until until that's the case. So
+22:46 they build this ground truth on um on
+22:49 previous knowledge and then um
+22:53 and uh and then they go through this
+22:55 evaluation process both offline,
+22:58 extensively offline, and then online and
+23:01 using, you know, these metrics and the
+23:03 the path that we talked about.
+23:04 And at the end of the day, you know, the
+23:06 it's a success rate called 97 uh 70% on
+23:09 supported claims and 82% for, you know,
+23:12 Chat GPT 40. And so this is also great
+23:15 that they actually just choose one
+23:17 variable, right? They
+23:20 Is it my time? Oh, sorry. So like uh
+23:23 just different variables that um uh you
+23:25 know, the model between four and four
+23:27 oh. So then then you could see that
+23:29 there's a causation and correlation
+23:31 between once you have this evaluation,
+23:32 you could change one thing and you can
+23:34 have a numerical data that uh supports
+23:38 whether we should change it to 40 or
+23:40 not, right?
+23:41 And um the second one is customer
+23:44 service on DoorDash. So this is actually
+23:46 for what they call dashers. So um
+23:48 essentially it's a uh customer support
+23:51 for their contractors. So DoorDash calls
+23:54 their uh or or delivery drivers uh
+23:58 dashers. And in this case, what they
+24:00 want to do is they want to be able to um
+24:03 support these uh dashers better so they
+24:05 could, you know, potentially, you know,
+24:07 uh encounter a problem. Hey, I have this
+24:09 delivery address, but only when I
+24:10 arrive, it's like 21st floor, there's no
+24:12 elevator. Can I have a bigger window
+24:14 for, you know, not get punished for, you
+24:17 know, the over over the delivery time
+24:19 frame or can I just leave it at the
+24:20 door? Something like that. So you could
+24:22 see this is one way that they want to
+24:24 get it right and uh sometimes it does
+24:27 involve money. So what is interesting in
+24:29 this use case is um they actually
+24:31 classify
+24:32 uh different severity for for the if the
+24:35 answer is wrong.
+24:37 So, you know, a lot of times if the the
+24:39 door dash if the dash is wondering about
+24:41 say a policy or some low severity level,
+24:45 then um it's okay to have a bigger
+24:48 margin of error. However, if it deals
+24:50 with money, right, should I give the
+24:51 refund to the customer? Can I do
+24:54 something else? Then they classify as
+24:56 high severity. And in this case, as you
+24:58 saw as you will see in a little bit,
+25:00 that they actually have a a bunch of
+25:02 guard rails and and the LLM judge right
+25:07 there to look at the answer. And if it's
+25:09 a high severity issue, then they will
+25:11 punt it to a a real agent and uh and the
+25:14 real agent will take over. So making
+25:17 that deterministic call is where this
+25:20 case use case stands out.
+25:22 The same same flow, right? Same flow
+25:24 evaluation ground truth uh sorry, ground
+25:27 truth evaluation uh metrics and and um
+25:30 but what they did differently is they
+25:32 have a lot more guard rails in real time
+25:34 in the production side.
+25:36 So again, what is the result? 90% fewer
+25:39 hallucination, 99% fewer severe
+25:41 compliance issues. So that is where that
+25:43 that data comes from, is that they care
+25:45 more about the the severe um compliance
+25:48 issues and now they they put more
+25:50 efforts into reducing that.
+25:52 But more importantly, what about network
+25:54 engineering, right? So network
+25:56 engineering, I found this a really nice
+25:58 use cases from Ali Cloud where they call
+26:00 this a tour go BN that's um
+26:05 that uh it's a uh if you know Chinese,
+26:08 which I don't imagine a lot of you do,
+26:10 that uh it's actually the BN is a
+26:12 mythical creature with a kind of a
+26:14 combination between um you know Chinese?
+26:18 Oh, okay. A combination between like a a
+26:21 a tiger and a dragon. So the specialty
+26:24 for that animal is actually to tell the
+26:25 right from wrong. So you sometimes see
+26:27 in the in the temple. So a little bit of
+26:29 a trivia question for you. So that uh
+26:31 yeah, so then they they use that as a
+26:33 code name to to signify this networking
+26:35 tool that they could differentiate the
+26:37 the right from wrong. And uh again, you
+26:39 know, they have a lot of use cases. They
+26:41 how the hell the ground truth they
+26:43 evaluate it. If you look at this this
+26:45 white paper, it has a lot of lessons
+26:46 learned. They didn't do it right the the
+26:48 first time or the second time, but they
+26:50 continue at it, right? They continue to
+26:52 look at the use cases, continue eating
+26:54 in the offline manner. They continue to
+26:55 try to improve this uh BN tool, and then
+26:58 they wrote it out into production and
+27:00 they continue to kind of aggregate these
+27:02 use cases, continue to look at the um uh
+27:06 the metrics that they're evaluating
+27:07 from.
+27:08 And uh it's actually pretty awesome this
+27:11 use case because by the time they polish
+27:13 it 20 25 in the sitcom, they already
+27:15 used this tool for 10 months. And uh you
+27:18 know, there's a lot of good data inside,
+27:20 but more importantly, it's relevant to
+27:21 us. They actually reduce the uh you
+27:24 know, troubleshooting by 20% faster, I
+27:26 think. And um a lot of good data inside.
+27:30 90% um yeah, I'm sorry, 20% more on the
+27:34 uh on the data. So I'm going to I'm not
+27:37 going to go too deep into this slide.
+27:39 This is the door dash. I just found it
+27:40 really fascinating how much guard rail
+27:42 they put it in. Uh every step of the way
+27:44 is either human step in, the punitor
+27:46 agent and some guard rails or you know,
+27:48 have a LLM judge that judge every single
+27:50 response almost in real time so they
+27:52 could deal it deal with it right away.
+27:56 Yeah, so like if you were wondering what
+27:58 the LLM judge was uh was like care
+28:00 about, so it's uh really looking at
+28:02 response accuracy, retrieve correctness,
+28:05 you know, grammar and uh language. A lot
+28:08 of the dashers may not speak English
+28:09 perfectly. So um all of these are, you
+28:12 know, empathetic tone, right? Imagine a
+28:15 dasher who's already tired and
+28:16 frustrated looking at, you know, like
+28:18 21st floor than they to climb up, right?
+28:20 So then the the agent wants to be
+28:22 empathetic of that. I want to catch that
+28:23 emotion first, but also you want to give
+28:25 it to the correct answer. I just found
+28:27 that really fascinating. So in my
+28:29 research of finding more uh networking
+28:31 use cases, I came across this use case
+28:34 for Shownet. This is from University of
+28:35 Tokyo and uh this is a a demo um uh
+28:41 uh I'm sorry, Shownet from University of
+28:43 Tokyo and uh this is for demonstration.
+28:46 If I have 700 devices or so, they have
+28:49 um
+28:50 they have uh multi-vendor as we
+28:52 mentioned before. And I think the
+28:54 evaluation, I mean, it's not bad. I
+28:57 mean, all the kudos to to the University
+28:59 of Tokyo people to uh to publish this,
+29:02 to do all the large scale studies.
+29:03 But if you in compare with that, I mean,
+29:05 if you're interested in in reading both,
+29:08 um if you compare that with by uh Baan,
+29:10 Baan kind of, you know, Ali Cloud kind
+29:13 of uses our metric and you know, a
+29:15 systematic way of evaluation. Whereas
+29:17 the Shownet, they just kind of have a
+29:20 chat agent. It's something that what I
+29:22 would call naive evaluation. They just
+29:24 have a chat agent, you know, the person
+29:26 asks the the the chat agent about
+29:28 configuration, whether it's a Cisco,
+29:29 Juniper, whatever. And then the answer
+29:31 comes back and the person actually uh
+29:33 have a a button to choose between is
+29:35 good or bad. It's just that single
+29:36 person, right? And uh and all of that.
+29:39 So, you know, um
+29:43 there's no formal ground of truth. It's
+29:45 all so best effort. There's, you know,
+29:47 uh like all these responses are
+29:49 documented and uh what I find is that
+29:52 it's not really actionable, right? It's
+29:54 very specific to to that use case and
+29:56 whereas in the the Ali Cloud case where
+29:59 I, you know, I could actually take
+30:00 something out of that and uh still use
+30:02 it in my in my network potentially,
+30:05 right?
+30:06 So, I also wanted to uh point out where
+30:09 the research is going. I know I'm
+30:10 running out of time a little bit and
+30:12 this is from my friend Ratul Mahajan on
+30:15 the University of Washington and they
+30:17 have this uh study called self-defining
+30:19 systems on this ongoing process and I
+30:22 would encourage uh people to to uh look
+30:25 at them if you want to see where that
+30:27 that it's a pretty large scale study and
+30:29 it's very focused on data center
+30:31 networking using a gen a agentic AI to
+30:34 help with, you know, troubleshooting,
+30:35 eliminate full process and so on and so
+30:38 forth. So, um yeah, the evaluation
+30:40 lessons. I think uh where it's going is,
+30:44 you know, evaluation as a more fidelity.
+30:46 So you start with a cheap evaluation,
+30:48 you go uh more important, you know, more
+30:51 detail, better tools, more detail. And
+30:54 um
+30:56 and the the second lesson would be, you
+30:58 know, as people say, you only improve
+31:00 what you're looking at. So choose your
+31:01 benchmark uh rather quickly, uh rather
+31:04 rather carefully because whatever you
+31:06 care about is going to that's where you
+31:09 if whatever you look at, that's where
+31:10 you're going to improve upon. You know,
+31:12 and also one one interesting is they
+31:14 also looking at collective memory as a
+31:16 way to to improve the uh the process,
+31:20 right? So as we saw as we mentioned
+31:22 before, you can't just squeeze
+31:23 everything into the context window
+31:25 because um think about where's Waldo,
+31:29 right? It's easier to pick Waldo out
+31:30 from 20 people and it's harder to pick
+31:33 Waldo out from 2,000 people. So if you
+31:35 jam so much knowledge into your context
+31:37 window, you might be two million. But
+31:39 once you jam those in, you're actually
+31:40 asking the AI to do a lot more work.
+31:42 So I think what they're doing is they're
+31:44 trying to have a more surgical approach
+31:46 in having more um uh detail or targeted
+31:51 response. So if they're doing ragging,
+31:53 uh let just say, you know, somebody asks
+31:55 this question is has happened before and
+31:57 it has been in the knowledge base in the
+31:59 memory, they want to retrieve the right
+32:01 uh knowledge base as opposed to retrieve
+32:03 thousands of knowledge bases coming back
+32:05 to answer that question.
+32:07 So memory as a a retrieval data set and
+32:10 that's uh that's super cool and I I
+32:12 would encourage people to kind of follow
+32:14 that. I do think they have a uh um a uh
+32:18 uh email list where you could subscribe
+32:20 to and you get periodic updates.
+32:22 So what can you do on Monday? So, you
+32:25 know, pick a workflow, write down the
+32:28 the true uh ground truth examples and
+32:30 turn them into an evaluation set,
+32:32 really. I mean, those it's just really
+32:33 that simple. Write it down, you know,
+32:35 determine what right looks like and then
+32:37 do it and evaluate. You can have some
+32:38 off the you got open source, you can
+32:40 have all kinds of tools you can buy, you
+32:42 could built. But at the end of the day,
+32:43 you want to care about your data, your
+32:45 application and uh have that evaluation
+32:49 process build into your
+32:51 your build process. So, if we don't fund
+32:54 the hallucination, we want to fund the
+32:55 evaluation and we want to do that before
+32:58 we give up agency.
+33:00 So, any questions?
+33:02 >> My name is Matt Campbell, uh and I just
+33:03 had a general question with the way that
+33:05 you're going through and saying that we
+33:07 should use tools as far as uh making it
+33:09 easier to set like an evaluation
+33:11 framework for your agents.
+33:13 Um one of the last things you said was
+33:14 talking about just maxing out the
+33:16 context window for this LLM and trying
+33:18 to go through and break it down.
+33:19 >> Yeah. Yeah.
+33:19 >> Did you manage to find any studies or
+33:21 anything that were trying to see about
+33:22 using like small language models that
+33:24 just hyper train over just your local
+33:27 data set just so you're not having to
+33:28 like worry about pulling everything in
+33:30 and just trains over it?
+33:32 >> Yeah, that's a great question. Actually,
+33:33 it's for the buy in and um uh uh
+33:36 self-defining system, but they're both
+33:38 actually trying on different different
+33:39 models.
+33:40 >> Oh, okay.
+33:40 >> And uh some of them have concrete, you
+33:43 know, metrics to to measure like what I
+33:45 showed before was, you know, 82% versus
+33:47 97% or something like that.
+33:49 So, uh there's no I guess right answer
+33:52 because it's highly depending on the
+33:54 data set that they're evaluating with.
+33:56 Um but yeah, there's some studies that
+33:57 are are like that and I believe the the
+34:00 Ali Cloud example also uh talked about,
+34:03 you know, using GPT-4 versus like 40 and
+34:06 and all the smaller language models.
+34:08 But um one thing I want to point out is
+34:11 that um right now the uh the language
+34:15 model is no longer kind of large
+34:16 language model, it's kind of large
+34:17 reasoning model, right? Ever since
+34:19 DeepSeek, we see that the the smaller
+34:22 perimeter models are able to perform at
+34:24 the same kind of caliber or level of,
+34:27 sorry, I'm I'm out of time. Caliber at
+34:29 the same level as the a large language
+34:31 by breaking up the task into smaller,
+34:32 right? So, it's instead of just asking
+34:35 and getting the answer back, you
+34:36 actually break it down into "This is
+34:37 what I'm going to do first," and "This
+34:38 is what I'm going to do second," and
+34:39 "This is what I'm going to do third and
+34:40 and uh to to do this one, I need to take
+34:43 actually A B and C. So I think those
+34:45 actually really helped. And um the more
+34:48 recent models are taking more of that
+34:49 reasoning approach. So some of these
+34:51 study are still using, you know, kind of
+34:53 the older models. So those are kind of
+34:54 two different beasts. So for us, we
+34:56 probably want to uh focus on all the
+34:58 results that were generated from the
+35:00 reasoning model as opposed to language
+35:01 model.
+35:01 >> Cool. Thanks, Matt.
+35:02 >> Well, thanks so much. I mean, we should
+35:04 cheer so like make them jealous.

@@ -43,6 +43,7 @@ Personal technical knowledge base. See [AGENTS.md](AGENTS.md) for filing rules a
 - [Dns](mac/dns.md) *(runbook)* — Troubleshooting macOS DNS resolution failures via mDNSResponder.
 
 ## Network
+- [Agentic Networking John Capobianco](network/agentic-networking-john-capobianco.md) *(note)* — John Capobianco on agentic networking — Ralph Wiggum loops, spec-driven development, loop/graph engineering, and NetClaw's federated 176-MCP architecture.
 - [Akvorado](network/akvorado.md) *(bookmark)* — Akvorado NetFlow visualization repository and demo links.
 - [Arista Container Eos](network/arista-container-eos.md) *(runbook)* — Arista cEOS-lab Docker Compose setup and container import steps.
 - [Extremeos](network/extremeos.md) *(note)* — ExtremeXOS CLI command cheatsheet and Cisco IOS comparison.

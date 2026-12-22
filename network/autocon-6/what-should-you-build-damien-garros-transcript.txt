@@ -1,0 +1,1459 @@
+0:03 [music]
+0:05 Very excited to be here. Um I'm sure
+0:07 everyone will agree that AI has been the
+0:10 theme of the week. No surprise here.
+0:13 There's been so many conversation.
+0:15 And
+0:17 And it's funny because I I actually seen
+0:19 I think we all come at it with very
+0:20 different perspective. Seen people super
+0:22 enthusiastic, some that are completely
+0:24 worried. Even had someone come to me and
+0:26 say, hey, I think all of you guys are
+0:28 going to died in five year. What do you
+0:29 think about that? That was that was for
+0:31 a really good icebreaker. But And
+0:36 So yeah, I I I think this uh what I'm
+0:39 what I'm sorry, what I want to say is
+0:41 that
+0:42 I think a lot of those discussion focus
+0:44 on the extreme perspective of it.
+0:47 And personally as as Chris was saying,
+0:49 as a builder, the question I think we
+0:51 should really ask ourselves is, you
+0:52 know, what what is going to be the
+0:54 impact of AI in our life? And how is
+0:57 that going to translate? You know, most
+0:59 likely we're not going to die. Uh but
+1:01 there's a lot of nuances in those
+1:03 discussion that personally I I would
+1:04 like us to talk more about. Uh and so
+1:07 yeah, very happy to uh bring a a
+1:09 different perspective here and talk
+1:11 about what what should we build when
+1:12 when we can actually build anything.
+1:15 To me, I think Kirk put it really well
+1:18 uh in the opening keynote is that, you
+1:20 know, AI has won. There's no doubt, you
+1:22 know, it's it's going to be here. We
+1:23 have to deal with it. And it really feel
+1:25 like he gave us superpower. And I like
+1:27 this image that, you know, it's like
+1:28 previously we had this shovel and now we
+1:30 have this this really very powerful
+1:34 tool. And I think we really need to
+1:36 think AI as a tool.
+1:37 It's a tool that we need to learn to use
+1:39 and we have this massive excavator that
+1:41 completely changes the game. And now we
+1:44 can think that if you wanted to to build
+1:46 a swimming pool, you know, with a
+1:47 shovel, it probably would have taken
+1:49 months.
+1:50 And now we can do that in days. That
+1:52 completely changes the game. Now, I
+1:55 think it's interesting is the first
+1:56 question we actually need to ask
+1:58 ourselves is not can I build the pool.
+2:02 The real question is, should I build 10
+2:04 of them? And why would I do that? And I
+2:07 think it's kind of honestly, of course,
+2:09 it sounds completely, you know,
+2:11 unrealistic and and stupid and I hope
+2:13 nobody builds 10 pool in their garden.
+2:16 Uh and yet, when you actually see what
+2:18 people are doing with AI right now, it
+2:21 suddenly feels like, you know, there's a
+2:22 lot of things we probably should not
+2:24 have done. So really think of it as the
+2:26 first question is like it's not can I,
+2:29 it's should I.
+2:30 And then there's a there's a lot more to
+2:32 it. Another thing I want to touch on is
+2:35 AI means very different things for every
+2:39 one of us in this room.
+2:41 And right now I see a lot of discussion
+2:43 where there's arguments and
+2:44 disagreements and you're like, no, AI is
+2:46 just slop and it's bad and someone is
+2:49 like, oh AI, I I trust it with my life.
+2:52 What I found is that usually we're
+2:55 actually talking about something
+2:56 different. Like AI is a very generic
+2:58 term, but it's just a tool. And how
+3:01 you're using the tool actually changes
+3:03 everything. And like every tool, there
+3:06 is a craft to it. You need to learn how
+3:08 to use it. And the truth is, AI is a
+3:11 very complex tool. And I think, you
+3:13 know, I have those two type of
+3:15 excavators and just as an example, but
+3:18 the the vibe coding, I think to me is
+3:20 like the the the first step to it, the
+3:22 most simplest one is, you know, the
+3:24 scripting of the programming world. And
+3:26 you can it's better than doing it with a
+3:27 shovel, but you're limited with what you
+3:30 can do and you're probably going to have
+3:31 a lot of slop.
+3:32 Where on the other side, there's a
+3:34 genetic development, which is a real
+3:36 craft that takes months to master, if
+3:39 not more, that we're still actually
+3:40 trying to understand how it works, that
+3:42 completely changes the game.
+3:44 So my ask first ask to you is like, when
+3:46 you have those discussion, be more
+3:47 specific. What are you talking about?
+3:49 What have actually been done to learn
+3:51 that craft instead of just talking about
+3:53 the result that you're seeing and being
+3:55 very blunt on is it great or not great.
+3:58 I think that will actually uh change a
+4:00 lot of those uh of discussion.
+4:04 So a bit about me, as uh Scott was
+4:07 saying, you know, I'm I define myself
+4:08 definitely as as a builder. Today, I'm
+4:10 the CEO and the co-founder of Opsmill.
+4:12 We're the the company behind Infab. It's
+4:14 the next generation source of intent. Uh
+4:17 recently, we became the steward of
+4:19 Nonier. I've been in this community for
+4:21 for many years uh and uh I'm also part
+4:24 of the team that uh um bring you the the
+4:27 Na framework because I truly believe
+4:29 that, you know, as builders, it's
+4:31 actually super important that we think
+4:32 about the architecture of what we're
+4:34 building and and so on.
+4:36 Now, what's interesting is in my current
+4:38 roles, I wear a lot of different hats
+4:40 and I ask myself and I think a lot about
+4:43 these questions of build versus buy. As
+4:45 a CEO, when, you know, we're buying a
+4:48 lot, we're consuming a lot of software
+4:50 to run the company.
+4:51 And so I always have to ask my question
+4:53 this question like, is it a software I
+4:54 want to buy? Is it a software I want to
+4:56 build? And then when I put my uh my
+4:58 product owner hat and I'm thinking and
+5:00 I'm talking with customer and they're
+5:02 actually telling us what they want from
+5:04 us and what they don't want and how we
+5:05 should build things. So to me, it's a
+5:07 questions that I think about all the
+5:09 time. And I think it's a it's a question
+5:12 probably you are also asking yourself
+5:14 and especially in this day and age
+5:15 because you feel like the scale in a lot
+5:18 of conversation I have, we feel like we
+5:21 expect that now that we can build
+5:23 anything, we're just going to build
+5:24 everything.
+5:25 And and that that's the point I think is
+5:28 is probably uh the the the right answer
+5:32 is probably in the middle. So let's talk
+5:34 more about that.
+5:35 And let's look first at what actually
+5:37 does that mean, you know, build? What
+5:39 does that mean buy? And and some of the
+5:41 uh uh what does that bring when we make
+5:43 those decision? So the first one is when
+5:46 we build, that means we have a lot more
+5:47 flexibility.
+5:48 That's mean we have the control. We can
+5:50 build something that is very custom
+5:52 exactly for what we want. And on the
+5:54 other side, what we buy means we
+5:56 actually take something that was
+5:57 designed by someone else and it comes
+5:59 with, you know, some tradeoff.
+6:01 It's ready to use out of the bus. It has
+6:03 existing capabilities. You don't have to
+6:05 worry about the maintenance. That's
+6:07 roughly I think the way to think about
+6:09 it. But now when you look at building,
+6:12 what we often underestimate is how much
+6:15 we have to own and how many of the
+6:17 decision are actually important to build
+6:19 something great.
+6:20 And if you take this example of a house,
+6:23 you know, when you're sitting in your
+6:24 living room and you're enjoying being
+6:25 there, you probably don't think of all
+6:27 the work that went into the electrical
+6:29 system, the insulation of the house, the
+6:30 electricity, all of that, the the water,
+6:33 like everything that makes a great
+6:35 house.
+6:36 And I think the truth is only an experts
+6:38 that actually has built 10 houses will
+6:40 be able to consider that properly. And
+6:42 what I see surprisingly in this world of
+6:44 software is we tend to always
+6:46 underestimate the challenges and the
+6:48 complexity of actually building
+6:50 something great. We always oversimplify
+6:53 and then we make that decision like, oh,
+6:54 it's easy, I'm going to build it. And
+6:56 then we realize that we're trying to uh
+6:58 build something that is that is way
+7:00 beyond uh what we can actually deliver.
+7:04 And usually again, the the reality even
+7:06 for a house is probably more like that,
+7:07 you know, with all the little details
+7:09 and the subcategory and the complexity,
+7:11 uh it is um very complex.
+7:14 I personally have built a lot of things
+7:16 over the years and I made so many
+7:18 mistakes and I've seen other people
+7:19 build things. And I think one of the
+7:22 typical mistake when we build is we tend
+7:25 to build for the first use case, the one
+7:27 in front of us.
+7:28 And like for example here, if I were to
+7:30 build my house and at the time I have a
+7:31 very tiny car, I'll build this tiny
+7:33 garage and I will not realize that maybe
+7:35 somebody actually I will have three more
+7:37 kids and I will like to need a bigger
+7:38 car and then dang, now I I need to
+7:41 destroy my entire garage.
+7:42 And I've seen this again, this building
+7:47 means you have to own tomorrow, you have
+7:49 today, the need for today and what
+7:50 you're gonna need for tomorrow. It's um
+7:54 there's no free lunch here. In our
+7:55 industry, it's all about trade-off. It's
+7:57 all about uh um
+8:00 what we want to to own or not.
+8:02 On the other side, um you know, buying
+8:04 means also you don't get to have a say
+8:06 in all the choices. You have to accept
+8:09 design uh choices that have been made
+8:11 for everyone. And I think it's probably
+8:13 the main reasons why people decide to to
+8:15 build nowadays is because like I don't
+8:17 want to accept those constraints. I
+8:19 don't want to accept those limitations.
+8:21 I want something that is very designed
+8:23 uh to me and that's where we fit uh
+8:25 between those two things. [snorts]
+8:28 So back to the question, you know, I was
+8:30 asked earlier, are all the software
+8:32 vendor going to die? Like if now we have
+8:35 this ability to actually build uh
+8:38 anything, does that mean we're just
+8:40 going to do it and and there's not going
+8:41 to be no vendor in 5 years?
+8:44 What I found very surprising and in this
+8:46 discussion, we always assume the vendors
+8:49 still have shovels where we have the
+8:51 excavators. But at the end of the day,
+8:53 the truth is the vendors, they're very
+8:55 much actually also learning how to use
+8:58 those new tools because it's just a
+8:59 tool.
+9:00 And actually the advantage that we had
+9:02 as builders, as individuals is not
+9:04 really going to be that different from
+9:06 what the vendors will be able to build.
+9:08 And so in that perspective, it actually
+9:11 doesn't feel like like why would I build
+9:12 something if technically a vendor can do
+9:14 it 10 times faster because they have
+9:16 more people, because they have actually
+9:18 mastered this craft way beyond what we
+9:21 can do as individual.
+9:22 And I'm surprised we don't have more of
+9:24 those discussions. It really maybe it's
+9:25 just, you know, those this this year in
+9:28 this transition where the vendors are
+9:29 not yet showing everything they can do
+9:32 with this transformation and we feel
+9:34 like us as individual we have this new
+9:35 capability, but make no mistake, us uh
+9:38 at Opsmill, like my number one priority
+9:41 after building the best product is make
+9:43 sure our engineering uh team uh is
+9:46 actually moving in this new era and
+9:47 using those new technique and we are
+9:49 completely transforming the way we
+9:51 we work and I know I'm talking to a lot
+9:53 of uh other vendors in the space and the
+9:56 one that don't do that, then yes, those
+9:58 are going to die. No question about
+9:59 that.
+10:00 Uh so really the question is not you
+10:04 know, can we build it? Yes, we can build
+10:06 a lot more things, but the question is
+10:08 more do I want to own it? And that's
+10:11 really a simple the questions we should
+10:13 ask ourselves.
+10:15 If I push the reasoning about the the
+10:18 people that think that we can build
+10:20 anything and every software will be able
+10:23 to build it.
+10:24 Let me maybe bring bring you a bit of a
+10:26 challenging thought. Software uh
+10:29 networks are just pretty much software
+10:31 nowadays. So why where do we stop? If we
+10:35 say we're going to own all the software
+10:37 and we're going to build it, who in this
+10:39 room wants to develop their own NOS?
+10:42 Yeah, no surprise. No one wants to do
+10:44 that. Who wants to develop their own
+10:46 network protocol except John that
+10:48 extended BGP? You know?
+10:51 John is is special. But I I don't think
+10:54 we necessarily want to have all our our
+10:56 running protocol in a in a production
+10:58 network and so like the truth is there's
+11:01 always going to be a line.
+11:02 It's always going to depend uh about
+11:04 actually the the size of the projects,
+11:06 the criticality of the project. And
+11:08 that's also something I don't hear
+11:10 really a lot about in our discussion.
+11:11 It's always black or white.
+11:13 Somebody say, oh, I have code, I can do
+11:16 anything. But we don't talk about the
+11:18 size of the house and you know, if
+11:20 you're building a skyscraper, it's going
+11:22 to be a different project than if you're
+11:24 actually just building a house for your
+11:25 own things. So there is a lot of nuances
+11:27 and at the end of the day, yes, we're
+11:29 probably going to build more of those
+11:31 small houses, but I don't expect
+11:34 everyone and I I certainly when it comes
+11:36 to my own choice as a as a owner, I
+11:38 don't want to own the software that do
+11:40 my my employee payroll. I mean, there's
+11:43 some things that absolutely critical for
+11:44 us as a business to operate. I don't
+11:46 want to own that. It will feel silly to
+11:49 me. I'm actually very happy to to pay
+11:51 for software.
+11:54 If you think about it, because here
+11:56 we're talking about um network network
+11:59 automation, what we're trying to build
+12:01 uh as those network automation platform
+12:04 and stack are actually a very
+12:06 complicated system.
+12:07 It's a distributed system, a network of
+12:10 software component that needs to come
+12:11 together. And that's really my, you
+12:13 know, the last uh I would say 10 years,
+12:15 I've been advocating on how serious and
+12:18 complex this problem is, and I feel like
+12:20 we've been underestimating. And that's
+12:22 why I'm being part of the the team that
+12:24 brings the enough frameworks because I
+12:25 think it's super important that we
+12:26 actually uh educate, but also it's super
+12:29 important that we stop reinventing the
+12:31 wheel.
+12:32 And when you think about it, you know,
+12:33 all those components that we need to
+12:34 assemble into one unique stack that's
+12:37 going to be the right stack for one
+12:39 specific organization, I actually like
+12:41 to think it's not that different from,
+12:42 you know, from a network where we have
+12:44 standard building blocks with routers
+12:46 and switches and firewalls, and we
+12:48 assemble them together with a specific
+12:50 network design that usually relies on
+12:52 industry standards and industry and
+12:54 standard protocol and that we solve a
+12:56 specific problems.
+12:57 So why, you know, the the it it feels to
+13:00 me that we we don't um, you know, give
+13:03 the same credit or the same level of
+13:05 complexity to to these specific
+13:07 problems.
+13:12 So at this point,
+13:14 you must like, okay, you just told us
+13:16 everything we've been talking about is
+13:18 wrong. We got it the wrong way. At the
+13:20 end, nothing is going to change. But
+13:21 really, what what is what is going to
+13:23 change?
+13:24 And I do believe a lot of things are
+13:26 going to change, but probably not the
+13:28 things we actually I hear a lot uh the
+13:30 most when when we talk about it. I have
+13:33 four perspectives to share with you.
+13:35 The first one, I think is the quality of
+13:37 the software that we as a user are using
+13:40 is going to change completely. I think
+13:42 in two years, our expectation as users
+13:45 will be completely different. The user
+13:47 experience will be better, bugs will be
+13:49 something of the past, like they will be
+13:50 fixed in in a matters of hours. And it's
+13:53 just like the entire ecosystem uh will
+13:55 look very different. And I something as
+13:58 a as a consumer of software and someone
+14:00 that, you know, always want to build the
+14:02 best software, I'm I'm super excited
+14:04 about that. I think that's going to be
+14:06 probably one of the the biggest
+14:07 transformation that we'll see in our
+14:09 industry.
+14:10 The second one is we're going to get a a
+14:13 more for the same price. And now to you
+14:16 to either, you know, shoot for something
+14:18 cheaper and have the same capabilities
+14:21 or, you know, shoot for a bigger house
+14:23 uh pretty much at the same price. We're
+14:25 going to have more features. All the
+14:27 things we just discussed, like the
+14:28 quality, the user experience.
+14:31 What makes all of that is kind of the
+14:33 representation of it is that's the
+14:34 bigger house.
+14:36 Like when you see a house that provides
+14:37 a better experience and a quality,
+14:40 that's really the difference between the
+14:41 small house here and the big bigger one.
+14:43 It's like tomorrow we will all get those
+14:46 high-end, high designer house for the
+14:49 price of of the small house here.
+14:51 And that's again, that is the fact of
+14:53 the industry. Anyone that is not
+14:55 prepared for to that, in my perspective,
+14:57 is going to die. The third one is we're
+15:00 going to get a lot more software.
+15:02 And it's been something that has been
+15:04 proven time and time uh over the the
+15:06 years and every time there is a a we
+15:10 find a way to make a resource more
+15:12 available that drives to more use of
+15:14 that resource.
+15:15 It happened with coal, it happened with
+15:17 electricity, it happened with all of it.
+15:19 And so what we're going to see is
+15:20 there's actually a lot of problems today
+15:23 where we were not able to use software
+15:25 for and we are not able to build those
+15:27 software and use that.
+15:29 And we're going to see a lot more places
+15:30 where, you know, we'll have those new
+15:32 type of software that just didn't exist
+15:34 before. Like the the size of the market
+15:36 is just going to increase. And it's also
+15:38 a matter of like the because the price
+15:40 is going down, because there's going to
+15:41 be a lot more smaller software, more
+15:43 specific software.
+15:45 If you think about it, like just this
+15:47 week in this conference or it's actually
+15:49 something we're already seeing, but I
+15:51 think it will get even bigger is like
+15:53 for example, someone developed uh an
+15:56 app, you could call it that, that was
+15:58 actually letting you explore all the
+15:59 workshop uh that happened on on Monday
+16:02 and Tuesday.
+16:03 Previously, we would have been given a a
+16:06 30 page documents and we would have to
+16:07 read everything. Now, instead of those
+16:09 static documents, we're getting an app.
+16:11 That's where, you know, we see software
+16:13 being used and solving problems which
+16:14 just could not solve before.
+16:16 So, you know, I think that's that's
+16:18 going be a a big disruption uh on our
+16:20 industry for sure.
+16:23 And the first one, which
+16:25 is is a is one of the the bigger one, is
+16:29 I think the software, the shape of the
+16:31 software itself is going to completely
+16:32 change.
+16:34 Because today the software that we have
+16:36 has been designed for humans to use. And
+16:39 tomorrow, instead of having the the
+16:42 agents rebuild the entire software, my
+16:44 personal prediction is we're going to
+16:46 build a software that is a lot more
+16:48 extensible, that we can easily, you
+16:50 know, a lot more pluggable, it has a lot
+16:52 of extension, and we're going to have
+16:54 the agents compose something that is
+16:58 exactly what we need.
+17:00 Meaning, you know, we're all going to
+17:01 get those high-end designer house not by
+17:04 rebuilding everything from scratch, but
+17:05 just by composing them. And because
+17:07 we're going to compose them from
+17:09 industry building blocks, then we're
+17:11 going to know they're very reliable, you
+17:13 know, they're kind of functional and and
+17:14 all of that. So I think that's really
+17:16 the the the
+17:18 the biggest disruption that I am
+17:20 expecting. And those integrated
+17:22 solutions software that really were
+17:24 designed for humans where we didn't have
+17:26 the most of us didn't have the
+17:27 capability to extend them.
+17:29 Like if you think of the world of of
+17:31 DevOps, for example, where there's a lot
+17:33 of customization in those tools, it it
+17:36 always was seen as a as a burden. Like
+17:38 you need to invest a lot of resources to
+17:40 customize, to assemble, to put things
+17:42 together. That's the things of the past.
+17:44 That's what agents are so good at. And
+17:47 tomorrow we'll be able to say, hey, I
+17:48 want a automation stack.
+17:50 I want to be able to define your
+17:51 requirements for your business, and the
+17:53 agents is going to find the right source
+17:55 of truth. It's going to find the right
+17:56 way to collect the data. It's going to
+17:57 read the enough frameworks and
+17:58 understand everything that it needs, and
+18:00 it's going to help you build this stack
+18:02 in no time, but not by reinventing every
+18:04 single building blocks in the stack and
+18:06 creating, you know, a complete snowflake
+18:08 because that would be impossible to
+18:09 maintain.
+18:10 And that I think is the biggest change
+18:12 that, you know, is ahead of us and
+18:14 that's what we're working towards at uh
+18:16 um every day.
+18:21 So now
+18:22 if we take another perspective to that,
+18:25 uh and it's likely a different pass to
+18:27 this presentation, but actually the last
+18:28 time I presented this this uh this deck,
+18:31 all the questions at the end were about
+18:34 how do we work with agents as as I mean,
+18:37 agents that cannot be coming our
+18:38 co-workers.
+18:39 And since we're now we're expecting
+18:42 agents to help us build those stack and
+18:43 we're helping helping us to shape the
+18:45 software that we use and compose it in
+18:47 the way, I think this question of how do
+18:50 we work with those agents is something
+18:52 uh very important.
+18:54 And so I want to touch uh on some of
+18:56 those aspects and also because I think
+18:58 we're seeing a lot of very different um
+19:01 way of doing it and and I think there's
+19:03 a lot for us to discuss in that uh
+19:06 domain in our industry.
+19:08 So the first aspect I think we need to
+19:10 to consider is how much we want to
+19:12 delegate to the agents and how much do
+19:14 we want to own. Um, you know, it's okay
+19:16 to delegate some of the implementations
+19:18 to uh but at the end of the day, do we
+19:21 want to delegate the the tradeoff, the
+19:24 the goals and all that? I personally
+19:25 think, you know, those are the things
+19:27 that are actually super important as
+19:28 human we need. It's very important to uh
+19:32 to be confident on what the agents are
+19:34 building. And it's also like we see the
+19:36 organization that are actually paying
+19:38 attention to these details have a very
+19:40 different experience from the one that
+19:41 are just throwing everything over the
+19:43 over the wall and and expecting uh
+19:45 things to work properly.
+19:47 So for example at Opsmill, uh to help
+19:49 with that, we created uh seven we define
+19:52 seven principle on how as a company we
+19:55 want to work with AI. And I thought that
+19:56 would be interesting to share some of
+19:58 them with you today. I'm not going to
+20:00 cover all of them because some actually
+20:01 are, you know, probably not completely
+20:03 applicable to to the discussion we're
+20:04 here we're having here, but I think some
+20:07 of them are are super applicable and uh
+20:10 to me, that's the kind of conversation
+20:11 I'd love to have more uh you know,
+20:14 within this community.
+20:15 So the first one is whether you use AI
+20:18 or not to do to quite a document, quite
+20:20 a piece of software, there's no question
+20:22 for me that you need to own the outcome.
+20:25 You need to make sure we review, you
+20:26 need to make sure it's accurate, you
+20:27 make sure to understand. There's no
+20:29 question about that. And there's still
+20:31 so many people that actually are not
+20:33 paying attention to that.
+20:34 I think one of the risk is that what AI
+20:37 generates usually looks too good at
+20:40 first glance. And I think the mistake
+20:43 that a lot of us are making is we look
+20:45 at it and it looks like it's a finished
+20:47 house. You're like, yeah, looks good to
+20:49 me. Where actually, uh we really need to
+20:52 push ourselves to think beyond that
+20:53 first thought and identify because most
+20:56 of the time there's something actually
+20:57 really big missing, but it's hard to
+20:59 identify that.
+21:00 For example, how many of you actually
+21:02 realize that this house in front of you
+21:05 doesn't have a door?
+21:08 I think there's less than 10 hands here.
+21:10 Like I've been actually, you know,
+21:11 asking it to present a house and the
+21:14 door doesn't open, there's no garage.
+21:15 It's not a functioning house. It's a
+21:17 good looking house, but it's not a
+21:19 functioning one. And I think it really
+21:20 express uh the challenge that we have as
+21:23 as AI as a coworker today.
+21:26 That's the kind of things we need to pay
+21:27 attention to.
+21:30 The second one is we need to understand
+21:32 the decision.
+21:33 Even if we let AI write the code or even
+21:36 do the design, we need to challenge and
+21:38 we need to make sure we understand why
+21:40 it has been built this way. What are the
+21:42 trade off, especially as engineers?
+21:44 Those are actually super important. What
+21:46 are the trade off uh of, you know, doing
+21:48 it this way or another? How is it going
+21:50 to fail? How are like there's so many
+21:52 questions to that needs to be
+21:53 considered.
+21:55 Um and that's the things we cannot just
+21:57 delegate to AI. It is very important as
+21:59 a human that we're able to to answer
+22:01 those as as engineers, I will say more
+22:03 than human, that we're able to answer
+22:05 those question.
+22:06 And that's that leads us to the the
+22:08 third point,
+22:11 which is we're going to have to build
+22:13 some new skills, but hopefully and
+22:16 thankfully, we're going to have to we
+22:18 can use AI for it. And I think it's a
+22:20 huge opportunity for us as an industry.
+22:23 Like for the last 15 years, I've been
+22:24 advocating for more network automation,
+22:27 for, you know, doing more in this space,
+22:29 and you always felt like our limiting
+22:31 factors was our ability as an industry
+22:33 to learn all of those new skills.
+22:36 God knows there's so many new things to
+22:37 learn when you go into that path. But I
+22:39 think with AI, we have this fantastic
+22:42 opportunity that we'll be able to learn
+22:45 more, faster, and better, and we'll be
+22:47 able to put like a personal trainers in
+22:49 front of every junior person.
+22:51 I hear a lot of people say they're very
+22:53 concerned about the the beginners or the
+22:57 the newcomers in the field. I'm not. I
+22:59 think they're going to learn how to use
+23:01 AI to learn faster than we can, and in
+23:03 no time, they will be better than us at
+23:05 anything, at everything.
+23:06 And actually, we found some of those
+23:08 people. I have some of those like we
+23:10 recently hired someone that was fresh
+23:12 out of college. He's kicking us. He's
+23:14 kicking us more than everyone on the
+23:16 team, and it's actually it doesn't feel
+23:18 like, you know, he has only a few years
+23:20 of experience.
+23:21 But what he learned first was how to use
+23:22 AI the right way, how to think like an
+23:25 AI native, and he's he's been learning
+23:27 um like
+23:29 like crazy. So I think it is a a huge
+23:32 opportunity for us. It's something
+23:33 especially in this industry, I think
+23:35 that's going to be uh super important.
+23:39 The next one is, I think we need to
+23:41 think rethink
+23:43 how we actually things we get things
+23:45 done with AI. And to me, that's
+23:47 something I'm I'm hammering with the
+23:49 team all the time, is this idea that,
+23:51 you know, a lot of the processes, a lot
+23:53 of the way we're doing things have been
+23:55 built for the previous era.
+23:58 And if you think about it, uh like the
+24:00 way we were building software
+24:01 previously, we would spend a lot of time
+24:03 planning and collecting user
+24:05 requirements, and then we would actually
+24:07 have another team that will hand that
+24:08 and, you know, do the delivery, and then
+24:10 we would be done with it.
+24:12 Now this game has completely changed.
+24:14 Why don't we actually build three um
+24:17 three times the same product so that we
+24:20 can actually compare in using three
+24:22 different ways, three different
+24:23 techniques, exploring three different
+24:25 possibilities, kind of the same three
+24:27 houses that we have in this uh in this
+24:29 picture so that we can actually really
+24:32 see in front of us which one is better.
+24:36 And actually usually when you have the
+24:38 ability to compare between multiple
+24:40 things, you have a much better critical
+24:42 eye than if you I just show you like one
+24:45 house and I ask you, oh, what do you
+24:46 think of it? Is it great or is it not
+24:48 great or how could you improve? Usually
+24:50 when you have only one option, people
+24:51 are like, yeah, it looks good to me. Oh,
+24:53 I didn't realize there was no door on
+24:55 this one. But when you actually have the
+24:57 options to compare, then we can say, oh,
+25:00 I actually like the way the window is
+25:01 done on this one. I prefer the kitchen
+25:03 on the second one. And with the eye,
+25:05 it's actually so easy. I'm just going to
+25:06 destroy all of them and build the first
+25:08 one that is actually much more like, you
+25:10 know, the one I want. Like that's this I
+25:12 think kind of thinking that we need to
+25:14 think about.
+25:15 And personally, every time everything I
+25:17 do with AI, every time I ask it to
+25:18 generate a text or generate a photo, I'm
+25:21 trying to say generate multiple versions
+25:22 of it from different perspective and let
+25:24 me compare and it actually uh push me to
+25:27 exercise this critical eye that's uh and
+25:30 when you use it this way, it becomes a
+25:32 really interesting tools to actually
+25:34 help us be more creative and identify
+25:36 more options and overall increase the
+25:38 quality and the performance of
+25:39 everything we build and deliver.
+25:41 So that's something I'm I'm super
+25:43 excited about.
+25:46 And the last one I wanted to cover is
+25:48 this idea that we need to match the core
+25:50 to the consequences.
+25:52 And you know, that we also need to
+25:54 adjust all of those guidelines depending
+25:56 if we're building a simple prototype or
+25:57 if you're building uh you know,
+25:59 something for a production environment.
+26:01 Now, another aspect to see that is I
+26:04 think we actually need to to make sure
+26:06 that we build protection around AI and
+26:09 we need kind of we have in these
+26:11 pictures
+26:13 where there's an end to the rail, like
+26:15 this this uh robotic arm can only go so
+26:19 far and cannot go for example to the
+26:20 production network because we actually
+26:22 built uh guardrails and guidelines and
+26:25 we make sure that, you know, we're not
+26:26 letting it loose and and do everything
+26:28 it wants.
+26:29 And I think this aspect
+26:31 making sure uh we define the boundaries
+26:34 of of where the AI can work and what
+26:36 they can do is something that is also uh
+26:39 super important.
+26:43 So if we go back to the the main track,
+26:46 how do we get there? And you know, what
+26:48 does that mean to um for us actually to
+26:51 to do all of that? What are the concrete
+26:54 next steps as an industry we can take to
+26:57 to make some progress on on this
+26:58 direction?
+27:03 I think
+27:05 what we need to do is we need to design
+27:07 platforms that protect the critical
+27:10 system from the agents themselves.
+27:13 That's what we just talked about. And we
+27:15 need to make sure that we're going to
+27:16 build those systems with the agents
+27:18 themselves and they're going to help us
+27:19 evolve within the boundary that we
+27:21 define. Now, it looks a little bit
+27:24 complex when you look at it, but I think
+27:25 what's what's good is when you look at
+27:28 it, the first part, that's what we've
+27:30 been doing for 10 years.
+27:31 Like actually the platform that we've
+27:33 been building for 10 years in our
+27:35 industry for initially network
+27:37 automation are exactly the same platform
+27:40 that we need today for the agent.
+27:42 You know, when we started the work with
+27:43 the NaF framework, I we've been working
+27:45 on it for for almost a decade on that.
+27:47 You know, I've seen actually first
+27:49 version of this similar frameworks, you
+27:51 know, five years ago. It didn't start
+27:53 with AI.
+27:54 And when it came out, everybody was
+27:55 like, but where does AI fit? It We had
+27:58 nothing to change for AI because it was
+28:00 just exactly the same things. Like
+28:03 agents at the end, they're interacting
+28:05 they need to interact with the same
+28:07 system.
+28:08 The part that is really changing is
+28:09 actually that now we're building it with
+28:11 the agent and that the agents will help
+28:14 us compose those stack. So we actually
+28:17 need to rethink how we optimize for the
+28:19 agents to use and evolve into this
+28:21 system, but it's not a complete
+28:22 disruption.
+28:24 So I think that's really um how we we
+28:27 need to think about it. And you know, my
+28:29 proposition is actually to focus on on
+28:31 four specific steps. The first one is we
+28:34 need to define the building block, and I
+28:36 think that's what we've already been
+28:37 doing with the NAF framework. We need to
+28:39 start having, you know, this shared
+28:41 framework so that we don't reinvent the
+28:43 wheel each one of uh on our own and on
+28:46 our um on our own desk. Like we need as
+28:49 an industry to agree on how those those
+28:51 systems will look like and talk about
+28:53 the big problems. And that's really uh
+28:55 what the the NAF framework and all the
+28:57 the work we're doing in this group is
+28:59 trying to do is to spread the work and
+29:00 make sure we're we have a a shared
+29:02 understanding of the problem we're
+29:04 trying to solve and the different
+29:06 option. It doesn't mean there's a single
+29:07 option uh and there's a lot of
+29:09 discussion on that, but I think it's
+29:10 super important that we talk about the
+29:12 why and talk about the the problem that
+29:14 we're solving and that we collaborate as
+29:16 an industry so that we can build on
+29:18 those shared foundation.
+29:20 The next part is, once we have those
+29:22 building blocks, I think we need to make
+29:24 it easier to assemble them. I like this
+29:27 idea of a LEGO blocks, you know, to
+29:28 actually build those houses. And we need
+29:30 to start thinking of how we're going to
+29:31 build in layers.
+29:33 I think to me, that's the part we really
+29:34 haven't started yet. If you look, I
+29:36 mean, we have standard APIs toward the
+29:38 network device, but if you look within
+29:41 the automation stack, you know, most of
+29:42 the APIs, most of the interactions are
+29:44 actually very much ad hoc and, you know,
+29:46 each vendor is coming with its own
+29:48 thing. So yes, we're all using rest, but
+29:51 that doesn't really help us actually
+29:52 simplify the integration. We need to go
+29:55 beyond that. I think we need to start
+29:56 thinking of how do we make the
+29:58 assembling and the composition of those
+30:00 system easier.
+30:02 You know, an agent for sure would be
+30:04 able to read all of your documentations
+30:06 and kind of figure it out on its own,
+30:08 but I think if we really want to get to
+30:10 the next level, we need to push further
+30:12 into the the definition and the
+30:13 standardization of those interactions
+30:15 within the automation stack. That's
+30:18 something I'm, you know, very passionate
+30:19 about and I hope once we have the strong
+30:22 foundation for for the NAF frameworks,
+30:24 that will be uh the next step for what
+30:26 we'll be able to work on.
+30:29 The third is we need to go further into
+30:31 the extensibility of each of those
+30:33 blocks. Again, you know, tomorrow
+30:35 software needs to be built for agents to
+30:38 extend and compose and like almost every
+30:41 component in this stack will become a
+30:42 platform, not a rigid piece of software
+30:44 that has been designed just for a human
+30:46 to use.
+30:47 And it goes way beyond just having APIs.
+30:49 Of course, we need the APIs, we need the
+30:50 SDK. I hope it's been, you know, the
+30:52 expectation for the last five years, but
+30:55 we also need a lot more plugin and
+30:56 extensibility. We need to think about
+30:59 what do we need to give to the agents as
+31:01 capabilities to to extend all of that
+31:04 and make it easier to maintain that
+31:06 software and do the testing. Like
+31:08 there's there's so much more we need to
+31:09 do in uh in this space.
+31:12 And the last item is we need to teach
+31:14 the agent how to actually work into this
+31:17 ecosystem. Which mean I guess today that
+31:20 for example, for every piece of software
+31:21 out there, we should have a set of
+31:23 smashing skills.
+31:25 A skills that will actually teach the
+31:26 agents how to work into this uh this
+31:28 environments, how we can extend it, how
+31:30 we can build on top of it. And I think
+31:33 we're seeing some progress. There's been
+31:35 some announcement, there's a but when
+31:36 you see the number of vendors nowadays
+31:38 that actually provide skills for the
+31:39 software, I think we're nowhere near
+31:41 where we really need to be as an
+31:43 industry.
+31:43 And so my expectation is that and and
+31:45 you as as consumer of the software, I
+31:47 think you need to push. In the past, the
+31:49 game was we wanted to push vendors to
+31:51 have uh APIs. Tomorrow, we need to push
+31:54 them to actually have provide their own
+31:56 skills and make sure that they're
+31:57 building software that that can be used
+32:00 uh by the agent.
+32:04 I'll leave you with three things to
+32:05 remember. First one is we need to keep
+32:08 think about ownership. AI definitely
+32:11 makes things, you know, cheaper to
+32:13 build, but it doesn't really change the
+32:15 game in term of ownership. You want to
+32:17 build something, you're going to have to
+32:18 own it. You're going to have to
+32:19 understand those decision. And if you
+32:21 want to build something great and that
+32:23 is really critical, that um there's a
+32:26 cost to it.
+32:27 The second one is the responsibility as
+32:29 we use the AI, we need to make sure
+32:31 that, you know, we delegate some of the
+32:33 work, but we cannot delegate all of the
+32:35 work. You know, we need to make sure we
+32:37 have uh an understanding of the
+32:39 important things, the technical
+32:40 decisions, the architecture, especially
+32:42 as as we're building those those
+32:43 different platforms. And then we need to
+32:46 think about how we're creating an
+32:48 ecosystem where, you know, it can be
+32:50 safe actually for AI to operate and to
+32:52 help us and not uh just be reckless and,
+32:55 you know, give it access to all the the
+32:58 the network device directly and hope for
+32:59 the best because I can tell you already,
+33:01 that's not going to be a good strategy.
+33:04 So in hindsight, probably should have,
+33:07 you know, named this presentation, what
+33:09 should you own when you can build
+33:10 anything? I think that's actually the
+33:12 real question. More uh more of that. And
+33:15 I think what's really important is,
+33:17 especially us as network initially, I
+33:19 guess a lot of us come from the
+33:20 networking side. We've all been the
+33:22 network, the architects of our network,
+33:24 and that's the part that really matters.
+33:26 And I think exactly the same is going to
+33:27 happen when it comes to building those
+33:29 automation stacks. Like we need to own
+33:30 the architecture, not necessarily the
+33:32 implementation of uh every single box.
+33:36 And I hope the future, you know, it's
+33:38 going to look like more more like these
+33:40 streets where each of us gets those
+33:42 high-end designer house and we all enjoy
+33:45 uh this environment. Thank you everyone.
+33:56 >> So we uh we gave Damian an early start.
+33:58 We have plenty of time for questions.
+34:00 >> Oh.
+34:01 >> I hope I hope you have I'll get you
+34:02 another bottle of water if you need to,
+34:03 but please queue up and first, oh,
+34:06 surprise, Danesh, welcome.
+34:09 >> Oh, no, I'm scared. Oh, dang.
+34:11 [laughter]
+34:12 >> Hey, Damian. Uh let me start with saying
+34:15 that there were a bunch of things you
+34:17 said that I really liked, especially the
+34:20 AI part, owning the work we do, etc.,
+34:22 that I thought was very nice.
+34:24 And I'm glad you're saying this because
+34:27 I think as an industry, we have suffered
+34:31 from searching for the magical, you
+34:34 know, I don't know what's the word for
+34:35 it, uh the one thing that will solve
+34:38 everything. First it was, if we have a
+34:40 standard network interface everywhere,
+34:42 we would solve the world's DevOps would
+34:44 be easy. Then it was SDN would be easy.
+34:47 Now we are all running around saying AI
+34:49 would be easy. We have too many people
+34:50 pushing that.
+34:51 I like the fact that you're trying to
+34:53 bound it. So that's the part I like what
+34:56 you did.
+34:57 >> But so you didn't like them.
+34:59 >> Yes, because I believe that you have a
+35:02 whole bunch of contradictions built into
+35:04 your setup. So if you can go back to the
+35:06 slide that was two slides back.
+35:08 >> Two slides back, yes.
+35:10 >> One more.
+35:12 One more. Yeah. So OpenAI, Anthropic,
+35:17 and a whole bunch of others couldn't
+35:19 define the boundaries within which their
+35:21 agents ran.
+35:23 To somehow say that we can, I'm sorry,
+35:26 this is fanciful thinking. So we want to
+35:29 be really careful of what we do,
+35:31 especially now that I heard yesterday
+35:33 and day before, someone like Satya
+35:35 Nadella stand up and say, hey, you're
+35:37 seeing a lot of outages everywhere
+35:39 because we are trying to fix really
+35:41 fast.
+35:43 We have gone through three different
+35:45 loops of AI where we were like, oh, it's
+35:48 just prompt engineering. Oh, it's just
+35:50 token maxing. Oh, oh, it's now loop
+35:53 engineering.
+35:54 My problem is when you're in an immature
+35:57 technology and AI is immature, it has a
+36:00 lot of promise. I use Claude every day.
+36:02 I'm not a Luddite. But when things are
+36:05 immature, it helps to be a little
+36:08 cautious.
+36:09 And what I'm seeing over and over again
+36:12 is no caution. AI is the next Yang. It
+36:17 is the next SDN is the next thing that
+36:21 we have always been chasing.
+36:23 And that's an example to me of a
+36:26 contradiction that's built into the
+36:28 slide. And there are more like that
+36:30 where you say, oh, we can do everything
+36:31 faster, but we have to own the work.
+36:33 Guess what everybody is drowning in?
+36:36 Hundreds of PRs that they cannot review.
+36:40 >> Again, it's I mean, there's many
+36:42 question here.
+36:43 Uh so to answer the first one, can we
+36:45 put boundaries around AI? I strongly
+36:47 believe we can. And I think the you're
+36:49 comparing apple and oranges. Like what
+36:51 they're doing is they they're giving it
+36:53 a very generic task and they're letting
+36:55 you know, um there's they're not trying
+36:58 to have the agents build on top of a
+37:00 framework. They're just saying you have
+37:02 this task and and all of that. Us, I
+37:05 mean, one thing we can do is don't give
+37:06 it access to your your network device
+37:08 directly, for example. Make sure that if
+37:10 he makes a change, he always has to go
+37:12 through the internal platform, that it
+37:14 goes through a version control process.
+37:16 And like there is way to actually build.
+37:18 >> I understand what you're saying, Damian.
+37:20 All I'm requesting is given that people
+37:23 who thought who were building these
+37:25 systems and knew what they were doing
+37:27 and they were therefore not giving you
+37:29 menial tasks like going through intent
+37:31 and observability and a closed loop.
+37:34 They didn't manage to succeed when we
+37:36 think we are not even the practitioners
+37:38 we think. We have seen so many of these
+37:41 fail. I think it helps us to add a
+37:44 little more caution. So the thing I
+37:46 would say is your talk has been
+37:47 fantastic in trying to ask people to be
+37:50 a little cautious, but these are things
+37:53 to be cautious about as well.
+37:54 >> Yeah, and there's certainly a lot to
+37:55 learn. I to your second point about, you
+37:58 know, there's hundreds of PRs and all
+37:59 that, I I go back to it's a craft.
+38:02 >> Pardon?
+38:03 >> I go back to to me, it's a craft. And I
+38:05 think there's some people that actually
+38:07 found the right way to manage all of
+38:09 that and got are getting really, really
+38:11 good results.
+38:12 >> No, I don't believe that at all. I have
+38:15 seen over stories coming out from the
+38:17 world. I mean, you know, there are
+38:19 always exceptions, right? One anecdote.
+38:22 Are we the exceptions? I mean, there are
+38:24 people who run the marathon. Can
+38:25 everybody in the room run the marathon?
+38:27 I think that's the part that I always
+38:29 caution is let us be a little more
+38:32 careful because we want to not make
+38:34 people think that we have magic pills.
+38:38 That's my fundamental point, and I want
+38:40 us to think about the fact that hundreds
+38:42 of organizations, Amazon has said, you
+38:44 will not use AI code now. you'll be
+38:47 careful about where you use it. In the
+38:50 April of this year, Uber which said
+38:52 token maxing is great is now saying,
+38:54 don't do that.
+38:55 >> I think it's it's a longer conversation.
+38:57 I'd love to.
+38:57 >> But my point to you is just this, that I
+38:59 want the audience to be careful of one
+39:02 thing alone, which is as an industry, we
+39:04 have chased too many myths.
+39:07 Let's not start another one. I want us
+39:09 to be cautious and I'm telling you, I'm
+39:11 not a Luddite. I use Claude all the
+39:13 time.
+39:13 >> And someone else maybe ask a question
+39:15 and make a point.
+39:16 >> Sure.
+39:18 >> Okay. Thank you. The imagery, the way
+39:22 you weave this multimodal story was
+39:25 fantastic. What the people need is
+39:28 permission.
+39:29 Permission from people like you who's
+39:32 done it, who's a leader, who's making
+39:34 money off of it and is highly successful
+39:37 at it.
+39:38 This was a wonderful book end to
+39:40 Kirkstock. Ignore the fud. Okay
+39:43 everyone. I address. Let me finish.
+39:46 Please ignore the fud. Yes, you are on
+39:48 time. Hang on. I had 20 video games,
+39:51 90,000 lines of code, 1,600 tests
+39:54 >> Yes. Yes.
+39:55 >> in two hours.
+39:56 >> Yes. And have
+39:58 have people come back and tell let me
+40:00 tell you how many people have come to me
+40:02 and said that that is not code that they
+40:04 would ever deploy in production. Oh,
+40:07 come on.
+40:07 >> I think I think we all agree and that
+40:09 was my first point in this, you know,
+40:11 opening is that we all have different
+40:12 perspective on it. And usually we're
+40:14 talking about different things. We're
+40:16 talking about different way of using the
+40:17 tools. So I I think it's a good example
+40:19 here.
+40:22 >> Let me let me just provide a little
+40:23 commentary here. We're a community and
+40:28 there are diversity of opinions here.
+40:30 We're not all going to agree on all of
+40:32 it. And what just happened is perfectly
+40:35 acceptable. You are all responsible for
+40:37 taking what you hear and drawing your
+40:40 own conclusions. So
+40:42 >> Agree.
+40:42 >> I didn't need to say that, but I drop
+40:45 the mic if I could.
+40:51 >> I'll
+40:51 >> I'll make a comment and then I'll ask my
+40:53 question. So, uh first, yeah, I thought
+40:55 that was actually as a as an attendee
+40:58 who does not run a company or make money
+41:00 off software, I thought that was great
+41:01 entertaining. Also, I thought uh
+41:04 yesterday's morning room A agenda where
+41:07 two talks came uh consecutively. I don't
+41:10 know if that was intentional or not. If
+41:11 it was, excellent from an attendee
+41:12 perspective, where one was AI all the
+41:15 way, the other was don't burn yourself
+41:17 out, be careful. So, I think that's good
+41:20 for us to hear both those things.
+41:22 Um the question I have um is um
+41:28 we don't have to go back to the slide
+41:29 you had uh with your internal uh
+41:32 philosophy where one I liked where it
+41:35 says don't waste other people's time
+41:36 with AI, right? If it makes it faster
+41:38 for you, don't uh push it out to someone
+41:41 else. The question I have there is um do
+41:44 you internally
+41:46 like challenge the engineers who say,
+41:48 you know, spit out a PR generated by AI
+41:52 to and actually challenge them like to a
+41:55 whiteboard and defend those decisions to
+41:58 say, why did you choose this structure?
+42:00 Why did you use this data structure? Why
+42:01 did you use this algorithm? Like do you
+42:03 challenge them to say to own it to that
+42:06 level of detail? Uh
+42:10 or is it okay to just say, I gave Claude
+42:13 what I wanted and Claude's evaluated the
+42:16 tradeoffs and this is what it spit out
+42:18 and the end result is fine. So, what's
+42:20 the difference?
+42:21 >> We're definitely challenging. So, I'm
+42:22 trying to find the slide you were
+42:23 talking about and it's here, but it's
+42:25 >> No, go back to where you said your your
+42:28 internal ops mill uh
+42:30 >> The uh we're definitely challenging the
+42:32 spec. You know, for example, we're using
+42:34 this um called spec driven development.
+42:36 It's a small, I mean, an important part
+42:39 of an entire framework, but we're
+42:41 definitely, you know, challenging the
+42:43 spec, making sure we um they're built
+42:46 properly and and you know, if there's
+42:48 anything that doesn't look right, that's
+42:49 uh that definitely
+42:51 >> But it sounds like you're challenging
+42:52 >> the spec level, not at the lines of code
+42:54 level.
+42:55 >> Yes. And I think what we do also is we
+42:57 review the code and then if there's if
+43:00 the code that is being produced is not
+43:01 correct, then we actually try to, you
+43:03 know, change the guidelines on how we
+43:04 create that and there's like there's
+43:06 different ways to influence the the
+43:08 system. I think when you have the right
+43:10 framework, it usually tends to generate
+43:12 the right code, but you need to have the
+43:14 investment on actually making sure it uh
+43:16 it does that. Then there's all the the
+43:18 test harness to make sure that the uh um
+43:22 that it actually has the ability to
+43:24 iterate until it gets to a functional
+43:25 solution and not just stop at the first.
+43:27 I mean, it is a craft again, and by any
+43:29 means would I say we're the best at it
+43:31 and we're done learning. It's very
+43:33 humble, I think in this in this domain
+43:35 and uh we're making progress and yeah,
+43:39 we have uh I we do have a lot to learn
+43:41 still on that, but I think it's we can
+43:43 already some do some pretty exciting
+43:45 things.
+43:45 >> Thanks. And I appreciate you sharing
+43:47 your internal insights. It's very useful
+43:49 for others.
+43:50 >> Thank you.
+43:54 >> Yeah, so um someone the question I want
+43:56 to ask is uh based on like so with uh
+43:59 Ganesh and John, they're like very
+44:01 different sides of the spectrum.
+44:03 And like you, when you were going to
+44:04 talk, you were kind of like in the
+44:06 middle, like I, you know, you should
+44:08 you're you're building, do you want to
+44:09 own it? And you put these guard rails on
+44:12 it that'll help us, you know, keep the
+44:15 the AI in check.
+44:16 Um, like, is, is that your, your like
+44:20 the core belief in how everybody should
+44:23 be doing it? Or is there a space where
+44:26 you see where John's views on, you know,
+44:29 where he's pushing everybody to embrace
+44:32 the innovation and just go, go, go with
+44:35 AI and see where it goes, or we, and
+44:39 they have the other end where it's, you
+44:40 know, use caution. Don't put this in
+44:42 production yet. This isn't ready. It's
+44:44 to infancy. Like where is your actual
+44:46 like is there any space in between there
+44:49 where you're
+44:50 >> I think it's it depends on the project.
+44:53 This this last principle which was you
+44:56 know, you need to
+44:58 adjust the system based on the
+45:00 consequences. If you're building a game,
+45:03 probably don't need to overthink that
+45:04 and have an entire system. If you're
+45:06 managing your production network, you
+45:08 should certainly be more careful. And
+45:10 but if you're actually thinking about it
+45:11 as a framework, and you're not cutting
+45:13 corners, and and understand everything
+45:15 that you've been building for 10 years,
+45:16 and you know why you need the intent,
+45:18 why you need the observability, how all
+45:20 those systems, you know, works, and why
+45:22 we designed them this way, then I think
+45:25 you're going to get uh the right system.
+45:28 So it really depends on uh not all
+45:30 projects are the same.
+45:32 >> Does it does the uh the method matter
+45:34 how you get there? Are you on the side
+45:36 where the Nash is, where it's, you know,
+45:38 we use caution in how we use it and
+45:40 deploy, and there's too many PRs? Or is
+45:42 it, do we not care how we get to the end
+45:46 result as long as we get there by just,
+45:47 you know, pushing the agents to go
+45:49 farther and further?
+45:51 >> You need to move as fast as you can when
+45:54 you have learned the right the craft
+45:56 properly. But don't try to go faster
+45:58 than than you can actually sustain and
+46:00 you need to own the outcome.
+46:03 You need to own the result and if you're
+46:05 not able to do that, it means you're
+46:06 going too fast and you need to step back
+46:07 and and learn and and be comfortable
+46:10 moving fast while keeping that
+46:12 ownership.
+46:13 So that would be my thing is like at the
+46:15 end of your
+46:16 >> You're more about the goal and not about
+46:18 the the method.
+46:19 >> It's the speed of the car in some way,
+46:21 like how fast can you go with the car? I
+46:23 guess it depend on the car itself. Is
+46:25 the car you know, able to go really fast
+46:27 and can you trust that it will be able
+46:29 to go fast? And are you as a driver able
+46:31 to manage that speed as well? So it I
+46:33 don't know if it's the best analogy, but
+46:35 I think there is some of that. So
+46:36 there's no one answer. Really going to
+46:38 depend on the how much you know this
+46:42 craft, this and how you good you are
+46:44 with this managing those tools and
+46:47 working this way.
+46:51 >> First of all, first of all, hello. Yeah.
+46:53 Thank you very much for your talk. Um I
+46:56 will make a statement and then will have
+46:57 a question. I guess that is nowadays how
+47:00 we do it.
+47:03 So my statement is just
+47:06 so please for the community, don't
+47:08 believe always the loud voice. Listen
+47:10 more to engineers that are founded and
+47:12 they're more common sensed and more
+47:16 quiet sometimes. So just because someone
+47:19 is the loudest, that don't mean it is
+47:21 the voice we need to listen to.
+47:23 And now to my question. Every day I'm
+47:26 using AI, I feel I I get a little
+47:29 dumber, right? So if you now say we
+47:33 continue on this journey and you are a
+47:35 big fan of Non-Linear Async.
+47:37 Would you believe in five years someone
+47:40 who has not your background would have
+47:43 the same innovation spirit to develop
+47:47 something and add features or would he
+47:50 just ask ChatGPT or whatever, should I
+47:54 implement my own BGP protocol?
+47:58 >> Yeah, I I would be very cautious making
+48:00 predictions, you know, for five years
+48:02 from now. I'll be happy if I get
+48:03 anything right for, you know, a couple
+48:06 months. Uh, I don't know. It's moving so
+48:09 fast, you know, it it's hard. But uh I
+48:12 do think at the end the decision of what
+48:16 we want to build, it's going to stay
+48:17 with us for a long time and again, AI is
+48:20 just a tool that help us do that faster,
+48:22 but it's not going to replace
+48:23 everything. That's my take. Happy to,
+48:25 you know, have more discussion on it.
+48:29 >> Uh, wonderful talk, Ravi Piña. Um, a lot
+48:33 of the philosophy that you you kind of
+48:35 like laid out, I completely agree with.
+48:38 One of the, um, things you, you brought
+48:40 up is that, you know, uh, incoming, um,
+48:43 people into our, our profession and
+48:44 industry and new grads and everything
+48:46 are going to have, like, this wealth of
+48:47 knowledge available to them, and they're
+48:49 going to be able to be bootstrapped and,
+48:51 you know, rapidly catch up to more
+48:54 senior people. And I agree to an extent.
+48:57 Um in in the company I work at, I see a
+48:59 lot of new grads um kind of doing that,
+49:04 but I'm also seeing a a lack of soft
+49:07 skills, critical thinking, um certain
+49:10 abilities that you only get through
+49:13 experience and and even institutional
+49:16 knowledge. And so, um, it's more of a
+49:19 statement that I'm making is: that we
+49:20 need to be, you know, as as
+49:22 professionals, we need to be um, uh,
+49:26 supporting the the incoming uh people
+49:29 and and passing down this knowledge so
+49:31 that if AI were to, you know, whatever
+49:34 agent you're using has an outage,
+49:36 they're not just sitting at their
+49:37 keyboard wondering what to do next. I
+49:39 mean, that's I'm sure they can go to
+49:40 another agent, but I mean, I think we
+49:42 all need to be very cautious about the
+49:44 power that that we can wield and all the
+49:47 knowledge that's available because it
+49:48 can go away in a, you know,
+49:50 inadvertently.
+49:51 >> Yeah, I'm I completely agree. I
+49:55 I think what we identify now as one of
+49:57 the fundamental skill is is actually uh
+50:00 curiosity. Like if we want people to be
+50:03 able to learn and and keep up with
+50:05 everything and all that, it you need to
+50:08 uh
+50:10 you need to be curious. I mean, I don't
+50:11 know if that's uh answer all of your
+50:13 question, but yeah, I I agree with you.
+50:15 Thank you.
+50:15 >> Thank you.
+50:17 >> Also, I know you you told earlier you
+50:18 weren't going to predict whether or not
+50:20 we're going to all be dumber in five
+50:21 years, but what I do want you to
+50:23 predict, um you know, how long this
+50:25 takes, right? So so in your vision of
+50:27 the world, right, where the vendors have
+50:28 the same superpowers everyone else has,
+50:30 so they're going to keep be able to
+50:31 provide support and keep being able to
+50:32 build these things, and we're all going
+50:34 to have custom houses down the row.
+50:37 When do I get my my house, right? Like
+50:39 like how long does this take in in your
+50:41 view? Or roughly, right? I mean, is this
+50:42 is this six months from now? Is this six
+50:44 years from now? Is it 16? I don't know.
+50:46 >> I think it already started. Like, you
+50:47 know, um, and we're seeing it actually,
+50:50 to be honest, uh, without making it a a
+50:52 product presentation, like, uh, with
+50:54 Infrahub, we always built it as a
+50:56 platform, and for a long time people
+50:58 told us that, you know, the learning
+50:59 curve and all that and that was seen as
+51:01 a as a disadvantage. What has been
+51:03 amazing the last 12 months is actually
+51:05 now we're seeing people building at the
+51:06 speed of lights on top of it. And we're
+51:08 like, actually, we've been
+51:10 building something for a market we
+51:11 didn't even realize like was was coming.
+51:14 And so it's been it's been amazing to
+51:16 see now I think is we need the the the
+51:18 rest of the ecosystem to evolve. There's
+51:20 a lot of things that that need that, but
+51:22 at least
+51:24 come and we'll give you our house.
+51:26 [snorts]

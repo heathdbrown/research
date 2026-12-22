@@ -1,0 +1,922 @@
+0:03 [music]
+0:05 Look at this crowd. Thank you so much
+0:06 for choosing to spend some time with me.
+0:09 The only ground rules I have is this is
+0:11 a safe space, okay, for everyone. A lot
+0:15 of you are going to be exposed to some
+0:16 brand new ideas. I expect most of you.
+0:19 Uh be curious, be kind to yourself, and
+0:22 be kind to each other. So agentic
+0:24 networking is here. I alluded to this a
+0:26 year ago. Uh evidence is here. So let's
+0:30 flash forward to the future. So uh what
+0:34 I was going to do was pretend I was
+0:35 using Claude code to do this. Uh you can
+0:38 read the prompt. This is very close to
+0:39 how I made the presentation, by the way.
+0:41 Uh so I'm going to do slash kit specify
+0:43 what industry do I want to change? My
+0:45 answer is yes, as in all of them. But my
+0:49 net client CP picked up the fact that
+0:52 there's 300 humans and I'm dealing with
+0:54 people, not agents today.
+0:57 So I'm going to be using meat tokens.
+1:01 Study that. Take the photos. By the way,
+1:03 have your cameras out. I'm going to be
+1:04 moving very fast and there's a lot of
+1:05 slides. I encourage you to take photos.
+1:08 So I'm going to be pushing air through
+1:10 meat sacks in my lungs out over my vocal
+1:13 cords using my tongue and my mouth. But
+1:15 a token is a unit of intelligence.
+1:17 Four characters as far as a computer's
+1:19 concerned, but words, hand gestures, my
+1:22 eyes get big. I'm an inefficient
+1:24 biological language model. I waste a lot
+1:27 of tokens.
+1:29 And your laughter is your input tokens
+1:32 to me, right?
+1:35 Think of these machines as token
+1:39 generators.
+1:40 Now to put this in context, right? This
+1:43 is an awesome report. Uh how many meat
+1:45 tokens went into this? Or is this all AI
+1:47 generated?
+1:49 So reintroduction to myself, 10 minutes,
+1:51 two blocks. I think equally important
+1:54 and I think they feed off of one
+1:55 another. Some of you may be interested
+1:57 in how I build things. Some of you may
+2:00 be interested in what I built and am
+2:02 building. Right now in my hotel room, my
+2:05 laptop is running and improving my
+2:07 project while I'm here. AFK coding, away
+2:11 from keyboard coding. So yes, I did.
+2:15 This is better. Can we get it full
+2:17 screen? We're close. Um, yes, I did work
+2:21 in an aluminum factory for 5 years after
+2:22 some trouble in university.
+2:24 Not in a help desk, on a tension
+2:26 leveler. Look up what an aluminum
+2:28 tension leveler is. Yes, uh, I was a
+2:32 network engineer at Empire Life and the
+2:34 senior network architect for the
+2:35 Parliament of Canada.
+2:37 Yes, I was one of Cisco's first
+2:38 technical AI leaders, a role they made
+2:41 for me. And I left to chase AI at
+2:46 Selector, where I was there for 18
+2:47 months. They are here. They are an
+2:49 incredible team. And just as an aside,
+2:53 uh, Connen recently passed,
+2:56 surprisingly.
+2:57 Uh, a huge blow to the AI community.
+3:01 He gave me my break. He really did. Talk
+3:04 to the Selector folks. I am now the head
+3:06 of AI AI and DevRel at Itential since
+3:09 the start of the year. If you don't know
+3:11 me, I'm not going to get into it. Watch
+3:13 last year's thing on the YouTube. It's
+3:14 got like 3,000 views. Some of you were
+3:16 here last year, so you know my story.
+3:19 That aluminum factory just laid off 35%
+3:21 of its workforce.
+3:23 48 year old men like me with a skill
+3:25 that says I ran a tension leveler for 20
+3:27 years. That's because of the tariffs.
+3:32 Head of AI. I started an open source
+3:33 project called Netcla. We're going to
+3:36 talk about that in the second half. Uh,
+3:38 last year I mentioned that I was
+3:39 uncomfortable with being considered an
+3:41 expert in AI and to call me an
+3:43 enthusiast.
+3:44 I am now a Google developer expert. If
+3:46 you can't see that, that's their logo
+3:48 tattooed on my arm forever. So feel free
+3:51 to call me an expert because Google
+3:52 calls me one. Um, I have found an
+3:55 entirely new way of doing things and I
+3:58 am out here to share it with you.
+4:01 And I think I've started a whole
+4:02 movement behind the Vibe operations.
+4:04 Right? Vibe coding to Vibe ops. We're
+4:06 all going to be Vibe operators. I going
+4:08 to say the joke again. We're all going
+4:09 to be vibrators.
+4:12 So, top four questions, FAQ.
+4:15 What are your technical abilities?
+4:17 Surely you have some kind of superpower
+4:18 or something. Question one. Question
+4:20 two, what does why does ITential even
+4:22 pay you in an age of AI? I'm going to
+4:25 have future me, cuz I'm a time traveler,
+4:28 an interview with Anderson Cooper answer
+4:30 these two questions.
+4:32 One, do you have any technical
+4:33 abilities?
+4:36 >> No. I have no technical ability.
+4:38 >> So, what are you being paid for?
+4:41 >> The
+4:42 confidence that I have in my taste
+4:46 and my ability to express what I feel.
+4:50 >> The only two things you need. You're 25
+4:53 years in this field, your
+4:54 certifications, and the ability to
+4:56 express how you feel. All joking aside,
+4:59 that's Rick Rubin. Does anyone not know
+5:01 who this man is?
+5:04 Founder of Def Jam records behind
+5:05 Beastie Boys, Public Enemy, Slayer,
+5:08 Adele.
+5:09 Slayer, Adele.
+5:13 Read his book. I don't know if there's
+5:15 some scandal and I shouldn't be showing
+5:17 this guy. I have no idea. I just love
+5:18 these clips. We'll hear from here later
+5:20 again. Number three, you don't write any
+5:23 code anymore. Not a single keystroke
+5:25 since February.
+5:27 I'm cranking out a thousand times more
+5:29 code than I ever did.
+5:31 What makes me confident that I can say
+5:33 this is a better way? My previous
+5:35 project before AI, something called
+5:37 Merlin. I had AI crunch the numbers
+5:39 based on commit history. 550 human
+5:41 hours.
+5:42 Pure meat tokens. Any guess on how many
+5:44 lines of code? Most of it Django, most
+5:46 of it hard, most of it handwritten.
+5:48 88,000 lines of code.
+5:51 Weekends, mornings, lunch hours.
+5:55 30 stars. Nobody cares. Complete waste
+5:58 of my time. Number four, do you even
+6:00 read the code then? I don't even know
+6:02 what language the agents are writing the
+6:04 code in, nor should I. I don't care. I
+6:08 don't get to that in a little bit. So
+6:09 how do I build things?
+6:12 Just to give you an idea on how fast
+6:14 we've moved, it might as well be the
+6:15 1900s from a year ago, based on the
+6:18 models we had a year ago, based on the
+6:20 models I had in February, and based on
+6:23 the models we have today.
+6:26 What's the difference? 1 million token
+6:29 input context. That is a library's worth
+6:32 of books in one context window. Hours,
+6:37 if not days of looping capability.
+6:40 Not minutes. Output tokens way up. Any
+6:43 guess on what ChatGPT 3.5's input and
+6:46 output tokens were? Input was 4,096.
+6:50 Output was 2048.
+6:52 I had a demo at Cisco Live crash on me
+6:54 because the syslog output was a little
+6:57 bit too big. I could give it 3,000
+6:59 routers worth of syslog in one context
+7:02 window 4 years later.
+7:05 Parallel agents. When I say I have an
+7:07 agent, I say that to make it easy for
+7:09 you to understand. I have seven, eight
+7:11 agents collaborating doing my work right
+7:13 now.
+7:15 Adaptive thinking. Do I need a lot of
+7:17 reasoning or a little bit of reasoning?
+7:19 Nerd knobs, volume dials on the
+7:22 intelligence level. And open weights
+7:24 have caught up to at least foundational
+7:26 level models.
+7:29 I get challenged a lot,
+7:31 especially with my message to young
+7:33 people.
+7:35 You're saying not to learn this stuff
+7:36 anymore. Don't care about the RFCs.
+7:39 Don't look at the BGP. Forget about
+7:41 learning Python. I'm proud of that
+7:43 message.
+7:44 This is the new foundation.
+7:47 Things change.
+7:50 RAG, MCP, agent to agent harnesses and
+7:53 loops and specs, the new foundations
+7:56 that that young generation are going to
+7:58 learn and do better than we ever did by
+8:00 hand.
+8:02 Has everyone not heard of OpenClaw? Do I
+8:04 have to get into this? Good. Some stuff
+8:07 about OpenClaw. Not a chatbot, not a
+8:09 copilot, an autonomous assistant with
+8:12 your calendar, your email, booking
+8:14 flights. Did you know that Grokbot?
+8:17 Someone, thank you for showing me this.
+8:20 Autonomously, not a hey Siri do this,
+8:23 re-phoned
+8:25 over a telephone, Alamo, canceled their
+8:28 reservation, got them a new reservation,
+8:31 look at the phone, just to let you know,
+8:33 here's where to pick up your new car.
+8:35 Doing it for them autonomously.
+8:40 I mentioned Grokbot because this, what
+8:42 you're seeing here is the timeline.
+8:44 What's really neat is, I came back super
+8:46 energized from AutoCon last year, and
+8:49 this fell on my timeline on Twitter and.
+8:51 It was like a gripping thriller
+8:54 because it went from Peter Steinberg a
+8:57 person like me, enthusiastic, homegrown
+8:59 app to 150,000 stars in two months, to
+9:05 Anthropic suing him with a cease and
+9:08 desist because of the cheeky name, all
+9:10 the way to OpenClaw.
+9:11 Look at the gap between January 30th and
+9:13 February 19th. That's three weeks from
+9:15 OpenClaw landing and NetClaw being
+9:17 released. How? How do you do this in
+9:20 three weeks?
+9:22 Now, Jensen Wong, I'm not going to read
+9:24 the quotes. This slide was locked in
+9:26 before I found out that Let me finish.
+9:30 Let me finish. [laughter]
+9:32 You're step ahead of me. This is before
+9:34 I found out Jensen, when he said he was
+9:37 interested in Chinese models, wasn't
+9:39 talking about DeepSeek.
+9:48 All right. All right. So it really did
+9:51 change everything. We've got Duet from
+9:53 from Anthropic. Google's got one,
+9:56 Grokbots, uh, Dot for OpenAI.
+10:00 All built on this open source
+10:02 foundational OpenClaw.
+10:05 Does everyone know who Ralfy Wigum is?
+10:07 Does anyone not? I presented and I
+10:09 started talking about Wiggum loops at
+10:10 Carleton University, and they all I lost
+10:13 them cuz they're all 19. And this is a
+10:16 character from 1989.
+10:18 So I stopped and I'm like, you really
+10:20 don't know who Ralph Wiggum is? Second
+10:22 little quick thing.
+10:24 My brother and I grew up on this stuff.
+10:26 And um my whole life I have a a
+10:29 Pavlovian response to either hot
+10:32 beverages or spicy like Thai spicy food
+10:35 where I'll take a sip and I'll go, oh,
+10:37 tastes like burning.
+10:40 My mother hates it. I still do it 30
+10:43 years later. It drives my wife insane,
+10:45 right? Some fancy dinner and I go, oh,
+10:47 it tastes like burning.
+10:49 Shout out your favorite Ralphy quote if
+10:51 you've got one.
+10:52 >> I'm in danger.
+10:53 >> Thank you.
+10:55 Saw that coming. Set you right up.
+10:57 There's a softball. So, it's better to
+11:00 fail predictably than to succeed
+11:02 unpredicatably. Does everyone have this
+11:04 philosophy about your network? You'd
+11:06 rather it just fail and tell you why it
+11:07 failed than work miraculously somehow
+11:09 and you go, well, that's cool. It
+11:10 worked. Ralph Wiggum loops. Brute force
+11:13 persistence with fresh context every
+11:15 time.
+11:16 That's the key, the context. I've
+11:18 mentioned it. Context. All it is is a
+11:20 bash loop. Who here is from the 80s and
+11:23 started on Bourne Again Shell? Who here
+11:25 is still on Bourne Again Shell?
+11:27 Who has written a loop in Bash? You can
+11:30 make a Ralph loop. Do while, a while
+11:33 loop, not a for loop. While a condition
+11:34 is true or untrue. Run forever until a
+11:37 human
+11:39 uh or a stop rule ends it. This is the
+11:42 key. The prompt MD file is on disk, not
+11:46 in memory. So loop with the same
+11:49 instructions every time and leave stuff
+11:52 behind.
+11:53 Did anyone do any, speaking of
+11:54 thrillers, OpenAI breaking out of
+11:57 sandboxes and attacking Hugging Face?
+11:58 We've all at least heard of this. How
+12:00 did it do it? Infinite loops, infinite
+12:03 agents making a message board. Now, this
+12:06 isn't going to make a message board.
+12:06 It's going to leave behind artifacts.
+12:08 I'll show you those artifacts.
+12:10 Brute force persistence, leaving stuff
+12:13 behind, clearing the context every time.
+12:15 What happens to RAM when you shut off
+12:18 your computer?
+12:20 Random accessible memory. What happens
+12:22 to it?
+12:23 It's gone.
+12:24 >> Open air.
+12:24 >> What happens if you put something on a
+12:26 disk and you shut off and turn on the
+12:28 computer? I'm not trying to be um
+12:30 condescending. I'm trying to make you
+12:32 connect the dots to classic networking
+12:34 or computer things.
+12:36 Fresh context every loop. State lives on
+12:38 disk. One task for iteration. That was a
+12:42 Eureka moment for me maybe 6 weeks ago,
+12:44 and I'll get into that later.
+12:46 And a back pressure from tests. Kirk's
+12:51 talk was inspiring. If you don't want to
+12:53 listen to me, listen to him. Guy
+12:55 designed motherboards in the x86 days,
+12:57 okay? Like he's a very intelligent man.
+12:59 He had a very positive message. And he
+13:02 talked about the back pressure on AI
+13:05 from testing. Okay?
+13:08 This is the Ralph loop. Take
+13:10 screenshots, please. I'm going to be
+13:11 moving quick.
+13:13 Read, pick, implement, verify, testing,
+13:17 record, exit, leaving behind markdown
+13:21 files, an implementation plan, source
+13:23 and test results.
+13:25 Loop two. Hey, I see some test results.
+13:28 They failed. I should stay on this task
+13:30 and loop again.
+13:33 There's two modes, planning mode and
+13:34 building mode, and they feed off one
+13:36 another.
+13:38 It sounds recursive, and it is. Ralph
+13:40 loops to plan something. Ralph loops to
+13:42 build the thing you Ralph loops planned.
+13:44 Where is John? Where are the meat tokens
+13:46 in this? Very far back in the stack.
+13:51 Guard rails. Where's my guard rail
+13:53 thing? Hang on. This one's supposed to
+13:55 have a giant warning, or maybe that's
+13:57 coming up. You need caps.
+14:01 Everyone's uncomfortable because I'm
+14:02 talking about loops and in front of
+14:03 network engineers, not programmers.
+14:06 If I was talking about loops in front of
+14:07 programmers, they'd go wild. How many
+14:09 nested? How deep did you go? Is it a
+14:10 while loop? Is it a for loop? Network
+14:12 engineers go, Oh. [laughter]
+14:16 Thank you.
+14:18 Broadcast storms. Have anyone really
+14:21 seen a a packet go forever and burn out
+14:24 a switch until you unplug it?
+14:26 Maybe that dates me cuz that's layer
+14:27 two. Okay, let's go to layer three. What
+14:30 was the thing that brought down the FAA?
+14:32 A cascading layer three loop. That's my
+14:35 guess.
+14:36 Don't know. I don't work for the FAA. Um
+14:38 loops are bad in networks, very bad.
+14:41 Fire bad, right? So, 50 loops.
+14:46 Give it a boundary. Don't use time.
+14:50 Cuz now you're asking the AI to reason
+14:52 over time. The first MCP ever released
+14:55 was called time to give your AI access
+14:58 to your clock cuz it doesn't know time.
+15:01 Don't say loop for an hour. Bad. Why is
+15:05 this thing so going? How much money have
+15:06 I spent? Okay?
+15:09 Completion promises, sandboxing good.
+15:13 And I'll talk about some sandboxing
+15:14 techniques. How much do you think these
+15:16 loops cost? And I'll get into how long I
+15:18 ran my Ralph loops for uh Netclaw, but
+15:21 um 10:42 an hour back at Sonata 45 when
+15:25 it was the frontier model.
+15:27 Okay, so now that loop is like $3 or $2
+15:30 or $1 an hour with that model. What's
+15:33 the minimum wage in Arizona? Does anyone
+15:35 know? I don't. I'm asking.
+15:38 Okay, in Quebec, it's 18 bucks an hour
+15:40 or something. 22 maybe. So, for half the
+15:43 price of minimum wage, I'm getting the
+15:45 best programmer on earth.
+15:47 Okay? Economically, it makes sense uh
+15:51 unless you're my partner.
+15:55 [sighs]
+15:55 So, just a timeline. You don't even need
+15:58 to plug Ralph loops in anymore. Everyone
+16:00 have a a harness open? Do slash loop.
+16:03 It's built in now. That's how effective
+16:05 this is.
+16:07 When are we going to get to networking?
+16:09 All right. So, I take a syntax linter,
+16:12 Batfish, PiTS, and a pre-post diff. I
+16:15 take a virtual twin of some kind. Name
+16:18 your flavor, CML, Containerlab, GNS3. Uh
+16:21 I maybe G. I don't want to miss anyone.
+16:24 And do your loop. I want these four
+16:27 routers in a BGP mesh. Here's my loop
+16:29 and make the plan. Here's the plan. Uh
+16:33 here's the environment you have. You
+16:34 have PyATS to test. You've got this and
+16:35 that. Loop until it works.
+16:39 Just loop until it works. You know it
+16:40 will work. There is no non-determinism
+16:43 here. It might have taken three loops.
+16:45 It might have taken 75 loops.
+16:48 Um speaking of loops, NetClaw started as
+16:51 three Ralph missions, I called them.
+16:53 Those three markdown files are in the
+16:55 repo. You can read them to see how I
+16:56 started this project.
+16:58 Uh 75 iterations
+17:01 over six days.
+17:03 Remember I talked about things looping
+17:05 for days? I knocked over the first
+17:07 domino for mission one, and I came back
+17:10 to an agent that could do PyATS stuff. I
+17:13 wrote the book. It's very near and dear
+17:15 to me. That's where I started. I have a
+17:17 PyATS MCP. Can I wrap this NetClaw
+17:20 around it? By the time I got to the
+17:22 third mission, I was starting to do Star
+17:24 Trek stuff.
+17:26 I'm going to take a second to mention
+17:28 the Star Trek stuff because it itches at
+17:31 the back of my brain. I have this agent
+17:34 can peer with your BGP.
+17:37 Can peer with OSPF, spanning tree, layer
+17:39 two, EIGRP, ISIS.
+17:42 Not, can read it with an MCP or can SSH
+17:45 and scrape it.
+17:47 Peer with it. The agent had access to
+17:51 the RFC MCP, and I said, write the
+17:53 kernel in your agent to actually get the
+17:57 rib, the forwarding table, the
+17:58 neighbors.
+18:01 Please show hands. Does that sound like
+18:03 marketing hype or something you could do
+18:05 useful things with? Useful things?
+18:09 Thank you.
+18:12 Um I started with the Wiggum loop since
+18:14 February. March, Chris Wade and I had a
+18:17 really good conversation about my
+18:19 approach and about an approach he was um
+18:23 sharing with me called spec driven
+18:25 development. I found the spec kit in
+18:27 March and I've done nothing but specs
+18:29 since then and combining the two.
+18:32 Every spec is in the open.
+18:35 The batfish thing, there's a folder
+18:37 called spec five batfish. It's got all
+18:40 the markdown. It's all open. It's all
+18:42 there for you. Spec driven development,
+18:45 I am way behind. Um code first, spec
+18:48 first. Code was always ruler. Now it's
+18:51 the specs. During the workshop
+18:52 yesterday, people didn't adjust code. If
+18:54 their game didn't work, they adjusted
+18:56 the spec and went through the process
+18:57 again. This is the process. Please take
+18:59 a screenshot. It's also on the GitHub.
+19:02 You start with a constitution, which
+19:04 isn't on this slide. Sorry, that's an
+19:05 omission. You start with a constitution,
+19:07 then you run these steps. Each one of
+19:09 them is a slash command.
+19:11 Once you get a dance like me, you don't
+19:12 use the slash commands, you just say,
+19:15 please build this using the spec driven
+19:16 approach, blah, blah, blah.
+19:20 Itential has builder skills. Itential
+19:22 has modified this for our platform and
+19:24 for infrastructure.
+19:26 Spec agents, solution architecture for a
+19:29 feasibility.
+19:30 Before we even build anything, we test
+19:32 it. Is this agent going to work? Do I
+19:33 have the tools? Do I have the
+19:34 permissions? Everything. If it doesn't
+19:36 pass the feasibility, we don't build the
+19:38 agent. This is how we are encouraging
+19:41 our customers to live and work
+19:43 headlessly through a uh harness with our
+19:47 builder skills.
+19:51 This is the This one is a big one. Take
+19:53 a picture of this. Spec kit, when you
+19:55 hit slash tasks, will give you a tasks
+19:58 MD file. What does a Ralph loop do one
+20:00 at a time?
+20:02 A task. These fit like peanut butter and
+20:04 jelly and I was so like eureka moment.
+20:07 This is one that lets me scurry out of
+20:09 my office to my living room and tell my
+20:10 wife I'm going to change the world.
+20:12 I mean that. I do that all the time. She
+20:14 knows it in my face when I come out.
+20:15 Wait, wait. Let me guess. This one's
+20:17 going to change everything.
+20:20 I've only been wrong 1,200 times. Um you
+20:24 hit tasks, let's say there's 100 tasks
+20:27 for an even number. If I do it in one
+20:28 implement step, that's 100 tasks of
+20:30 context by the time it hits task 30,
+20:33 starting to rot.
+20:34 By the time it hits your critical tasks
+20:36 at the end, you're out of context. 100
+20:39 tasks in four loops is 25 tasks. Maybe
+20:43 enough in the context window. If you're
+20:44 really serious and do 100 loops, each
+20:47 task gets its own context window.
+20:49 Flush it task two, flush it task three.
+20:54 Um just you can compound them. Slash
+20:57 loop, please loop 100 times. Slash
+21:00 implement, go ahead and start building
+21:02 the thing. Loop engineering, I'm going
+21:05 to go quick. Take a picture. My key
+21:08 message is stop writing prompts.
+21:11 All right. There's a nail which a hammer
+21:14 can bang into a wall. A screw is
+21:16 threaded. And yes, you could use the
+21:18 hammer and bang away at it, or you could
+21:20 put a little effort into it and torque
+21:22 it with a screwdriver and make it even
+21:24 more secure.
+21:26 Start using intent specs, right? I have
+21:30 no I have no sympathy for you if you're
+21:33 playing ping pong all day with your AI,
+21:36 vibe coding, and complaining about the
+21:39 result.
+21:41 There's the caution. Cost, runaway
+21:43 loops, permissions. What really sucks is
+21:46 when you walk away and come back and
+21:48 it's sitting there with a prompt going,
+21:50 oh, I need the netbox key. Ah. This
+21:53 could have been running for 4 hours.
+21:54 What a waste of time and GPU cycles.
+21:57 Graph engineering's next because Ralph
+22:00 loops and loop engineering doesn't sound
+22:01 good on a resume. We're going to call it
+22:03 graph engineering.
+22:05 That's That's okay. Um we have one
+22:09 orchestrator agent with a bunch of
+22:10 agents under it. Think of this as a
+22:12 close spine leaf.
+22:14 Spine has your really good model, leafs,
+22:16 you don't really care about the model as
+22:18 long as it can get the job done. So
+22:20 benefits of each
+22:22 and that vibe op stacked.
+22:26 The fundamentals. Your model, Ragn and
+22:28 MCP, your harness, your looping, the
+22:31 spec kit, loop engineering, all together
+22:35 is a Gentic networking, a Gentic
+22:36 operations.
+22:38 I said it, Kristen. It's a Gentic
+22:39 operations, not VibeOps.
+22:43 What I built. 13 minutes. No worries.
+22:47 So, that's the Dark Lord Sauron.
+22:50 And um he poured all of his hate and
+22:52 malice into the one ring. I poured 25
+22:54 years of hate and malice for my users,
+22:56 my managers, my co-workers into NetClaw.
+23:02 One ring to rule them all. One tool to
+23:04 rule them all. One does not simply walk
+23:06 into Mordor. One does not simply install
+23:09 NetClaw.
+23:11 Bearer becomes invisible and acquires
+23:12 dark powers beyond comprehension.
+23:15 User becomes invisible and gains dark
+23:17 powers behind comprehension.
+23:19 The great eye sees all. NetClaw sees
+23:23 every device, every flow, every route,
+23:24 everything.
+23:26 One ring to rule them all and in the
+23:27 darkness bind them. One agent to bring
+23:31 176 MCP servers together and bind them.
+23:35 You shall not pass. You shall not
+23:38 change, right? Your unapproved change
+23:41 shall not pass. So, same slide as the
+23:44 other slide. The foundation idea is
+23:46 bring your own model, open source or or
+23:48 paid. Don't care. Bring your own MCPs.
+23:50 Plug them in like USB keys. Bring your
+23:52 own skills. Give skills a layer above
+23:55 your MCPs.
+23:56 Three-tier architecture. I'm not trying
+23:58 to reinvent everything. There's still
+24:00 good do good design patterns. Front end,
+24:04 processing tier, back end. The tools are
+24:07 different, but the architecture is the
+24:09 same. And between these two layers and
+24:11 in front of and behind, I can have
+24:13 firewalling, permissions, boundaries
+24:16 between these things. I expose my agent
+24:19 to the front end.
+24:20 All I'm exposing is the front end. You
+24:23 can't get to the middle tier or the back
+24:24 end through the web. This is 101, right?
+24:28 You can talk to it with anything.
+24:31 Anything.
+24:34 Anything. Now, one that's not on here is
+24:36 Telio, and I added it. So I can phone my
+24:39 netclaw home and go, yeah, could you
+24:40 turn up the CML? Sure, John. The CML is
+24:43 now turned on.
+24:45 Lit real. That's not That's not sci-fi.
+24:48 So what makes up an agent? These files
+24:50 make up an agent. Take the pictures. I'm
+24:52 not going to spend much time. I got to
+24:53 really move fast.
+24:55 These are the 12 non-negotiable rules.
+24:57 Take the picture. I'm going to speak to
+24:59 this. Does anyone have a partner in life
+25:02 and either when they say it or you say
+25:03 it and you use absolutes,
+25:06 that's the trigger?
+25:08 Why are you always late?
+25:11 Woah!
+25:12 That's a fight, all right? Always,
+25:15 never. Agents don't have
+25:18 ego.
+25:19 You always want me to do that? That's
+25:21 what I will always do. All right? We're
+25:23 not talking to biological meat. We're
+25:25 talking to GPUs.
+25:27 Uh OpenClaw, as awesome as it was for me
+25:31 in the beginning, it's become detriment
+25:33 as equally detrimental because of the
+25:36 reputation of NetClaw or OpenClaw.
+25:39 I disagree. Keep it patched like any
+25:41 other piece of software. Yes, it had
+25:43 flaws. Yes, it's got vulnerabilities. We
+25:45 can overcome that. Hermes is another
+25:47 agent. Take a screenshot. This is your
+25:49 choice at install time. Hermes is
+25:52 recursive self-improvement. That's the
+25:53 big difference here. RSI. And it doesn't
+25:56 have the black eye that OpenClaw does.
+25:58 Meaning in 6 months, your Hermes netclaw
+26:02 will be approximately 60% better than it
+26:05 was 6 months ago.
+26:06 You know what it does? Leaves itself
+26:09 notes. Writes to disk. Skills. Hermes
+26:13 will make its own skills based on what
+26:16 you throw at it. So the next time it
+26:18 sees it, I've written a skill to deal
+26:20 with this scenario. Recursive
+26:22 self-improvement.
+26:24 Your governments are fighting against
+26:25 it. They are.
+26:28 Three rings. Uh Open shell from Nvidia,
+26:33 sandboxing technology. Think of this as
+26:35 firewall. Defense claw from Cisco came
+26:38 out two weeks after Netcla,
+26:40 coincidentally.
+26:42 Um IPS IDS, MCP traffic, skill traffic.
+26:47 Is there poison? Is there toxic? Is
+26:48 there Is there a show run with a key or
+26:51 a secret? That kind of stuff. And then
+26:53 those 12 core rules.
+26:57 Um Raw tools. I I believe
+27:01 this is the anatomy of a skill.
+27:04 I want to be very clear. MCP is two
+27:06 years old. I haven't spoken a lot about
+27:08 it because I've already said enough
+27:09 about it. Does anyone I I'm not going to
+27:11 shame anyone to put your hand up.
+27:13 If you haven't used an MCP yet,
+27:16 it's like waiting two years after SMTP
+27:18 to send your first email. Did anyone
+27:21 wait two years ago? You know, I kind of
+27:22 like handwriting my mail.
+27:25 HTTP comes out. Did you wait two years
+27:27 ago? You know what? I kind of like
+27:28 reading the newspaper. I'm not going to
+27:29 go to cnn.com. They have cookies.
+27:33 Same kind of nonsense that I'm hearing
+27:34 about this protocol. It's going to roll
+27:36 up under skills. And ultimately, you
+27:39 won't be able to call an MCP tool unless
+27:41 it's guided by a skill. That's where I
+27:43 believe this is going, forming a new OSI
+27:45 type mental model.
+27:48 So these are going to be rapid. These
+27:50 are the skills in Netcla.
+27:52 Some of them. There's some more of them.
+27:56 There are some more of them.
+27:59 Now the MCPs, there's 176 of them.
+28:02 There's some of them. There's some more
+28:04 of them. There's some more of them.
+28:08 Now, I'm going to go back one.
+28:10 I don't know a network engineer who is a
+28:12 master of all these domains. I'm pretty
+28:14 good. I have I am pretty sharp. But I'm
+28:18 not a 10 out of 10 out of 10 out of 10
+28:21 on all of those silos and all of those
+28:23 horizontals.
+28:24 It is.
+28:26 I had a growing problem, and I'm proud
+28:28 of this analogy. Lobsters will
+28:30 infinitely grow. In theory, a lobster is
+28:33 immortal if kept giving it a big enough
+28:35 space. What happens in the wild is the
+28:38 energy to molt becomes less important
+28:41 than staying alive, so they sink and
+28:44 drown.
+28:46 That depressing, right? Sad life of a
+28:48 lobster. I had the exact same problem. I
+28:50 grew too fast, too quick, and now I had
+28:52 this monolith, and the agent was picking
+28:54 the wrong tools, and it was starting to
+28:56 fall apart, and I was starting to get a
+28:58 lot of issues and complaints.
+29:00 Um so, like any good engineer, I came up
+29:03 with a new protocol. Yes. The net NC Fed
+29:08 net claw federation protocol. Real
+29:10 quick, it slices off of BGP. I'm BGP is
+29:14 doing the heavy lifting for this. It is
+29:16 an internet draft, not an RFC yet, and
+29:19 nobody's picked up the draft to make a
+29:21 committee.
+29:22 But I
+29:24 I, my agent, worked really hard on this.
+29:28 There is some meat tokens involved. So,
+29:31 why not just MCP? Why not just A to A?
+29:33 Why do we need a new protocol? I'll show
+29:34 you in a second.
+29:36 I took BGP as an inspiration that it can
+29:40 be EBGP or IBGP.
+29:43 Now, this, when I break up a monolith,
+29:45 there's a lot of advantages and some of
+29:47 them are on the screen.
+29:49 This is what it looks like now, and I
+29:50 love this. A border, much like a router
+29:54 on the edge, internally it splits up
+29:56 into smaller net claws
+30:00 known as a risk.
+30:02 The universe gifted me that the
+30:04 collective noun for lobsters is risk. So
+30:07 I can say, are you taking the risk? Are
+30:09 you going to use the risk? Are you risk
+30:11 adverse?
+30:13 Wordplay fun, everyone, okay? Um but the
+30:17 idea here is each one of those has a .nv
+30:19 so that so if the border gets
+30:21 compromised, there's no credentials
+30:22 there. You've got to get a layer deep.
+30:24 Externally is where it gets really fun.
+30:26 So this is E across the internet in a
+30:30 TLS 1.3 encrypted tunnel.
+30:32 We have packet captures on both ends
+30:35 proving that it is encrypted in the repo
+30:39 to prove provide evidence. This is real.
+30:42 Nick Calcuttie and Burn Baker and Justin
+30:44 Brenton are the three other
+30:45 co-maintainers.
+30:47 Justin and Nick and I set up a three
+30:49 peer mesh that's Quebec to Florida to
+30:51 Ohio.
+30:53 And I said to my net claw, can you
+30:56 recreate
+30:58 or well the the the words here aren't
+31:00 right.
+31:01 I said to my net claw, the top one, can
+31:04 you recreate my lab in Nick CML? And we
+31:07 had CML to CML over the internet. My net
+31:10 claw used MCP, grabbed what it needed
+31:12 from my lab, sent it over the internet
+31:14 to Nick in the tunnel.
+31:15 His net claw picked it up and went, oh,
+31:16 I've got an MCP and a CML, recreated it.
+31:21 We have the captures. This is real. So
+31:24 graph compact format. Last year someone
+31:25 asked Bart Dolan asked about Tune. Tune
+31:28 turned out to be just a blip. This is
+31:30 from a contributor, um, Dana Blackwell,
+31:34 who was on my podcast. Look into her
+31:36 work. 83% less tokens. And it's even
+31:40 better and it has caching mechanisms and
+31:42 all kinds of great stuff. This is the
+31:45 industry participation so far.
+31:48 Itential is my patron. They never ask a
+31:51 single thing about net claw, good or
+31:52 bad. They never get in my way. They have
+31:54 no control over the project. They have
+31:56 100% faith and confidence in me to make
+32:00 them work together. There's no conflict
+32:01 of interest here and I'll get to that.
+32:03 Checkpoint was the first industry.
+32:05 LinkedIn message, we want to build this
+32:07 in our lab and give you skills in MCP
+32:08 for our checkpoint. Truly built in the
+32:11 labs in Israel.
+32:13 IP Fabric forward Lantronics.
+32:16 Um,
+32:18 real involvement with their best people
+32:21 asking the sharpest questions, getting
+32:24 incredible answers. Every one of these
+32:26 people were amazed at this capability.
+32:29 Rag came later, which is weird. I didn't
+32:30 think of Rag until a bit. A community
+32:33 member said, um, am I out of time?
+32:35 Pretty soon, eh? So it's got Rag. It can
+32:38 do any virtual lab and any major twin.
+32:42 Um all that stuff My ITential team's
+32:44 here. This is embarrassing. All that
+32:46 stuff you see me do with ITential, I'm
+32:47 not doing it. My NetClaw is doing it,
+32:48 and I'm recording it. Um mind maps, 2D,
+32:53 3D, draw, OX, draw, all that great
+32:56 stuff, 3D visuals, Blender and Unreal
+33:00 are in play now.
+33:02 You don't need 18 years of Blender
+33:03 experience. Get the show whatever, make
+33:06 this in 3D in Unreal, and then fly
+33:08 around it like a drone. Show me my
+33:10 network in three dimensions. NetClaw
+33:12 Mobile, go to the Apple Store right now
+33:14 and search for NetClaw.
+33:16 And this is my point about I don't even
+33:18 know the language it's writing in.
+33:19 That's written in Dart and Swift. I
+33:21 don't know anything about either of
+33:23 those languages. Apple approved, Apple
+33:26 reviewed.
+33:27 Really hard to get it from here to the
+33:30 store. I invited NetClaw in Zoom, and it
+33:34 just listens. And it knows that I'm
+33:36 talking about a problem with BGP, so it
+33:38 just fires up and gets BGP info and
+33:40 feeds it into the Zoom.
+33:41 Not a hey Siri, it's just listening.
+33:44 This ruffled some feathers in a forum. I
+33:47 don't care. I don't care what HR is
+33:49 going to do with this. I'm wanted. What
+33:50 can I do with it for networks?
+33:53 You can phone it. Talked about that.
+33:54 Now, Jev, I've got to be real quick. I
+33:56 incorporated the Jev decision one making
+33:58 model. Is anyone not familiar with the
+33:59 term Jev? Please look into it. It's a
+34:01 new model. Zero output tokens cost $45
+34:06 for a billion input tokens. And here's
+34:08 how I use it. Think of it as the Spock
+34:10 to Kirk or the Data to Picard, depending
+34:14 on your Star Trek generation and
+34:15 affinity.
+34:17 It does the decision making for the
+34:19 brash reasoning agent.
+34:23 It's in VS Code now. If you have VS
+34:25 Code, go to the extensions, type
+34:26 NetClaw. Really happy about that. I
+34:29 don't want this to be Kubernetes with
+34:30 cube control. I want it to be a low
+34:32 barrier for entry.
+34:34 The community involved. Thank you. And
+34:37 if you're not on here and you should be,
+34:38 I'm I'm sorry. Around the world. I count
+34:42 I count US as around the world because
+34:44 I'm Canadian. France, Brazil, China,
+34:46 Poland, Vietnam, Japan, a three-part
+34:48 series in Thailand just came out. This
+34:50 is spreading around the world.
+34:52 The AIF had me on stage talking about
+34:54 it. How to get started now. This is the
+34:58 inspiring part and then I'm going to
+34:59 wrap things up. There won't be
+35:01 questions, but I am very accessible here
+35:03 in person, offline if you're more are
+35:05 more comfortable that way.
+35:07 This is what I want to leave you with.
+35:09 >> It's the same idea of the
+35:10 democratization of technology. So in the
+35:14 past, for music, you had to go to the
+35:16 conservatory and study years and years,
+35:18 and then someday you could play in a
+35:20 symphony. And then when punk rock came
+35:23 along, you could maybe learn three
+35:26 chords in a day. And then there were all
+35:28 these bands and that made it everybody.
+35:30 And that was how I started in music was
+35:32 punk rock.
+35:32 If you had something to say, you could
+35:36 say it. You didn't need the uh expertise
+35:40 or skill set other than your idea and
+35:43 your ability to convey it. And web
+35:45 coding is the same thing. It's it's the
+35:48 punk rock of coding.
+35:49 >> Yeah. Okay. This is hard. Um When
+35:55 Gandalf falls and they ask Legolas,
+35:58 he says, the grief is too near. I can't
+36:00 speak of it. A year ago, I lost a very
+36:03 good friend. And I appealed to some of
+36:06 the people in this room to help me help
+36:08 him.
+36:09 Someone you've never met and because
+36:12 he's passed away, will never meet. We
+36:14 raised $20,000
+36:17 for his wife and kids.
+36:19 I'm eternally grateful to the people
+36:20 here. I see faces that took money out of
+36:23 their wallet and and gave it to him. I
+36:26 will always do workshops. I will always
+36:28 be here because of what I owe you. Thank
+36:31 you.
+36:33 [applause]

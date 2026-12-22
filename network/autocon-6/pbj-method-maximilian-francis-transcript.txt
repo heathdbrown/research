@@ -1,0 +1,296 @@
+0:03 [music]
+0:05 All right, good morning. My name is
+0:06 Maximilian Francis, and I am currently a
+0:08 senior network automation consultant for
+0:10 Network to Code. All right, it's peanut
+0:13 butter jelly time. So, about 30 years
+0:15 ago, I was in fifth grade down the
+0:17 street, Line Weaver Elementary, and we
+0:19 got a very easy homework assignment. The
+0:22 assignment was to write down the
+0:23 instructions on how to make a peanut
+0:25 butter and jelly sandwich. The next day,
+0:28 each student would bring in these
+0:29 instructions and one by one read them
+0:31 aloud to the teacher. The teacher would
+0:33 then follow the instructions and make a
+0:34 peanut butter and jelly sandwich, and
+0:36 the expectation was each child would
+0:39 then enjoy their sandwich with the
+0:40 expectations that the sandwich might
+0:42 look a little something like this.
+0:46 Unfortunately, this would be very short
+0:49 talk if the expectations met reality.
+0:51 So, really what we had was every step
+0:54 was executed incredibly literally. There
+0:56 was zero inference from this teacher. He
+0:58 acted like he had never seen a peanut
+1:00 butter jelly sandwich before, much less
+1:02 ever wielded a butter knife.
+1:04 Additionally, any missing step was
+1:05 skipped entirely. So, if you neglected
+1:08 to say, please remove the lid from the
+1:10 peanut butter or pull the bread out of
+1:11 the bag, it stayed there.
+1:13 And these results were completely
+1:15 unpredictable, and sandwiches looked a
+1:17 little more like this.
+1:21 So, how does this relate to network
+1:23 automation? Well, automation execution
+1:26 is incredibly literal, too. Machine code
+1:28 does exactly what you tell it and
+1:30 absolutely nothing else. That Python
+1:32 interpreter cannot infer nor assume the
+1:34 intent, no matter how good your doc
+1:36 strings happen to be. And this can any
+1:39 of these missing steps or incorrect
+1:40 sequencing is going to lead to these
+1:42 unpredictable results.
+1:44 Moreover, networking compounds this
+1:46 problem because a single mistake can
+1:49 carry a very large blast radius. Just
+1:51 ask L3 Harris about last week.
+1:55 So, imagine that you've written a
+1:56 wonderful script here and you've just
+1:59 added a uh VLAN to your switches, but
+2:02 you missed the add keyword. So instead
+2:04 of having four VLANs, you're down to
+2:06 one. So let's map what we're talking
+2:09 about. How do we take what we're doing
+2:11 and map this to this framework? First,
+2:14 you need to make sure that you're doing
+2:15 your research. You want to gather the
+2:17 business requirements. What are we
+2:19 solving for? Are we adding new ports to
+2:22 a data center? Are we doing BGP peer
+2:24 additions? Whatever it may be, you need
+2:26 to make sure that you understand and
+2:27 internalize what looks like success.
+2:30 Additionally, you want to go over any
+2:33 documentation you have and identify any
+2:35 missing steps. I can guarantee you if
+2:37 you're at the beginning of this journey,
+2:39 you have a 25-year CLI veteran who has
+2:42 something memorized and he neglected to
+2:44 put it in your confluence.
+2:46 And you want to take these implicit
+2:48 assumptions that this veteran has and
+2:50 turn them into explicit statements and
+2:52 make sure that they are in your code.
+2:55 Next, you want to take all of these
+2:57 requirements and plan it out. You want
+2:59 to make sure that you fail fast. If you
+3:01 hit a suboptimal condition, you want to
+3:03 detect that and eject right away before
+3:05 you make any mistake that might touch
+3:07 production. You also want to make sure
+3:09 that your task dependencies dictate the
+3:12 sequencing order.
+3:13 Let's say you're doing something like
+3:14 adding port channels to a switch. That
+3:17 has to happen in a certain um
+3:19 configuration and you want to make sure
+3:21 that you do them in order so that you
+3:22 don't have an error when you log in.
+3:24 And you want to review this design after
+3:26 you plan it out with the engineering
+3:28 teams you've already discussed. You want
+3:30 to make sure that they're on the same
+3:31 page. Does this look like all the steps?
+3:33 Do we miss anything? Is this the correct
+3:35 sequence?
+3:36 For instance, imagine that you have to
+3:38 update a bunch of switches to a new
+3:41 version. You want to be able to detect
+3:43 that if you're on that version already,
+3:45 because if you're already running the
+3:46 version that you're targeting, there's
+3:48 no reason to issue another upgrade and
+3:50 reload command and taking that device
+3:52 offline. So go ahead, detect it and skip
+3:54 it. You also want to make sure that
+3:57 you're building in a modular function.
+3:59 You want to take your steps and build
+4:00 them small independent blocks. Think of
+4:03 it like LEGO. This is going to allow you
+4:05 to take your code, move it around, and
+4:07 re-sort it as required. If you need this
+4:10 code again, promote it to a shared
+4:11 library.
+4:13 Don't repeat yourself, right? Keep it
+4:14 dry. Just import the lib, make sure
+4:17 you're using it as you need, and then
+4:19 you don't have to keep rewriting or
+4:20 re-copy pasting code all over your
+4:22 place.
+4:23 And if you have a multi-vendor
+4:25 environment, dispatch patterns are your
+4:28 friend. This is a way to scale
+4:30 horizontally, write one single job
+4:32 without having to do a bunch of if else
+4:35 conditions or other gymnastics.
+4:37 For instance, imagine that you're adding
+4:39 a BGP peer to two different platforms.
+4:42 By using a different uh dispatch
+4:45 pattern, we can write one job, then
+4:47 detect the platform and use that
+4:49 dispatch pattern to send the two
+4:50 different syntaxes and achieve the same
+4:52 result. One job, two different
+4:54 platforms. Easy to scale to a third.
+4:58 Make sure after you've done all of this
+5:00 work that you put it through its paces.
+5:02 You need to test this workflow in your
+5:04 lab.
+5:05 And if you don't, that's where I would
+5:06 suggest asking to spend budget for
+5:08 automation first. Then after you test it
+5:11 in lab and find out all the things you
+5:13 didn't understand, you want to convert
+5:15 any of these unexpected errors into
+5:17 handled exceptions. That it's going to
+5:19 make your code much more resilient and
+5:20 more likely to stand up to production
+5:23 scrutiny. Then you go back and you test
+5:26 it again. And again.
+5:28 I cannot impress upon you how much
+5:31 testing you should do to make sure that
+5:33 this is bulletproof before you say, hey,
+5:36 we're ready to roll this out to prod. So
+5:38 let's take a very quick look at a real
+5:40 world example here.
+5:42 Very recently, I was working with a
+5:43 client and we were doing OS upgrades
+5:45 inside of Nautobot and they wanted it
+5:47 into a single workflow. So this workflow
+5:49 allowed us to chain discrete jobs
+5:51 together so that we could run it end to
+5:53 end.
+5:54 And we could take any pre-existing jobs
+5:57 we might have, such as something from
+5:58 our operational compliance or OS
+6:00 upgrades commercial apps and wrap those
+6:02 in a mixin class.
+6:04 And anywhere we had gaps, was able to
+6:06 write custom jobs to fill that in. Then
+6:09 we defined all of these individual jobs
+6:11 as well as the full workflow itself
+6:13 inside of YAML files, and then we used
+6:15 that to sync inside of Nautobot.
+6:17 And then finally, we were able to
+6:19 trigger this entire workflow from a
+6:21 single intake job with minimal
+6:23 requirement for input forms from the
+6:25 user itself. So let's take a quick look
+6:28 here at the example.
+6:30 I realize it's kind of small, but we're
+6:31 looking at about two-thirds of the 25
+6:34 steps that built up this workflow. And
+6:36 what's highlighted in orange is the
+6:38 weight. So you'll see that weight
+6:39 ascending is how we structured and
+6:42 ordered this workflow itself. And I
+6:44 intentionally left gaps so that way if
+6:46 we were needed to, you could easily
+6:48 sandwich a new step or job in the middle
+6:50 of those by doing a quick resequence.
+6:53 And additionally, if you needed to
+6:55 resequence a job, for instance, here
+6:57 where we're copying the OS image to the
+6:59 device from a centralized SCP server,
+7:02 it's currently step six with a weight of
+7:04 150. By changing the int value here on
+7:06 line 92 to 475, I'm able to move that
+7:09 down to step 11 from one change, push
+7:12 back up to the repo, resync into
+7:14 Nautobot, we're good to go.
+7:17 You can also skip unnecessary steps. For
+7:20 instance, here we have an is step
+7:21 supported method. This is able to look
+7:24 at a dictionary where the key is mapped
+7:27 to a platform and the value is a
+7:29 Boolean. For instance, we're looking at
+7:30 maintenance mode here for upgrades.
+7:32 Arista EOS is true, Cisco XE is false.
+7:36 This means that again, I write one
+7:38 single maintenance mode job and we call
+7:40 the is step supported method. And we can
+7:43 see that if it is not supported, we log
+7:45 a message to the job log and we do an
+7:48 early return. For instance, platform
+7:50 Cisco XE does not support maintenance
+7:53 mode and we are therefore able to skip
+7:55 it.
+7:57 We also are able to keep it flexible
+7:59 using the aforementioned dispatch
+8:01 platform or I'm sorry, dispatch
+8:03 patterns. For instance, here, what we're
+8:05 doing is we're copying a backup of the
+8:08 running config to a centralized SCP
+8:10 server for audit reasons, so we can do a
+8:12 pre-post comparison. In here, we've got
+8:15 a JSON var type called dispatch pattern
+8:17 that allows us to have both an Arista
+8:19 and Cisco XE dispatch pattern with both
+8:22 commands we require as well as any
+8:24 prompts we need for the Norner task
+8:26 we're going to run to execute this.
+8:29 You know, it's a little small, but what
+8:31 we've got here again is one single job
+8:33 where we take this dispatch pattern,
+8:35 call it based on the platform that we're
+8:37 running against. We transform it so we
+8:39 can bring in secrets without having to
+8:41 expose any of that.
+8:42 And then we are able to then uh add all
+8:45 of this to an updated task deck which
+8:47 then is sent to the Norner job. That
+8:49 way, again, I've written one single job.
+8:52 I'm able to scale it to two platforms,
+8:54 and when platform three rolls around, I
+8:56 simply add it to the dispatch pattern.
+8:58 Moreover, if you look in the top
+9:00 section, you'll see that we actually do
+9:02 check and see, do we have this dispatch
+9:04 pattern for this specific platform? If
+9:07 we don't, we detect that that's the case
+9:09 and we fail the job without trying to
+9:11 continue.
+9:14 So, let's distill all of this
+9:17 information down. I know that's a lot to
+9:19 have gone through in about seven minutes
+9:20 so far. So, you want to make sure that
+9:23 you're researching what you're doing.
+9:25 You want to be able to take those
+9:26 requirements and understand them so you
+9:28 understand exactly what you're trying to
+9:30 achieve for the business. Then you want
+9:32 to plan it out. A lot of people will
+9:34 say, just go automate something, start
+9:36 somewhere. But I would say a measured
+9:38 approach is going to yield better
+9:39 results here. You also want to make sure
+9:41 that you're building it as modular as
+9:43 possible. So that way, especially if
+9:45 you're working in consulting and a
+9:46 client comes back and says, I like what
+9:48 you've got, but I don't like the
+9:50 sequencing. It's a very easy way to just
+9:53 move it around without having to take
+9:55 your monolithic code block and chop it
+9:57 up in a refactor. And then test it and
+10:00 test it and test it until you are so
+10:03 confident that you would run it in your
+10:05 sleep without any worries.
+10:07 So, once you've done all of this, you're
+10:09 going to have far more reliable,
+10:12 repeatable outcomes in everything that
+10:14 you attempt. Everything that you write
+10:16 is going to be easier to build, extend,
+10:19 scale, and for sure maintain.
+10:21 And that CLI veteran, you've taken his
+10:24 implicit knowledge and it's no longer a
+10:26 single point of failure because you've
+10:28 added it to your code and it's in the
+10:30 git repo for everyone to see.
+10:33 Thank you.

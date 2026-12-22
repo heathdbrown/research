@@ -1,0 +1,812 @@
+0:03 [music]
+0:05 Like uh I don't know why she does this.
+0:06 I think it's every time I'm here, I end
+0:08 up being the speaker after lunch. So you
+0:10 know what happens after lunch? Your
+0:12 insulin goes up and then you get your
+0:16 carb coma and you go to sleep. And then
+0:19 I have to speak louder to, you know,
+0:21 keep you awake. So I'll do my best. Uh
+0:24 for those who don't know me, uh Sonad
+0:27 Polyslanguage. I work for that company
+0:30 that has been in the news for the last
+0:31 10 days. So leave it at that. Uh I've
+0:35 given a speech last year on a similar
+0:37 topic and I think a year ago um the
+0:41 knowledge to run AI ecosystem
+0:45 uh had to be a little higher, meaning we
+0:47 had to study more with embeddings, rags
+0:50 and everything else.
+0:51 Nowadays everything is just tools and
+0:53 skills and then life is easy, so we all
+0:56 should be doing it. Uh what I'm going to
+0:58 be talking about is our 12 months
+1:00 journey.
+1:02 So what did So by the way, so I run IT
+1:04 Global org for Nvidia that connects our
+1:08 data centers and offices. Data centers
+1:11 means internal R&D data centers, not
+1:14 customer based based stuff. So I'll just
+1:17 run you through the 12 months of what we
+1:18 have done as a team uh and how we got
+1:20 where we got. So uh I will try to
+1:23 reserve maybe five to seven minutes for
+1:25 questions afterwards.
+1:27 Uh so what do we have in our network? Uh
+1:31 it's mostly cumulus for no reasons,
+1:33 right? The cost. Uh by the way, the this
+1:38 is wrong because but it doesn't matter.
+1:40 I'll just look it over here. Uh so
+1:43 cumulus service for the most part. Uh
+1:45 and then thanks network to core guys. We
+1:49 actually use your notabot entirely uh as
+1:53 our source of truth. So all of our
+1:56 intents are somehow modeled in notabot.
+1:59 So we still use it as the pipeline. And
+2:02 uh our at least at the time when I got
+2:05 there, the execution pipeline from
+2:07 network deployments were salt, uh salt
+2:10 based mostly. Now, how many of you
+2:13 know what salt is? Because in networking
+2:15 world, typically we don't do it. How
+2:16 many of you are running networks with
+2:18 salt?
+2:19 I expected so.
+2:21 I don't think actually, I don't know if
+2:22 any network deployments that use salt.
+2:25 So what was missing? Uh we just had a
+2:27 bunch of salt pipelines with scripts. So
+2:30 there was no design, intent, authority.
+2:33 So when I mean intent, there's to me, I
+2:36 I see intent as two things. There's a
+2:37 network application intent and there's a
+2:40 config intent. And those two are very
+2:42 different, right? What happens if I
+2:44 change this route map? And things like
+2:46 this. So none of that existed before. Uh
+2:48 intent and drift validation did not
+2:51 exist. The multi-vendor consistency was
+2:53 not there. So actually like so Cumulus
+2:57 pipeline one way, Arista pipeline
+2:59 different way.
+3:00 We have CVAS in some places, CVP in
+3:03 other places. They don't talk to each
+3:04 other. NetBotz is source of truth. So
+3:07 when you do something in CVAS or CVP, it
+3:10 doesn't write to NetBotz, so you have to
+3:11 have backend scripts to go and put stuff
+3:13 data back in.
+3:14 So sort of not set to have something
+3:18 like self-service workflows.
+3:21 So what did we do? Or at least from my
+3:25 perspective, this is the environment we
+3:27 had.
+3:28 Now, I'm tasked to keep building the
+3:32 network infrastructure. So what I mean
+3:34 by that is uh at least from the outlook,
+3:37 five pops have to be built with my
+3:39 tooling.
+3:40 Uh 40 plus SD-WAN sites have to be
+3:43 brought up. Two major offices. So if you
+3:47 look at on the left hand side, this is
+3:48 Nvidia's Voyager and Endeavor offices.
+3:52 We are building another one behind. This
+3:54 is old picture so you don't see it. But
+3:55 that entire network has to be built for
+3:57 them. And we have we're building similar
+3:59 in Israel. And then I had to build about
+4:01 450 of DC capacity, which is all
+4:04 internal capacity for our R&D
+4:07 departments. Uh not in a single DC, in
+4:10 many DCs, but net net, you still had to
+4:12 deploy infrastructure for it.
+4:15 And no headcount or limited headcount,
+4:18 which means automate as much as you can.
+4:21 So what do we do when we need to
+4:22 automate something? The first precursor
+4:25 for automation is pattern recognition,
+4:28 standardization,
+4:29 workflows, and then automation.
+4:33 So as we approach the problem statement,
+4:35 um so I apologize
+4:37 I did not draw a picture or diagram of
+4:41 this of of the system that we use. I
+4:43 just this is from the PRD. I just
+4:45 scraped the the the the the picture of
+4:47 it. But effectively, we build a platform
+4:51 called Dale, uh deployment automations
+4:54 in the loop.
+4:55 The and effectively what it does is has
+4:59 inside of it, it keeps their standards.
+5:02 So the problem statement or the solution
+5:06 in front is we didn't want to have peer
+5:09 reviews. We didn't want to have
+5:11 architecture team always looking over
+5:13 potential network changes. I want that
+5:16 codified. So I want entire standard
+5:18 codified. So if I have a design of a
+5:22 specific tenant fabric and that fabric
+5:26 needs to have two to one over
+5:27 subscriptions versus another fabric that
+5:29 can have three to one over subscriptions
+5:31 or specific ports are used for uplinks
+5:34 and I have to have three or four or six
+5:35 uplinks versus over here only two. I
+5:38 want that standardized. And I want to be
+5:40 able to stamp deployments of it without
+5:43 anybody peer reviewing it. So we build
+5:45 the standardization. So from this
+5:47 perspective, we call it like we actually
+5:49 call it engineering rules, but it's
+5:51 effectively a topology standard, network
+5:54 design standard, and then the network
+5:56 templates, in this case, the config
+5:57 template itself and standardization
+5:58 there.
+5:59 So then it goes through workflows and
+6:01 the system allows us to build DCs, build
+6:04 offices in many different flavors. So
+6:06 I'm going to just move into how it
+6:07 actually looks like. So
+6:10 this is similar to what I think I've
+6:12 seen around people have like app store.
+6:15 So let's call it a workflow store. So
+6:19 most of these so there's uh I'll get to
+6:21 it in a second. So let's just go to some
+6:23 of them. So LCM agent, we have to go and
+6:28 you all familiar with LCN is life cycle
+6:31 management from the network perspective.
+6:33 You have end of life devices, you have
+6:35 to go rebuild that site. So is that site
+6:39 built per standards or not? So where do
+6:41 I define standards? I define them in
+6:44 some documents which are codified and
+6:46 then they're version controlled and
+6:48 they're part of this system. So if I
+6:50 need to go a discovery of my let's say a
+6:52 Boston office that is needs to be LCMed,
+6:56 the agent is going to go and analyze
+6:58 standard rules of engagement for
+7:00 offices. If it's a medium-sized office
+7:02 or large size office, different
+7:04 standards are applicable. It runs
+7:06 through it and based on that it
+7:08 discovers how current architecture
+7:11 doesn't or violates the standard.
+7:13 What needs to be upgraded from the
+7:14 design perspective as well as the
+7:17 software skews and everything else that
+7:19 matters to that particular site, right?
+7:23 The VIP VLAN, VXLAN extensions, all
+7:27 different workflows. Chambers
+7:29 interesting one. So we have a lot of
+7:31 partners who constantly come and work
+7:34 together with us.
+7:35 They require physical access not only
+7:38 through Wi-Fi, but to specific subset of
+7:40 servers and specific subset of
+7:42 applications that live behind certain
+7:44 servers. So we have to build what we
+7:46 call chambers for them.
+7:48 And the chamber typically requires
+7:49 change in the firewall as well as a
+7:51 change in the switch and the Wi-Fi
+7:53 access. So entire workflow or set of
+7:56 subset of workflows is put as a single
+7:59 workflow platform on the platform
+8:01 itself.
+8:02 The more interesting one is the actual
+8:06 DC builds. So if you look at when I'm
+8:08 going to a DC and I have a data data
+8:11 hall and I have a bunch of racks, the
+8:13 system that allows us to pre-design
+8:18 the physical topology, then your P2P
+8:20 topology, and then you have to apply
+8:22 engineering rules against it. So if you
+8:24 look at the right hand side, where it
+8:25 says engineering rules, IPP something
+8:28 version, I think 22. So this is what I
+8:31 meant by standards and uh ability to
+8:36 stamp.
+8:37 So architecture team, together with my
+8:39 team, analyzes what new IPP standard is,
+8:43 IPP is one of my tenants, what new IPP
+8:45 standard is, and that is codified and
+8:48 put in the tool. So now whoever is
+8:50 coming in building this data center, and
+8:53 building implies allocating where the
+8:56 switches are, how they're connected to
+8:57 the servers, how they're uplinked to the
+8:59 spine, super spines and everything else
+9:02 is done per standard. There is IPP
+9:04 specific standard, which is different
+9:06 than let's say farm, who is my different
+9:08 tenant. Their build outs are different.
+9:10 So the standards, so in this case,
+9:12 network intents, live as code here.
+9:16 As you go through it, you end up
+9:17 building entire topology of it and this
+9:20 not only physical topology, but logical
+9:22 topology, your VLANs, your ASN numbers,
+9:25 your peerings, your route maps,
+9:27 everything else is here.
+9:29 And then once you build it, you push the
+9:32 configs. Now, prior to us building this
+9:35 tool, as I said before, it was salt with
+9:38 bunch of scripts. Now it's controlled
+9:40 environment of your deploys and what we
+9:43 have built in addition to uh salt. So
+9:46 let me ask you, before I go into that,
+9:49 you might ask a question, if we're
+9:50 building something new, why still use
+9:53 salt?
+9:54 So how many of you here know who Yako
+9:57 Rector is?
+10:01 Wow.
+10:03 Man, we're old.
+10:05 Dude, we're old.
+10:07 Okay. Uh, well, so my question, I think
+10:11 no. So does anybody
+10:14 What is one of the one of the main
+10:18 architectural principles that Yakov
+10:20 Rekhter, who is a father of BGP, father
+10:23 of internet, and because we all should
+10:26 owe him our jobs today.
+10:28 Uh what was his one of his main
+10:30 principle architecture rules that he
+10:32 applied across all of the BGP
+10:34 development?
+10:44 Uh-oh. Uh-oh. So
+10:48 the it goes like this. Reuse what's
+10:51 reusable. Invent only what's necessary.
+10:55 So always take what's already there.
+10:58 Um what's the difference between BGP and
+11:01 OSPF
+11:02 as a fundamental protocol? If you put
+11:04 aside the eventual consistency, if you
+11:07 put aside different views of the world
+11:10 and tables at the transport layer,
+11:11 what's different?
+11:14 Sorry?
+11:21 OSPF has has a protocol. BGP doesn't
+11:25 have a protocol. It rides on top of TCP
+11:28 because Yakov said, reuse what's
+11:29 reusable. I already have a TCP stack. It
+11:32 already has a congestion control. It has
+11:34 acts, synacts. Everything works. Reuse
+11:37 it and just put something on top of it.
+11:38 So that's the reason I use salt. Even
+11:40 though I'm building a system, we're not
+11:42 automated.
+11:43 Meaning the this only partial
+11:45 automating. The idea behind this, we'll
+11:49 build the platform that allows me to
+11:51 automate the network deployments. I will
+11:53 reuse what's already there. So salt
+11:55 pipeline already exists. I'm going to
+11:57 improve it and build around it. And then
+12:00 when I finish with automation of
+12:01 everything that I need to automate, I'll
+12:03 go back to salt and I'll replace it with
+12:06 something else.
+12:07 So this is why I going back to the BGP
+12:11 stuff. Uh so we build Ansible pipeline
+12:14 for Arista because we did not have
+12:16 Arista pipeline did not exist prior to
+12:18 that. Uh salt wasn't like a good uh
+12:22 solution for Arista.
+12:23 We as a corporate already paid uh for
+12:27 Red Hat support for AAP. So it just made
+12:30 sense to use Ansible for that, which we
+12:32 have enabled. So net net of it is this
+12:35 is how we automate the networks. Now, I
+12:37 would assume that most of you guys are
+12:40 already doing similar stuff in your
+12:41 networks. So whatever I spoke here is
+12:43 not actually cool at all because it's
+12:45 just a platform that automates the
+12:47 networks.
+12:48 Uh the coolest is going to come in the
+12:50 second half of my talk, which is
+12:52 agentified
+12:54 ecosystem now. So how does my team? So I
+12:57 just dubbed some of these things that
+12:58 that as like, you know, IP addresses and
+13:00 things like this.
+13:01 So how do how does my team take demand
+13:04 for their work? It comes through Jira.
+13:06 So different TPMs across the org open a
+13:10 Jira ticket and they require and says, I
+13:13 need two ports of access in this office
+13:17 or I need you to provision three racks
+13:21 for new storage setup or we are building
+13:23 an AI cluster in Boston for some open
+13:27 compute stuff and we need to deploy two
+13:29 DGXs over there and I need it today. So
+13:32 typically TPMs are lazy.
+13:36 I don't mean like I don't know if any
+13:38 TPMs are here, but okay, so
+13:41 5 till 12. So they leave at 5:00 p.m.
+13:43 They're going to just because the the
+13:45 talk, sorry, the clock ticking starts
+13:48 when they submit this ticket. So push
+13:50 comes to shove, they're going to just go
+13:52 and submit the ticket with no
+13:53 information. I need blah, blah, blah,
+13:55 minimal info and submit it. We tried to
+13:57 build this with forms before, but it
+14:00 didn't work out because the people would
+14:01 cheat in forms. So if you put like a
+14:03 open field, they'll just put gibberish
+14:05 on it. They won't actually say. So net
+14:07 net, what happens is my engineer has to
+14:09 go and do conference calls with the
+14:12 tenant owners and spend sometimes even
+14:14 up to two hours just negotiating what
+14:16 they want to build. Right? So this is
+14:18 bottleneck number one. Bottleneck number
+14:20 two here is because it's Jira and TPMs
+14:23 are the ones who are creating Jira
+14:25 tickets, they do not typically
+14:29 provide metadata that I would like to
+14:31 have when it comes to my deployment
+14:35 pipeline schedule itself.
+14:37 How fast? What is velocity of me for
+14:39 building DC for the storage? What is
+14:42 velocity of my builds for office
+14:44 incremental updates? What's my Wi-Fi
+14:47 build velocity? So I need to have a lot
+14:50 of tags that I would like to add as
+14:52 metadata in my Jira tickets that I can
+14:54 go later and mine the data and figure
+14:57 out how many more let's say hires or
+15:01 people I need to add to the team, how
+15:02 fast we can deploy, what's my intake
+15:05 demand and things like this.
+15:07 So what we did is, so if you go back to
+15:10 now the slide over here,
+15:15 on the left hand side,
+15:17 I build a skew methodology of deployment
+15:22 types.
+15:23 So similarly, have when you go to your
+15:25 car mechanic and you drop off your car,
+15:29 when they look at your brakes and say
+15:30 they can do a brake job, it's a two hour
+15:33 job and there's a skew for that, then
+15:34 it's $90 per hour, $180.
+15:37 And they know exactly how long it takes
+15:39 and how much they're going to charge
+15:40 you. So I've skewed all of my or not
+15:44 all, but majority of my network
+15:46 deployment work and then I identified
+15:49 it. And how I did that, uh I'm going to
+15:52 now go forward here.
+15:58 So we built a portal, then in the back
+16:01 end has a chatbot.
+16:03 So typically TPM would come in and
+16:06 select whatever it's and typically this
+16:08 is personalized. So when Mr. X logs in,
+16:11 he gets his own template here and
+16:14 whatever he asks the most time,
+16:16 typically menu gets updated based on the
+16:18 recent asks. But menu driven approach,
+16:21 the TPM would log in and say, I'm going
+16:23 to build I don't need to see from you
+16:25 office extension. So I need to go to
+16:27 Verger.
+16:28 I need a partner X coming in and based
+16:30 on that. So typically they start with
+16:33 this. Agent pops up in the back end and
+16:35 they they talk with the agent. Agent is
+16:38 instructed that they will not create a
+16:40 Jira ticket until TPM answers all the
+16:44 questions that we want them for that
+16:46 specific build type.
+16:48 So Chamber will require, I don't know,
+16:50 20 different questions. DC extension is
+16:53 going to require 20 other questions.
+16:56 Agent skills in the back end are put
+16:59 around that exact framework uh for each
+17:04 of the deployment requests is put in
+17:07 place and agent is going to be annoying
+17:09 to the point that it will actually not
+17:11 create a ticket unless you answer all
+17:12 the questions.
+17:14 Now, what is the benefit of that? So now
+17:16 in the back end, so if you remember
+17:19 again, I'm shutting the slides just
+17:20 because I don't have a single picture of
+17:22 everything. But if you remember the
+17:24 architecture design of the whole
+17:26 solution, on the right hand side, I have
+17:29 a thing called NDA, which is network
+17:30 deployment agent. So now here I have an
+17:33 agent that actually goes and fulfills
+17:35 your request. So it deploys the network.
+17:38 How it does? You reads the Jira ticket
+17:41 based on tags and information that's put
+17:44 by the agents before.
+17:46 What exactly it's needed, understands
+17:49 what the workflow should be and how he's
+17:51 going to deploy it. And again,
+17:53 classification for different workflows,
+17:55 they're done in different methodologies
+17:56 and we'll go we'll go into details of
+17:58 what we do into agents to make it that
+18:00 way.
+18:01 But net net of it is executes the job.
+18:05 So go back to
+18:09 execution pipeline here.
+18:10 So effectively what engineer who is
+18:12 running this agent goes in and on the UI
+18:15 purely says, I need to solve in my queue
+18:19 Jira ticket 112.
+18:21 And it points it to it. Agent runs to
+18:24 the Jira ticket, analyzes it, and then
+18:27 spills on the right hand side, what is
+18:29 the outcome? I need to add, I think
+18:32 there's a VLAN, right, or bridge domain,
+18:34 so the VLAN 101, whatever it is, right?
+18:37 So today it's a human in a loop, but my
+18:40 goal is after X many iterations of this,
+18:43 this becomes a self-service model.
+18:45 Which means while you chatting on the
+18:47 left hand side, what you actually want,
+18:49 depending of the complexity of the
+18:51 workflow, agent is actually already
+18:53 fulfilling your request. And it could be
+18:56 done in 15 minutes, so by the time you
+18:57 finish your chatting, things are already
+18:59 done.
+18:59 Now, the back end of this, and we'll go
+19:01 more into details, but in this case,
+19:04 what we have is, and I think we
+19:06 discussed it in our forum, we actually
+19:08 do have LLM as a judge.
+19:10 So we have different harness, and within
+19:14 the harness, there's a two different
+19:15 pipelines with the different LLMs. They
+19:19 argue on understanding of the tickets.
+19:23 And after I believe 10 arguments, they
+19:26 reconcile and based on that, what
+19:28 happens is they invoke, so once they
+19:30 understand what actually needs to
+19:32 happen, they invoke a specific workflow
+19:35 inside of temporal workflows that we
+19:38 have already listed and identified and
+19:40 made ready available and pulls that
+19:42 workflows. In this case, this VLAN
+19:44 change, the agent is not going to go by
+19:47 itself and do a CLI
+19:50 uh configuration.
+19:52 It's going to invoke a salt state, so a
+19:55 playbook, effectively, in Ansible word,
+19:57 will be a playbook that is already
+20:00 predefined that changes the VLANs. And
+20:02 it's going to give it enough parameters
+20:04 to the playbook that's going to
+20:06 effectively go to a autobot, it's going
+20:08 to invoke ginger template underneath
+20:10 that, it's going to go and change the
+20:11 VLAN.
+20:13 So today, human in the loop, we
+20:15 authorize it.
+20:16 After we do X many iterations, this is
+20:19 going to be plug and play service. Now,
+20:22 for a, so this would be a self-service
+20:25 direction what I've just talked about.
+20:27 For the workflows, they're more complex.
+20:31 Which is not something that we have
+20:32 captured inside of these skews.
+20:35 We have a similar thing, agentic. So the
+20:40 same agent just a different UI. So in
+20:43 this case, you have a
+20:45 agent reflector that based on the
+20:48 questions, so similar thing, you pointed
+20:50 to a Jira ticket and based on Jira
+20:53 ticket agent understands what exactly it
+20:56 needs to do.
+20:57 And based on understanding of what it
+20:59 needs to do, invokes bunch of sub
+21:01 agents. So there could be an agent to go
+21:03 is going to go to not about and query if
+21:05 the specific site has enough equipment
+21:08 to deploy next whatever it is, a port or
+21:11 or bunch of switches and whatnot. Or it
+21:13 needs to go to live topology through
+21:15 discovery of the topology. It needs to
+21:17 go and look at the supernet if I'm
+21:19 adding another IP VLAN extension. Uh it
+21:23 needs to go and look at is there a
+21:24 supernet for this specific prefix that
+21:26 I'm about to allocate that I should tie
+21:28 my route to. So whatever it is, it
+21:30 analyzes the workflows and team is
+21:32 actually team has been using this for
+21:34 about six plus months. Okay? As it's
+21:38 analyzing it and about to propose some
+21:40 changes, it goes back to Dale's [snorts]
+21:43 intent engineering rules and policies
+21:46 and go the config policies. So it checks
+21:48 and says, okay, in this build, if it's
+21:51 IPP, I think in this case an example, it
+21:54 was IPP nine, right? So in IPP nine,
+21:56 what are engineering rules for IPP nine?
+21:59 And deploy whatever you're going to
+22:01 deploy according to engineering rules of
+22:03 IPP nine. And then what you deploy it,
+22:05 it goes and validates and says, okay, do
+22:07 I have all these VLANs where they need
+22:09 to be?
+22:09 Are those IP prefixes assigned properly?
+22:12 Is the route there? Is the connectivity
+22:14 there? So it does soup tonight's
+22:17 validation of what we have just
+22:19 deployed.
+22:22 Now, uh let's go back. I'm just how am I
+22:25 every time? Okay, 11 minutes.
+22:28 So, uh I think we discuss this also on
+22:30 our both earlier. So the architecture of
+22:35 agents when it comes to harnesses,
+22:36 memories and skills.
+22:38 So how many of you do not know what
+22:41 harness is?
+22:45 Okay, how many of you know what harness
+22:47 is?
+22:49 What happens with the hands that were
+22:50 not there for either the question?
+22:54 So effectively, I mean, there's a lot of
+22:57 definitions, but harness is like
+22:58 ecosystem of the agent. So what do you
+23:01 allow from the execution pipeline for
+23:05 your agent to work with?
+23:08 What data do you allow it to access?
+23:11 What guard rails you put around it? What
+23:15 policies you put in place to check and
+23:17 balance? What flow workflows you allow
+23:20 to be pushed entirely with agent versus.
+23:23 So in the ecosystem where agent actually
+23:25 lives in, there's so if you think about
+23:28 Claude SDK would be a harness. So
+23:31 everything you do inside of Claude and
+23:32 if you build an application around using
+23:35 Claude SDK, that will be your harness,
+23:38 right?
+23:39 We internally have Nemo harnesses as
+23:42 Nvidia, but for my specific project, we
+23:45 didn't choose any of the harnesses. We
+23:48 used something that was built inside of
+23:49 IT.
+23:51 And the reason why is because in my
+23:53 case, uh we have we're using something
+23:57 called we dub the term hierarchical
+24:00 cross-cutting
+24:02 memory and skills. So not of it is that
+24:05 entire team so respectively which
+24:07 engineer comes in and logs in should be
+24:09 able to leverage previous work in that
+24:13 specific location or type of work.
+24:16 So if I'm coming in, so let's say my
+24:19 engineer Bob did bunch of the stuff in
+24:21 IPP nine and now he's on leave and I
+24:24 need to continue building an IPP nine as
+24:26 that agent was doing it, I should be
+24:28 able to pull up all the skills that are
+24:31 relevant to IPP9 design, all the skills
+24:35 that are relevant to Cubilus because I'm
+24:37 provisioning Cubilus, all the memories
+24:41 that are relevant for all the work that
+24:42 happened in IPP9 in the last month as if
+24:47 it was Bob.
+24:49 And none of the well-known harnesses
+24:53 that we that that they're in front of me
+24:56 were able to allow me to build this
+25:00 memory in hierarchical fashion to be on
+25:03 call to be able to call it at the
+25:05 runtime. So we've built so inside of IT
+25:10 org, there's also AI org. So we went to
+25:12 AI org, we discussed with them and they
+25:14 build it inside of their personal
+25:15 assistant. So we actually have what we
+25:18 want from the architecture perspective.
+25:23 Uh also, we've built knowledge graphs.
+25:26 How many of you know what knowledge How
+25:29 many of you, I'm assuming everybody, but
+25:30 how many of you do not know what
+25:32 knowledge graphs are?
+25:36 Okay, so it means that everybody knows
+25:37 it. So, um effectively, we build a
+25:41 knowledge graph of entire network, but
+25:44 we did not stop on network.
+25:46 Uh the the reason why is because it's
+25:50 relevant more on ops side. So when
+25:53 you're troubleshooting network or you're
+25:55 troubleshooting application liveliness
+25:58 and whatnot, knowledge graphs allows us
+26:02 to have a dependency map of
+26:05 connectivities of the servers behind
+26:07 specific switchboards. If you took it if
+26:10 you turn it through OSI layer, it allows
+26:12 you to build dependency map of what
+26:15 server hosts, what virtual machine, what
+26:18 application or or or container or
+26:21 Kubernetes container, right? And what
+26:23 application or set of applications run
+26:24 on this stack of Kubernetes containers
+26:28 and all that dependency is reflected in
+26:30 a knowledge graph. It's actually mapping
+26:32 of systems and how they're connected to
+26:36 each other allows you to do that. And
+26:38 once you have that, then you're
+26:39 troubleshooting. So in this case, if you
+26:41 look at the right hand side, there's
+26:43 actually incidents. I cross them, but
+26:45 you could literally, if you look at when
+26:47 we had failures of applications and
+26:50 incidents showed up through the
+26:53 knowledge graph, you're able to compile
+26:55 and once you have all the data together
+26:57 and you have log analysis that are json
+26:59 to it, then I can or agent can quickly
+27:03 distill what potentially could go wrong.
+27:06 What services sit behind what
+27:07 switchboard? What what applications sit
+27:11 behind what server and whatnot? Uh on
+27:15 top of it. So this is now more of just a
+27:18 I guess, uh UI representation. So I took
+27:22 a couple of the snippets of the actual
+27:24 physical servers and then how these
+27:26 knowledge graphs allows us to map. So
+27:29 it's not only, you know, I chart for us
+27:31 to enjoy the the view, but you can see
+27:33 through coloring schemes and whatnot,
+27:35 what could potentially be wrong and what
+27:37 you need to be assessing it. So there's
+27:39 a there's a two two two there's one
+27:41 which is just the UI things that you can
+27:43 see, but actually more important is what
+27:45 you can derive from data sets that are
+27:48 sitting inside of knowledge graphs. And
+27:50 this is not rocket science to be honest.
+27:53 Any of you, uh if you just go to Neo4J
+27:57 and you just dump your data inside of
+27:59 Neo4J, there's an actual instance. I
+28:01 think it's a free tier. Uh you can turn
+28:03 it on and you just dump a bunch of data
+28:06 inside of it based on how the ontology
+28:09 looks like from your data itself can
+28:10 actually derive knowledge graph on its
+28:12 own.
+28:15 Um
+28:17 All right. Okay, sorry. So what else did
+28:20 we build? So knowledge graphs with
+28:24 everything we just talked about come
+28:26 together for the op side for us to um
+28:31 properly utilize our troubleshooting
+28:34 tools. So we have two specific
+28:37 um systems that help us navigate and
+28:41 triage network outages. One is Hal, one
+28:43 is Avic, uh Maverick. Hal would be your,
+28:48 I think somebody presented today. So
+28:50 effectively it it's a system that has
+28:54 connection where you can connect to live
+28:56 network. So every single router and
+28:58 switch is connected to it and in the
+29:00 back end it has a bunch of LLMs, so
+29:02 different models are serving it. And
+29:05 it's connected through MCPs, through
+29:07 Notabot, to Knowledge Graph server, to
+29:11 Big Panda server, to ITMP logs, to every
+29:16 other thing that's available in the
+29:18 network and the application stack.
+29:21 And as it's when we have network
+29:23 outages, you literally talk through Hal
+29:25 and Hal is able to distill the
+29:27 architecture, distill the config,
+29:31 analyze it and then give you an
+29:34 suggestion of what is most likely the
+29:36 problem in this specific outage and how
+29:40 how you go about resolving it. We've
+29:42 been using it at least for six months
+29:45 and as time passes because it has
+29:47 sophisticated memory mechanism, it's
+29:49 learning as it goes to.
+29:52 It has
+29:54 uh shortened our uh troubleshooting time
+29:58 from what used to be maybe one or two
+30:00 hour calls to literally 20 minutes
+30:02 calls. So before when we have
+30:04 escalations, six engineers jump in on
+30:07 the call, there's a storage guy, there's
+30:08 an application guy, there's a network
+30:10 guy, physical guy and everybody's
+30:12 talking live, what's happened, what
+30:13 changed, what not. Now when we jump on
+30:16 that call like in 15, 20 minutes through
+30:17 Hal, we triage everything. Maverick has
+30:20 a similar exposure except Maverick lives
+30:22 more in application stack. So together
+30:24 with Maverick and Hal, we do triaging as
+30:28 a team.
+30:32 This is somebody else. So with that
+30:34 said, I'm going to open up the for
+30:36 questions. We have about three and a
+30:38 half minutes.
+30:39 >> Uh so you said you had to build your own
+30:41 um memory layer because you were cross
+30:44 cutting different uh teams and
+30:46 organizations.
+30:48 Can you do a brief overview on like what
+30:51 was done there?
+30:53 >> So we were not cutting different teams.
+30:56 What I wanted to do is have my team
+30:59 specifically have access to each of
+31:03 engineer's historic work.
+31:06 So effectively out of my, I don't even
+31:09 know how many now with all the
+31:10 contractors, maybe four the engineers.
+31:12 Uh whoever works on whatever type of
+31:16 network,
+31:18 I want them to have the same access to
+31:20 information as if they lived in that
+31:22 network.
+31:23 So we effectively went and asked AI team
+31:26 to have ability to store memory in
+31:29 hierarchical way and tag it
+31:31 specifically. So at the runtime
+31:35 as if I'm starting to do work and I'm
+31:37 saying I'm going to do work in IPP9 for
+31:40 example, all of the memories that are
+31:43 related to that IPP9 site and skills
+31:46 actually, both of them get pulled in so
+31:49 we can do the work in there.
+31:50 >> Uh what was there any access access
+31:52 restrictions or um role based access for
+31:55 those skills which you implemented or
+31:57 was it just a hierarchical structure?
+31:59 >> In this case, the hierarchy is actually
+32:02 more of not the role based. Hierarchy is
+32:05 for the location services and type of
+32:07 work. It it's not for the systems role
+32:11 based. My entire team accesses. So
+32:13 there's nothing like our back mechanism
+32:15 here doesn't inroad what memory and
+32:18 skill you have access to because this is
+32:20 only just built for my team.
+32:22 >> Hey, appreciate the talk. Um you mind
+32:24 describing network engineers, software
+32:27 engineers, how big is the team?
+32:30 >> Uh I have so the idea behind building
+32:34 system like this is that even a junior
+32:39 network
+32:41 should be able to do the job. Right? So
+32:43 So my team, I actually have I have a
+32:45 software engineering team that builds
+32:47 the platform.
+32:49 Uh and then I have a so software
+32:51 engineering/network automation team. And
+32:53 then I have uh network engineers from
+32:57 which there are senior architects to
+32:59 junior network deployment engineers, and
+33:01 they all work in the team. So typically,
+33:03 when it comes to I think I mentioned
+33:05 earlier, engineering rules, the folks
+33:08 who build engineering rules are
+33:10 typically senior architects in the team
+33:13 and folks who utilize those engineering
+33:16 rules through the pipeline are junior
+33:18 guys.
+33:21 >> Um were I mean, were your network
+33:23 engineers partnering with your software
+33:25 engineers?
+33:25 >> Yes. Ever so not there was not a single
+33:28 piece of code that was put here where
+33:31 the team was not working together.
+33:33 Like software guys um I mean I so we
+33:38 have contracted Codilime. Uh so props
+33:42 for them, right? Uh they have a couple
+33:44 of software engineers that work with us,
+33:46 but none of the work would could have
+33:50 happened without engineering network
+33:53 engineers guiding the process and going
+33:55 back and forth on questions.

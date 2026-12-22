@@ -1,0 +1,852 @@
+0:03 [music]
+0:04 Let me tell you about myself a little
+0:05 bit here. Uh my name is Joseph
+0:07 Nicholson. Uh we've Shannon established
+0:10 that pretty well. Uh I've been with my
+0:12 current employer NTT DATA for the last
+0:14 19 years. I've worked in the NOC, worked
+0:16 in the operations group. Now I'm in
+0:18 currently in the scale ops group. Uh we
+0:21 run a 24x7 global backbone. Um I deal
+0:25 primarily with uh operational automation
+0:29 using multiple vendors.
+0:30 Uh you can see here, Juniper, Cisco, iOS
+0:33 XR, also dealing with DWDM equipment on
+0:35 top of that. Um also uh all the tooling
+0:38 I work with is uh Ansible and AWX for
+0:41 the orchestration of that and also with
+0:43 Python.
+0:44 And one of the things I am really trying
+0:47 to do uh is do some uh what I call
+0:50 adoption through empathy, merging that
+0:52 gap between the developers and the
+0:53 operators and trying to bring the
+0:56 operators tools that they not only will
+0:59 use to great effect, but that they want
+1:00 to use.
+1:01 Um I've been on both sides of the
+1:02 equation now, and I think I understand,
+1:05 you know, how both sides feel and I like
+1:07 to try to bridge that gap.
+1:11 So, who do I work for? Well, usually, a
+1:14 lot of times people will come up to me
+1:15 and go, oh, do you know so-and-so from
+1:17 NTT? They work there too. The answer's
+1:19 always no. NTT DATA is a global company
+1:23 that has about 200,000
+1:25 employees.
+1:26 Um we're not all in the same company,
+1:29 really. There's many, many business
+1:31 units. I work for the global IP network.
+1:33 We're a tier one transit provider. Most
+1:36 everybody in the venues that I happen to
+1:39 be in or the places I'm speaking know us
+1:41 as AS 2914.
+1:44 Uh our network spans five continents. Um
+1:47 the services we offer, IP transit, we
+1:50 have a couple of uh global uh virtual
+1:52 link services and DDoS protection. And
+1:54 the speeds are uh running between 1 gig
+1:57 and 400 gig.
+1:58 Uh the portion of the that I operate um
+2:01 has about 250 backbone routers, give or
+2:03 take, depending on where we're at in a
+2:06 uh replacement cycle. And the DWDM side
+2:10 has about 75 devices across two vendors
+2:12 uh oh two vendors on the router side as
+2:14 well.
+2:16 So, now that I've made my marketing
+2:17 department a little bit more happier
+2:19 happy, let me talk about the problem.
+2:23 So,
+2:24 device upgrades are long, risky and
+2:26 stateful events.
+2:28 They are made of many many phases such
+2:32 as pre-maintenance, removing traffic,
+2:34 doing the install, host maintenance, all
+2:37 that stuff. In in many cases, this is
+2:40 where network automation can help.
+2:43 But what happens if this automation
+2:45 fails? In this example, we have uh
+2:49 validation, pre-maintenance, mark
+2:51 circuits. They all completed
+2:52 successfully, but the install face
+2:55 failed with a netconf timeout.
+3:00 The scariest part here is not
+3:02 necessarily the failure, but the fact
+3:04 that we don't know what state that
+3:06 device is in.
+3:08 We don't know what succeeded. We don't
+3:09 know what failed.
+3:11 And um an engineer is going to have to
+3:14 spend quite a bit of time trying to
+3:16 investigate to figure out where it's at
+3:17 and what happened and what went wrong
+3:19 before they can even start or restart
+3:21 again from from uh uh from where they
+3:23 left off.
+3:24 So,
+3:26 we have a few ways to handle this. We
+3:30 can restart from scratch. That's going
+3:33 to risk re-running disruptive phases,
+3:35 wasting a lot of time.
+3:36 Um, you know, in most cases, uh some of
+3:40 these things are okay to rerun, but you
+3:42 don't really want to waste all that time
+3:43 doing that. We can finish manually by
+3:46 CLI.
+3:48 Okay. Um, you know, that's going to uh
+3:52 be labor intensive. It's going to be
+3:54 error prone. It's going to cause a
+3:56 there's not going to be an audit trail.
+3:58 I mean, this is the reason why we
+3:59 automated in the first place so we
+4:00 didn't have to do this anymore, right?
+4:03 Or worst case scenario, we can cancel
+4:05 that change.
+4:07 That's going to be a lot of work lost.
+4:09 Uh you've wasted the maintenance window
+4:11 and your device is still on the version
+4:14 that you're trying to get away from.
+4:18 So like I was talking about, we went
+4:20 from the CLI to AWX.
+4:23 CLI, Ansible has an answer for this,
+4:25 start at task. So why can't we use that?
+4:28 Well, in AWX, it's not even exposed in
+4:30 the UI. It's in the API for AWX.
+4:35 Well, guess what? The operator has to go
+4:36 back to the CLI that we migrated away
+4:39 from in the first place.
+4:43 None of these are good outcomes.
+4:45 The root cause is that the playbook has
+4:48 no memory of where it was.
+4:59 So what do we do about it? Well, that
+5:02 was easy. Well, easier said than done,
+5:04 but we gave the playbook a persistent
+5:07 state.
+5:09 After every phase, we write to a
+5:11 checkpoint file
+5:15 on the Ansible controller.
+5:17 Forgot the words there for a second. Uh
+5:20 So in this example, run one, validation,
+5:22 pre-maintenance, mark circuits, staging
+5:24 software, passes successfully. The
+5:26 installation fails. Okay, no problem.
+5:29 The operator will go investigate.
+5:31 They'll figure out what's going on,
+5:32 rectify anything they they need to
+5:33 rectify, relaunch, going into run two.
+5:37 The playbook sees that the last
+5:39 successful phase was software staging.
+5:42 So it will go back to install, which is
+5:44 the next step. It will retry that. In
+5:46 this case, it's successful.
+5:48 Reboot is successful. Firmware update
+5:50 successful. Clear circuit successful,
+5:52 and it gets through the rest of the
+5:53 playbook as if it was the original run.
+6:01 To do this, we really need to kind of
+6:03 think about what an upgrade is.
+6:06 An upgrade is just [sighs]
+6:10 sequence of decisions or just one really
+6:12 big blob.
+6:14 And
+6:15 [clears throat]
+6:17 we asked ourselves like what are the
+6:18 decisions that you kind of need to make
+6:21 and look at in an upgrade?
+6:24 Is the device healthy?
+6:26 Is the traffic drained?
+6:28 Um did the uh install take? Has it
+6:31 converged?
+6:33 So we made decisions
+6:36 a named, ordered, gated unit or a phase.
+6:45 Okay. So how do we build it? Well, there
+6:48 was really, again, these are said and
+6:50 done. So in this case, one table, one
+6:52 comparison.
+6:56 This table is the legend of the
+6:58 playbook.
+7:01 Each phase has its own position on the
+7:03 legend.
+7:06 In this case, you can see that on the
+7:07 optical upgrade side, pre-maintenance is
+7:10 20,
+7:11 post-maintenance is 60. On the router
+7:13 upgrade side, traffic remove is 128 or
+7:16 starts at 128.
+7:19 When we add a new workflow, it gets its
+7:22 own position on this table.
+7:27 In this case, we can see that optical
+7:28 upgrades are 10 through 70 and router
+7:31 upgrades are 110 through 170.
+7:34 Um
+7:36 as an aside, uh last week after I had
+7:39 already submitted this deck and I can no
+7:40 longer make any changes, I went through
+7:43 and I I converted our SROS and our EX
+7:45 upgrade playbooks to AWX finally and I
+7:49 put this system into place and there is
+7:51 uh yet a third section now. So it is
+7:54 very mutable and very easy to to use. Uh
+7:57 so uh one of the things that I think is
+8:00 really important is that every playbook
+8:02 uses this table as an authoritative
+8:04 source uh
+8:07 uh or to reference.
+8:10 I'm not going to walk every row, but I
+8:11 do want to talk about why the upgrades
+8:13 row has multiple positions on the table.
+8:18 Some phases are easily repeated. They
+8:20 don't cost a lot. If you're doing um
+8:22 pre-maintenance checks like on the other
+8:24 uh slide, the pre-maintenance snaps,
+8:26 that's just going to cost you a few
+8:27 minutes.
+8:28 Uh marking the circuits, taking the
+8:30 traffic off the uh um off the router,
+8:33 that's item potent. Again, it doesn't
+8:35 take any time at all. It just costs you
+8:36 a little bit of a few a couple minutes
+8:37 there. Uh but
+8:41 phases like the upgrade phase are full
+8:43 of steps that are destructive, that
+8:47 we're going to eat eat up time.
+8:49 Repeating them is just, you know, you're
+8:51 just going to end up spending all this
+8:53 time and and and wasting your window.
+8:55 Steps like the install step, that's that
+8:57 includes a reboot. I don't want to
+8:59 repeat that two or three times, you
+9:01 know. Um same thing with the uh firmware
+9:04 reboot at the end.
+9:05 These types of things um in this case,
+9:09 we're going to checkpoint these phases
+9:13 or these steps within the main phase as
+9:16 subphases.
+9:17 And um
+9:23 so we're going to uh checkpoint more
+9:25 granularly where we uh we don't want to
+9:27 uh uh we want to save time. We don't
+9:28 want to eat up time by repeating steps.
+9:31 All right.
+9:33 Everything here rests on the design
+9:35 goal. Tasks are atomic. Playbooks
+9:40 are as item potent as you can make them.
+9:42 A checkpoint needs to basically say that
+9:45 this phase has been fully completed.
+9:51 When item potency isn't possible, we're
+9:52 going to checkpoint more granularly uh
+9:55 in the cases here at the bottom again,
+9:57 the install reboot FPD, um those
+10:00 subphases, we're going to we're going to
+10:01 checkpoint those granularly and then
+10:02 we're going to also include in some
+10:04 cases pre-flight checks.
+10:06 I'm going to get into pre-flight checks
+10:07 here in a few minutes though.
+10:11 This right here.
+10:13 That's the whole system. That's it.
+10:18 Same comparison in every block.
+10:21 Only the name change Only the phase name
+10:23 changes.
+10:25 There's no resume engine. There's no
+10:26 state machine. There's no restart mode.
+10:31 Name from the table on the left, number
+10:33 from the table on the right.
+10:35 It's one line of YAML
+10:38 readable in 5 seconds.
+10:49 So, we're going to walk through a um
+10:51 example really quick.
+10:54 Let's say the uh checkpoint is mark
+10:56 circuits 30, so the pointer is going to
+10:58 be pointed at install 40.
+11:02 So, is 10 greater than or equal to 40?
+11:05 No. We're going to skip that. Pre-flight
+11:08 or pre-maintenance at 20. Nope, we're
+11:10 going to skip it. Mark circuits at 30.
+11:12 No, skip. Upgrade 40. Yep, yep, yep.
+11:15 We're going to run this one.
+11:18 Software install 41, or I'm sorry,
+11:19 software stage 41, install 43, reload
+11:22 weight 44. Yes, we're going to run all
+11:25 of those.
+11:27 Any phase equal to or greater than the
+11:29 pointer gets ran again as if it's a
+11:32 fresh run.
+11:37 We could write a chain of conditions. If
+11:40 this, then that. But that's going to get
+11:42 messy. That's going to get complicated.
+11:44 And the first time you go to to make any
+11:46 changes to that playbook, that is going
+11:48 to fall apart and break instantly.
+11:52 We still have started tasks, what we
+11:53 talked about earlier, why that's not a
+11:55 great idea.
+11:56 Why would I ever ask my user to go to a
+11:59 completely different system to restart
+12:02 the job they started on the system that
+12:05 they're on?
+12:09 With this solution, we have a stable
+12:13 We have a stable system that is edit
+12:15 proof, order independent, and visible in
+12:18 every block. The operator can look at a
+12:21 checkpoint or can look at an ansible uh
+12:23 playbook and see where they're at uh by
+12:26 just looking at the checkpoint itself.
+12:28 So,
+12:30 that's the static model.
+12:32 Let's look at what happens at runtime.
+12:36 The pointer comes from one of three
+12:38 places.
+12:39 On a fresh run, no checkpoint file
+12:41 exists. We start at the beginning.
+12:44 Pretty easy.
+12:46 When we resume using auto, we're going
+12:49 to continue after what finished. So,
+12:51 we're going to see what that checkpoint
+12:52 is. The pointer is going to move to the
+12:54 next uncompleted phase in the chain.
+12:58 If necessary, the operator has the
+13:01 option to pick whatever phase they want
+13:03 to start at.
+13:04 Let's say for example, we're hitting
+13:07 some weird bug in in the new version of
+13:09 the OS and uh no matter what we do,
+13:12 we're always going to fail at that
+13:14 particular step, that particular phase,
+13:15 that particular task.
+13:17 The operator has the ability to go,
+13:19 okay, I know that I can jump ahead one.
+13:22 I'm going to go back in there. I'm going
+13:23 to pick the next one. I'm going to get
+13:24 past this thing I can't break out of.
+13:28 Our maintenance windows are 2:00 a.m. to
+13:29 5:00 a.m. local time of wherever that
+13:31 router happens to be. So, we don't want
+13:34 to undo everything we just did because
+13:36 of some bug that we can figure out and
+13:37 fix later. So, we're going to skip ahead
+13:39 that one phase and we're going to go
+13:41 ahead and get this finished. So, we have
+13:42 the ability to manually override.
+13:45 And also, this gives me the ability in
+13:46 the testing to skip half the playbook
+13:49 because I don't want to sit through it
+13:50 all for the billionth time uh when I
+13:53 want to test a task in the middle of the
+13:55 playbook.
+13:58 So, a checkpoint is written after a
+14:00 phase succeeds, never before.
+14:03 From the example here, we can see the
+14:04 playbook fails on the uh um right hand
+14:08 side.
+14:09 The
+14:11 checkpoint is written not at the point
+14:13 of failure, but before that. So,
+14:14 whenever you restart or so it's the uh
+14:17 checkpoint's still going to point to the
+14:19 failed phase minus one. When you
+14:21 relaunch it, the resume is going to
+14:23 re-enter to the phase that failed.
+14:28 If it were written before a crash,
+14:31 we would just skip right ahead and not
+14:34 finish the the task that skipped and who
+14:37 knows what happens depending on where
+14:39 you're at in the uh upgrade process. Uh
+14:41 you know, you're going to miss something
+14:42 and everything's going to fall apart.
+14:45 So, simply we record what's what
+14:48 finished, not what started.
+14:52 In many, many cases though, um something
+14:54 I've found is or we have found as
+14:56 operators, I think a lot of you can
+14:58 agree with this.
+14:59 Retry just often succeeds a lot of
+15:01 times. It's just some transient state in
+15:03 the router that we can't explain and by
+15:04 the time we restart it again or by the
+15:06 time we look at it, it's like everything
+15:09 looks like it's supposed to look. So
+15:11 restarting a lot of times just just uh
+15:14 you know, succeeds with no problem.
+15:18 So, a checkpoint is not just a way to
+15:20 record the completed phases.
+15:22 When a playbook runs, it collects a
+15:24 bunch of data in many cases and it's
+15:26 holding it sitting there in memory. And
+15:28 whenever that playbook fails and
+15:29 crashes, that information's completely
+15:32 gone.
+15:33 So instead of having to rerun all this
+15:34 other stuff or make it up or figure out
+15:36 what it's supposed to be, we write that
+15:38 information to the checkpoint file
+15:41 during the run of the playbook so that
+15:43 whenever we restart again, the
+15:45 checkpoint file is not just pulling up
+15:46 the phase that it needs to be at or that
+15:49 completed.
+15:50 It's pulling up all this information
+15:52 that it needs to finish later phases. Um
+15:55 just a few of the ones that we collect,
+15:57 software version, um protocol baselines
+16:00 like all my ISIS adjacencies, RSVP
+16:03 sessions, LDP neighbor counts, I can
+16:04 compare those numbers to what comes up
+16:07 after the upgrade's done before I put
+16:09 track customer traffic back on it.
+16:11 And uh I like to put the service now
+16:12 ticket information in there. Um I look
+16:15 up all that information at the beginning
+16:17 of the playbook run. I don't to have to
+16:19 look it up a second or third or fourth
+16:21 time later on down the line, so I have
+16:22 it all sitting there. It gets back in
+16:23 memory again if everything fails, and
+16:25 then I can immediately just start doing
+16:27 the things I need to do.
+16:32 The pointer is not frozen at startup. It
+16:34 gets moved uh ahead or jumped ahead in a
+16:37 couple of instances.
+16:39 So
+16:41 in this case, resume lands at 40 or
+16:43 install step 43.
+16:45 This is where the pre-flight check comes
+16:47 in that I was talking about earlier. Um
+16:49 so when you're doing an installation and
+16:52 it fails during that phase, the router,
+16:54 in most cases, at least that I've
+16:56 noticed, never stops. It just keeps
+16:58 going. Ansible goes, hey, you need to
+17:00 install this and go reboot yourself. And
+17:03 the router's like, cool, get it done.
+17:04 And Ansible's just sitting there waiting
+17:06 for a response from the router. If it
+17:07 happens to crash in the middle of that,
+17:08 the router's not going to stop unless
+17:11 power goes out or it dies in some other
+17:13 way, physically.
+17:15 Um but what we need to do is when we
+17:17 restart the playbook, we want to
+17:18 determine what state that router's in. I
+17:21 don't necessarily want the playbook to
+17:22 go tell the router to do a reinstall or
+17:24 to install and reboot again when it's in
+17:26 the middle of installing and rebooting
+17:28 in the first place.
+17:29 So we'll look at what state it's in, if
+17:31 possible. If it doesn't respond, we tend
+17:34 to presume that it's in the middle of
+17:35 the reboot. And we will just go ahead
+17:37 and move that pointer ahead to 44, the
+17:39 reload wait, and just mark 43 as done.
+17:44 And at this point, we'll wait for the
+17:45 router to catch up to the playbook.
+17:50 In the second situation, there's going
+17:51 to be times where
+17:54 for whatever reason, we get behind on
+17:56 our software versions and we decide that
+17:58 we need to go ahead and do multiple
+18:00 upgrades at one time to get where we
+18:01 need to be.
+18:02 Um this is not experience or anything,
+18:04 just just a just in case is what I did
+18:07 this for, okay? So so if you need to go
+18:09 from version one, version two, version
+18:11 three,
+18:13 in this case, when we get to the end of
+18:15 the subphase for the upgrade for um
+18:19 version one, we get to finishing the
+18:21 firmware updates, we'll reset the
+18:23 pointer back to the software stage into
+18:25 41 so that version two can run through
+18:27 the same set of subphases.
+18:30 This doesn't mean rewinding and going
+18:32 back in time.
+18:33 We're just re we're just starting the
+18:35 next iteration of the for loop. And
+18:38 version three will do the same thing.
+18:39 It'll loop back through again.
+18:43 And if that's not clear enough, I want
+18:45 to go ahead and toot my own horn and
+18:46 say, yes, I've written very, very
+18:49 complicated for loops inside of Ansible
+18:51 and Python is much easier.
+18:59 So earlier versions of this system
+19:01 didn't have pre-flight checks. The
+19:05 um
+19:07 the anecdote about not wanting to tell
+19:10 the router to go install and reboot on
+19:12 top of an install and reboot was not
+19:14 just witty banter.
+19:17 It actually tried to do that at one
+19:18 point and
+19:20 being me and me, I learned the hard way
+19:22 that, hey, we don't want to do that. It
+19:23 doesn't work very well at all. All
+19:25 right.
+19:35 So that's how it moves. So let's talk
+19:37 about why you can trust it.
+19:43 Okay.
+19:44 So we have a couple of guardrails for
+19:46 this system. One, ticket match. At the
+19:49 very beginning, the technician, before
+19:51 we even start, says, this is the ticket
+19:52 number, this is the router.
+19:54 We want to upgrade. What we do is we go
+19:56 into ServiceNow and we make sure that
+19:58 that router is associated to that ticket
+20:00 in the CI field and for whatever reason,
+20:03 sitting up here in front of you, I can't
+20:04 remember what the hell CI stands for.
+20:06 Um
+20:08 but the idea there is that that's the
+20:10 ticket that's on the schedule. That's
+20:11 the ticket where the customers have been
+20:12 notified. That's the ticket where we
+20:14 said we're going to upgrade this router.
+20:15 If they do not match, we do not move
+20:18 forward.
+20:19 Period, hard stop.
+20:22 Still checkpoint. If the playbook loads
+20:25 up, pulls up the checkpoint and says,
+20:27 oh, this is already being completed, we
+20:29 will end up rejecting it. Now, this
+20:31 should never ever happen because at the
+20:33 very end, all the logs, the checkpoint
+20:36 file, everything gets zipped up and
+20:37 stuck onto the ticket in ServiceNow and
+20:39 then deleted off the controller. So it
+20:40 should never be there in the first
+20:42 place. But if it happens to be there for
+20:43 any reason, we will just reject it
+20:46 whenever the work that we are expecting
+20:47 to do has been completed. Again, we have
+20:50 saved the software version inside of the
+20:52 checkpoint file, so we can look and say,
+20:54 oh, nope, it's already on there. We
+20:56 don't have to do anything.
+21:00 Third in multi-step upgrades, we have a
+21:03 loop termination where we uh keep track
+21:06 of the versions that are already
+21:07 installed. So if the playbook were to
+21:09 fail in version two in the middle of the
+21:11 install phase, whenever the checkpoint
+21:13 file gets loaded up again, it loads up
+21:15 all those variables and it says, oh hey,
+21:17 I've installed version one already, so
+21:20 we must be installing version two. Oh,
+21:22 this is the checkpoint here, so the
+21:24 pointer is going to be here in the
+21:25 middle of this upgrade for version two.
+21:28 So
+21:31 a couple of bugs we caught in testing.
+21:33 Um
+21:35 the first one ended up being an infinite
+21:38 loop termination check. Uh oh, loop
+21:41 termination check on completed versions.
+21:43 So uh a re a resume had re-attempted a
+21:47 version that was already done. Uh this
+21:49 one was fun. I kicked off an upgrade one
+21:51 morning, uh a test in AWX,
+21:55 and I didn't want to watch it again for
+21:57 the thousandth time. And so I was doing
+21:59 a bunch of other things that morning. I
+22:01 worked a couple of issues. I did a few
+22:04 meetings. I went and had a fantastic
+22:06 lunch. I come back in the afternoon, I
+22:08 do some more things. I went, oh yeah,
+22:09 yeah, yeah, I started an upgrade this
+22:10 morning. What the hell happened there? I
+22:12 flip over to the AWX tab and guess what?
+22:16 That sucker's still running after 6
+22:17 hours. It's just looping through because
+22:19 there's no like nothing stopping it. I
+22:22 was like, oh, okay, well, that was a
+22:24 failed test. So so we put this uh check
+22:28 into place so that we can, you know,
+22:30 break that kind of thing. And then uh we
+22:32 had a same version that was added to the
+22:34 completed versions a couple of times and
+22:36 that broke the whole uh you know, is it
+22:38 done check that that happens on multiple
+22:40 versions and it just wouldn't go
+22:42 forward. So, luckily we caught all of
+22:44 this in testing, so we never made it to
+22:46 production. We didn't have to worry
+22:47 about that kind of thing. I didn't get
+22:49 woken up at 3:00 in the morning. Um so,
+22:52 all of this complexity is invisible to
+22:53 the operator.
+22:55 But here's what they actually see.
+22:58 So, whenever we start a phase, we will
+23:01 print a banner to the AWX output, phase
+23:05 name and phase number.
+23:09 Really easy. They want to know where
+23:10 they're at.
+23:12 Well, my slides tell me I should tell
+23:14 you that they scroll up, but I think if
+23:16 any of us have used AWX, scrolling up
+23:19 50 screens is probably more accurate.
+23:21 So, the idea there scrolling up is
+23:24 really what they're supposed to be able
+23:25 to do to to find out where they're at.
+23:28 At the end, we will print a message
+23:31 saying that we have saved a checkpoint.
+23:33 We will put the checkpoint name again,
+23:35 the checkpoint number or the phase, it's
+23:38 the phase name and the phase number. And
+23:40 a little message there about how we're
+23:41 going to resume. Uh in this case, most
+23:44 of the time just resuming with auto is
+23:46 all they need to do.
+23:47 Uh but if they need to do a manual rerun
+23:49 again, the information's printed for
+23:51 them.
+23:54 Simply put though, relaunch is read the
+23:58 last checkpoint, resume with auto.
+24:00 So, whenever the check the operator
+24:04 is looking at AWX, they get this survey
+24:06 when they start the job. Give it the
+24:08 router hostname, give it the ticket
+24:10 number.
+24:11 Where do you want to start from? Again,
+24:13 auto is pretty much where they want to
+24:16 start from. Have a drop down with the
+24:17 rest of the phases listed.
+24:22 Since we're at AutoCon, I decided
+24:25 why don't we see where this fits in the
+24:27 NaF framework?
+24:29 This slide
+24:31 terrifies me more than any other slide
+24:33 in this whole deck
+24:35 because the next presenter is going to
+24:37 be talking about the NaF framework.
+24:40 And I'm not 100% sure any of this is
+24:42 correct.
+24:44 Now, I have an out here, and thankfully,
+24:48 my out happens to be in the room right
+24:50 now.
+24:52 I asked
+24:54 our esteemed NaF daddy, Mr. Grundman
+24:56 right here, does this look good to you?
+24:59 Within 30 seconds, check. Thumbs up.
+25:01 Yeah, it looks great. Okay, cool. So, if
+25:04 it's wrong
+25:06 Uh so, most of my
+25:09 [laughter]
+25:11 most of my uh presentation here falls
+25:13 within the orchestrator, all the phases,
+25:15 the gates, the checkpoints, the resume.
+25:18 Um in the executor side, we have Ansible
+25:21 itself, but also the atomic
+25:24 idempotent tasks. Uh the pre-flight
+25:28 device checks and the pre-maintenance,
+25:31 post-maintenance, it all kind of falls
+25:32 under the collector. Uh the part where
+25:35 we're looking at the baselines versus
+25:36 the post upgrade stats that we talked
+25:38 about earlier uh falls under
+25:40 observability.
+25:41 Um for our presentation layer, we have
+25:43 the AWX survey, all the banners that pop
+25:45 up, all the output that pops up, and uh
+25:48 everything that posts to service now
+25:49 like the work note saying this is done
+25:51 or all the diffs at the end.
+25:53 And then for um intent, our intent is
+25:56 our target version and the portion of
+25:58 the ticket that says this is the router
+25:59 we're going to upgrade. So
+26:03 [snorts]
+26:04 So, let's go all the way back to where
+26:06 we started.
+26:08 Restart from scratch becomes restart
+26:10 from auto. Okay, great. Finish manually
+26:14 by the CLI becomes one copy and paste to
+26:16 a survey.
+26:17 And AWX is logging everything. So, we
+26:20 have that audit trail that we were going
+26:22 to lose. Cancel the change becomes fix
+26:25 the issue, relaunch.
+26:27 The window is preserved.
+26:31 So, a few key takeaways before I get
+26:33 done. Problem, it's basically just a
+26:37 failed upgrade that leaves an an unknown
+26:38 state, simply put. Solution, we're going
+26:41 to checkpoint every phase and we're
+26:44 going to re-zoom on relaunch.
+26:47 Our design is one table, one comparison.
+26:50 At runtime, we're going to save after,
+26:52 never before.
+26:54 And in production, recovery is one
+26:57 survey choice.
+27:00 Now, if you want to see this for
+27:01 yourself, hit this QR code. It will go
+27:04 to a GitHub repo. It has all the code
+27:06 that I've been talking about. Uh I do
+27:09 not have all the router upgrade uh steps
+27:11 in there, so sorry, you're not going to
+27:12 get a free router upgrade playbook out
+27:14 of this.
+27:15 But it will guide you, if you follow the
+27:16 README, it will guide you through a
+27:18 playbook that runs, that will fail, that
+27:21 will restart, and you can see how the
+27:22 checkpoint works. Uh and then you can
+27:24 run it all the way through and without
+27:26 no failures.
+27:27 Also, you get to see all the code and
+27:28 how it's exactly laid out inside of my
+27:30 own upgrade playbooks. Um so, you know,
+27:34 if you want to take a look and you're
+27:35 interested in this, please do. I want to
+27:37 thank you for your time and it looks
+27:39 like I have about 6 minutes for
+27:41 questions, if there are any, please.
+27:43 >> Uh so it sounds like you're just loading
+27:45 facts at the beginning of the playbook.
+27:47 How are you naming your checkpoint
+27:49 files? And how's that dealing Is you
+27:51 just naming it after the device name?
+27:53 Cuz what happens when you're dealing
+27:55 with multiple devices that you're
+27:56 running at the same time?
+27:57 >> So, no matter the playbook, no matter
+27:59 the device, no matter the ticket number,
+28:01 the playbook or the checkpoint file is
+28:02 always named checkpoint.yaml.
+28:05 Now, they all happen to reside on the
+28:06 Ansible controller inside of a folder
+28:08 that is named after the ticket number
+28:10 underscore router num name. Oh, I'm
+28:12 sorry, it's named after the ticket
+28:13 number.
+28:14 I name I name all the ticket numbers.
+28:16 So, whenever it reloads, you give the
+28:17 ticket the router, it loads the uh the
+28:20 log folder. It looks for a log folder
+28:22 named after the ticket number and then
+28:24 it will find it and go, oh hey, I got
+28:25 this.
+28:26 Look for a checkpoint file. Oh hey, I
+28:27 got this. And kind of go from there. So,
+28:30 and all the logs are essentially the
+28:32 router name underscore diff or log or
+28:36 whatever. So Oh, Claudia's got the mic.
+28:39 I told you, I screwed up that net
+28:41 framework.
+28:41 >> No, no, it has nothing to do with the
+28:42 framework, although I'm ecstatic that
+28:44 you included it. Thank you. I'm just
+28:46 curious if this is very well thought
+28:49 out. Did you use or did you evaluate any
+28:52 other like orchestration tools that are,
+28:55 you know, kind of focused on durable
+28:57 kinds of workflows like this?
+29:00 Um and if so, did you see failings in
+29:02 them or you knew exactly how you were
+29:04 going to do it and that's that's what
+29:06 you did?
+29:07 >> Um so I'm using AWX for pretty much one
+29:12 reason. Uh I want to prove out
+29:14 orchestration as a whole. AWX is free.
+29:18 So that kind of does it. Um I really
+29:20 don't personally want an orchestrator
+29:22 dedicated to just Ansible.
+29:24 Um although I think a lot of people uh
+29:26 have mentioned that I tend to be the
+29:27 Ansible guy because that's all I present
+29:29 on. I actually work on Python a lot more
+29:33 than I do Ansible, especially currently.
+29:36 And I have a repo with 100,000 lines of
+29:38 Python written in it. So um I do want an
+29:41 orchestrator that does everything. And
+29:43 in this particular case, uh right now
+29:45 I'm on AWX and um I just needed a
+29:49 solution for that. So
+29:50 >> Hey, did you uh consider using like set
+29:53 stats and artifacts as an alternative to
+29:55 writing a local file?
+29:57 >> I did not. Um but
+30:01 one thing I like about this in the end,
+30:03 and I don't know if those are going to
+30:05 address it either, but I
+30:07 I was trying to just not do the
+30:08 conditional thing, the loop or figuring
+30:10 it all out because I knew that was going
+30:11 to get really messy. I've already can
+30:12 look at the playbook and tell you that
+30:14 it's impossible to maintain. And the
+30:17 ideally, I need other people around me
+30:19 who are going to be able to maintain it.
+30:21 But one thing I like about this, and I
+30:23 didn't really think about it at first,
+30:24 but it really kind of once I saw the
+30:26 table, it became really obvious the way
+30:28 the table's listed and the fact that I'm
+30:30 just referencing phase names.
+30:32 I can change the numbers of the phases
+30:33 anytime I want. I can put things in the
+30:36 middle. I can do whatever and it will
+30:38 always work as long as there's space,
+30:42 you know. I've got upgrades going uh for
+30:45 what 43 48 or something like that. And
+30:48 if I need to add three more steps in
+30:50 there, I can go just renumber everything
+30:52 underneath it and push it down some and
+30:53 make some space and it will work just
+30:55 fine. So um those are things I will take
+30:58 into I will go look at those and see. Uh
+31:00 I'm not the best with Ansible, no matter
+31:01 how much I was in on it. But uh um this
+31:05 solution uh something I was thinking
+31:07 about and it seemed to work out. So
+31:09 >> So thank you so much for the talk. You
+31:11 seem like a very intelligent and
+31:12 well-rounded fellow doing serious
+31:14 network automation in a highly, you
+31:16 know, contentious and difficult
+31:18 environment. Unlike some of our
+31:20 presenters or clients don't really do
+31:22 your scale of operation.
+31:25 So that brings us to the most important
+31:26 question. Why did I not notice any AI
+31:29 slop in your work? And why is everything
+31:31 you do so well rounded? And how do you
+31:33 feel about AI and how will it enhance
+31:35 your workflow?
+31:37 You have 30 seconds.
+31:38 >> Personal choice. I've been presenting
+31:39 for about two years this week.
+31:42 Um here at AutoCon 6 uh is the two-year
+31:46 anniversary of my first presentation,
+31:48 two years ago at AutoCon 2.
+31:50 Uh also happens to be the two-year
+31:51 anniversary of my beard. So um I decided
+31:56 a long time ago I'm not going to sit up
+31:57 here and talk about AI too much, uh at
+31:59 least not while I'm learning how to
+32:00 present.
+32:01 Uh it's a personal choice. There's a lot
+32:02 of that going around. They don't really
+32:04 my don't really need my take on it. To
+32:06 be fair, I code with AI. That's just
+32:09 kind of the way it is. Uh I thought of
+32:10 this uh and I used um AI to help me
+32:14 figure out the logistics of it and work
+32:16 out the details and we had a nice little
+32:19 conversation back and forth and figured
+32:21 out how this is going to really work in
+32:22 the end.
+32:23 Um I kind of had a good idea that it was
+32:25 going to work out pretty well, but
+32:28 there's a few details that of course I
+32:30 forgot, which is usual. But um yeah, I
+32:33 my last presentation in Munich at
+32:35 AutoCon 5 was nothing but AI generated
+32:38 slides and pictures and it was terrible
+32:40 and I feel really bad and ashamed for
+32:42 it. So I'm trying to
+32:45 not feel that way anymore.

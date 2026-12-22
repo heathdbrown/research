@@ -1,0 +1,821 @@
+0:03 [music]
+0:05 Hi everyone. Uh I'm Sean Mahoney. I'm a
+0:07 Solutions Architect at US Signal. Um
+0:10 love AutoCon. This is my fourth one, and
+0:12 I'm really excited to share my story
+0:13 with you today. Um how many of you have
+0:17 had a uh a task at work that was very,
+0:19 very tedious and you thought, wouldn't
+0:22 it be cool if there's a better way to do
+0:23 this, right?
+0:24 Yeah. So, I'm going to try to tell my
+0:27 story about how I had that tedious
+0:29 moment and that spark of curiosity that
+0:32 led me to that question, wouldn't it be
+0:33 cool if? We're trying to compress this
+0:35 seven years into 30 minutes.
+0:37 Uh we're going to talk about how uh I I
+0:41 self-taught myself Python. Uh we're
+0:43 going to talk about chatbots. We're
+0:44 going to talk about automated workflows,
+0:46 Vibe coding, and um agentic software
+0:49 delivery.
+0:52 So, what was uh what was my first quest?
+0:54 What was this tedious grind? I was
+0:57 tasked with hunting rogue hubs and
+1:00 switches across a really large
+1:02 enterprise network.
+1:03 About a thousand switch stacks. Um
+1:07 obviously, the easy button would be just
+1:08 to turn on port security and wait for
+1:10 the tickets to roll in, right? Found
+1:11 them all. But I was told I could not be
+1:13 disruptive. And as a mid-level network
+1:16 admin, um how do how do I do this? Well,
+1:20 I sit at my terminal, SSH into a switch,
+1:25 run show MAC address table, copy the
+1:27 results down into a spreadsheet, use
+1:29 some Excel magic, and find the ports
+1:32 that have more than one MAC address on
+1:34 them when they should only have one.
+1:39 This is this is not a sustainable way to
+1:42 uh to do this task, right? Like this
+1:44 this has got burnout written all over
+1:46 it. Wouldn't it be cool if there's a
+1:48 better way?
+1:51 Around this time, um
+1:54 I I heard Python's used for for
+1:56 automation for a lot of things, so I I
+1:59 spend time on Google. How do I use
+2:01 Python to do this network automation?
+2:07 Well, I found my first power up,
+2:09 Netmiko. Shout out to Kirk who's here.
+2:12 Um this was my hello world for network
+2:14 automation was Netmiko. Uh this this is
+2:17 what allowed me to act as a CLI network
+2:20 engineer, but do it programmatically,
+2:23 right, using Python.
+2:27 So wouldn't it be cool if I could use
+2:28 Python to find these rogue devices with
+2:30 Netmiko and at at the time my favorite
+2:33 website Regex 101. Um I could do this. I
+2:37 could I could write a script that would
+2:40 log into a device, do the show MAC
+2:42 address, pipe through include whatever
+2:45 VLAN I'm searching for, um and then use
+2:47 some regex to find those ports and get
+2:50 my answer.
+2:51 Great. But I still have a thousand
+2:53 devices, right? So wouldn't it cool be
+2:56 cool if I could run this across multiple
+2:58 devices? With more time on YouTube, uh
+3:01 Stack Overflow is another website that I
+3:03 spent a lot of time on during this time.
+3:05 I learned about for loops, lists,
+3:06 dictionaries.
+3:09 Great. Now I can run one command to run
+3:11 across the entire enterprise.
+3:19 But wouldn't it be cool if I could just
+3:20 stop copying and pasting in the Notepad?
+3:23 So going back, going back to YouTube,
+3:25 figuring out how do we do this? I
+3:27 learned about file IO, CSV modules.
+3:29 And now I can reference a spreadsheet of
+3:33 of IP addresses for the devices, run the
+3:35 script and then get a CSV back of the
+3:38 the ports and devices that need to be
+3:39 manually checked.
+3:41 Great.
+3:45 But I still got to get in front of the
+3:47 computer. So wouldn't it cool if I could
+3:49 just schedule this and have it run and
+3:51 then just email me uh email me the
+3:54 results. Email me what I need to know.
+3:56 What ports do I need to be checked?
+3:59 Well, worrying about cron jobs and the
+4:02 SNMP library allowed me to do that. So I
+4:06 went from a task that was going to take
+4:08 several engineers hours and and just not
+4:11 a sustainable way to do something to now
+4:13 a
+4:15 hourly scheduled task that just sends
+4:17 the network team alerts when a new hub
+4:19 or switch is plugged in and something
+4:22 doesn't look like the way it's supposed
+4:23 to. This was this was my like aha moment
+4:26 in network automation. Like this made
+4:30 made my job fun. It reinvigorated me. It
+4:32 got me excited to be a network engineer.
+4:38 So here we are, fall of 2019.
+4:41 I now work I now know some Python. I now
+4:44 have an understanding of how to automate
+4:45 tasks using cron jobs.
+4:48 Um what's next?
+4:51 Spring of 2020.
+4:54 Everybody knows what was going on during
+4:55 the spring of 2020. Everybody went home
+4:58 to work. Uh don't make any network
+5:00 changes. Don't touch anything.
+5:01 Everything's working aside from rapidly
+5:05 bolstering our remote access
+5:07 capabilities, right? VPNs. Get everybody
+5:09 to work from home, but then nothing
+5:11 else. Just extend all our equipment.
+5:13 Don't refresh. Uh use some of that
+5:15 budget money for training.
+5:18 So now that I'm excited about network
+5:20 automation, what training class am I
+5:22 going to take?
+5:24 Well, of course, I'm going to take an
+5:26 automation class. So I signed up for a
+5:27 Cisco network automation class. Um and
+5:29 it was a like a week-long boot camp
+5:31 thing. Uh the first day we
+5:34 felt like we spent 6 hours on an agenda.
+5:38 And then you go through all the the the
+5:40 vocabulary words. What is automation?
+5:42 What are we what are we learning? It
+5:44 wasn't very memorable. Uh the second day
+5:46 we started talking about APIs, learning
+5:48 about Postman.
+5:49 And for them to teach APIs, they use
+5:52 this example of a Webex chatbot. And it
+5:56 was only like maybe a half an hour of
+5:58 that that day in training.
+5:59 But my ADHD brain was like, this is the
+6:01 side quest. I'm I'm done. I I dove right
+6:05 into this chatbot. This is this is
+6:07 really cool. I didn't even go to the
+6:10 rest of the training. That's this is all
+6:11 I wanted to do.
+6:13 So my immediate thought was, wouldn't it
+6:16 be cool if this chatbot could actually
+6:18 run my Python scripts?
+6:22 Well, after a lot of time on Google, I
+6:25 learned that in Java, you can you can
+6:27 call a child process or sub process to
+6:29 actually call that Python script. I
+6:31 could now ask my Webex chatbot to check
+6:34 why something reloaded and then have a
+6:37 Python script where it runs in, does the
+6:38 show verb, uses regex to pull out that
+6:41 that reload reason.
+6:44 And now in Webex, in a uh a group
+6:47 setting with my team, we can check and
+6:50 see that everybody else saw why that
+6:52 device rebooted.
+6:54 Very cool. This was exciting stuff.
+6:59 But I still wasn't a very good
+7:00 programmer.
+7:02 So wouldn't it be cool if my bot
+7:05 wouldn't just ghost people when they
+7:07 asked for a question?
+7:11 I used try and accept blocks with
+7:12 Netmiko when we couldn't connect to a
+7:14 device, and that was about it. I didn't
+7:15 really fully understand them, but when I
+7:18 started using APIs with Python, it it
+7:20 was a must. You had to If something
+7:23 didn't respond, you had to at least
+7:25 continue the script. So I got better
+7:27 using try except finally, and now my bot
+7:29 wouldn't ghost people.
+7:33 Speaking of APIs,
+7:35 um I started to realize a lot of the uh
+7:39 the management software that we had all
+7:41 had APIs. All this the painful click ops
+7:43 that we had to go through.
+7:45 Um there's an API endpoint to grab that
+7:47 information that you needed. So wouldn't
+7:50 it be cool if the chatbot could just
+7:51 call these APIs and then I didn't have
+7:53 to log into a device, click here, click
+7:55 there, go to this menu. Wait, was it
+7:57 that menu? I don't know. I just want the
+8:00 information.
+8:02 Well, with the request library in
+8:03 Python, now my bot could do things. So
+8:06 in this example, uh NetBrain, one of our
+8:08 sponsors, uh we had their product. Um
+8:11 they had a one IP table, right? It was
+8:14 an aggregator of all the MAC address,
+8:15 cam tables, ARP tables, and I could ask
+8:19 my chatbot, where is this IP address?
+8:21 And it would tell me the switch that
+8:23 it's plugged into. So when I'm in a
+8:25 closet, I can pull out my phone and find
+8:27 that port without having to pull out my
+8:29 laptop.
+8:31 Very cool.
+8:33 [snorts]
+8:34 And I started getting really excited
+8:36 about my my coding, and I want to share
+8:38 it share it with my team. But there was
+8:40 one glaring thing that was right in
+8:42 front of me. Um I had all my passwords
+8:45 right there in my Python scripts.
+8:47 Like I can't really share my code with
+8:50 my team and then have them see this
+8:51 because they're like, this is insecure.
+8:55 So I learned about .env and
+8:56 environmental variables. Stop putting my
+8:58 passwords and my credentials in my code
+9:01 and learn how to do it properly.
+9:06 Around this time, I started to learn
+9:08 about a couple new power-ups.
+9:12 Wouldn't it be cool if I didn't have to
+9:13 write regex for every single command?
+9:16 Regex 101 and I had a a love hate
+9:18 relationship, right? Like every time I
+9:21 would copy the output into into the the
+9:23 website and try to manually build that
+9:26 filter to get what I need.
+9:28 But I went to AutoCon 0 this year and I
+9:31 had some conversations
+9:33 and I learned about Nmap. I learned
+9:35 about NTC templates
+9:37 and I broke out a regex prism.
+9:39 Structured data. That's what this
+9:41 community gave me. I I didn't know how
+9:43 to Google that. I had to actually talk
+9:45 to somebody and find out that
+9:46 information. And this really accelerated
+9:49 what I could do.
+9:51 [snorts]
+9:52 Um
+9:54 I also still, at this time, realized I'm
+9:57 not a very good Java programmer and the
+9:59 chatbot was still written in Node.js.
+10:02 And I really really didn't like that.
+10:05 So wouldn't it be cool
+10:08 if I could ditch Node.js?
+10:11 Well, I found out about this package
+10:13 called Flask, webhooks, routing, and
+10:16 realized that the whole chatbot was just
+10:18 waiting and listening for a webhook from
+10:20 the the Webex API.
+10:22 And now I could rebuild this chatbot
+10:24 into Flask. And this was very exciting
+10:26 because now I just had my one Python
+10:29 file to rule them all.
+10:32 But was that the best way?
+10:36 It's My My chatbot Python script was was
+10:39 pretty big. Um and every time I wanted
+10:42 to add a new feature, there's a lot of
+10:44 control F, squinting, scrolling. There's
+10:46 got to be a better way.
+10:49 So I go back on to YouTube and learn
+10:52 about imports and proper file structure.
+10:55 And it was kind of a breath of fresh air
+10:58 to be able to refactor all my scripts
+11:00 and all my code into this module format.
+11:03 It made things so much easier to add and
+11:04 reference.
+11:08 So things were starting to get a bit
+11:10 more manageable.
+11:11 But but really, were they?
+11:14 My current architecture was a mess.
+11:17 So I had the Flask chatbot. I had all my
+11:21 um uh API uh SDKs that I I wrote.
+11:25 And I I started trying to build like an
+11:27 HTML front end so people could actually
+11:29 call these APIs without having to use
+11:31 the chatbot. Uh I I I did not I was not
+11:34 good at coding in HTML, and I just
+11:37 thought there's got to be a better way.
+11:40 Would it be cool if there's a better way
+11:42 to do this?
+11:45 I need to let other people use my tools,
+11:48 but I can't code in HTML, and Flask just
+11:51 wasn't the answer.
+11:53 Fast API made this super easy.
+11:56 Refactoring everything in using Fast API
+11:58 built automatic swagger pages based off
+12:00 the documentation.
+12:02 And that also provided authentication.
+12:06 So now I didn't really have to build a
+12:07 front end anymore. I just said, here's
+12:09 the swagger page, go call the the APIs
+12:11 that you need. And you can now test
+12:13 those APIs and add them into your um
+12:16 development and whatever you're doing.
+12:20 So now my new architecture is much
+12:21 cleaner.
+12:23 The chatbot was still written in Flask,
+12:26 but anytime it needed to call an API,
+12:29 it accessed the Fast API server. Fast
+12:32 API server was also a gateway to anybody
+12:33 else that wanted to use the APIs outside
+12:35 of the chatbot.
+12:37 Everything was much cleaner.
+12:41 Around this time, um this would have
+12:43 been 2023,
+12:46 um AI was just starting to come onto the
+12:48 scene.
+12:50 And I got really excited uh when Ollama
+12:52 was released and we could run AI
+12:55 locally.
+12:57 So my next thought
+12:59 was, wow, wouldn't it be cool if my bot
+13:00 didn't just run commands, thought about
+13:03 them.
+13:07 So what did I do? Use the Pi SNMP
+13:09 library to listen for BGP traps. When
+13:12 one came in,
+13:14 the script would go out, gather
+13:15 hostnames, check interfaces, use the
+13:17 out-of-band system to grab both sides,
+13:19 ping, traceroute, check the CPU memory
+13:22 utilization, pull the configs, and then
+13:24 send that all off to my local LLM on
+13:27 Ollama.
+13:28 Summarize it with um maybe additional
+13:31 troubleshooting steps, uh possible uh
+13:35 solutions, and then just output that to
+13:37 Webex. So now when we get an alert that
+13:40 a BGP went down, it's not go check this.
+13:43 It's I've already checked everything you
+13:44 need to know. Here's all the
+13:46 information.
+13:48 Go ahead and open your ticket.
+13:52 So now we're in spring of 24.
+13:54 We understand chatbots, APIs, automating
+13:57 tasks in Python.
+13:59 What's next?
+14:02 Well,
+14:04 wouldn't it be cool if AI could start
+14:06 helping me write this code and I can
+14:09 start building faster?
+14:12 I was a little skeptical at first, so I
+14:13 had to give it a strong strong test. And
+14:17 the first test was
+14:20 go back to my code and remove all the
+14:23 print statements that I never removed.
+14:26 Like any good self-taught Python
+14:28 developer,
+14:30 I I
+14:31 I put print statements everywhere. The
+14:33 the test, what what does this uh uh uh
+14:36 uh data model look like? Um what does
+14:38 the response from this API look like?
+14:40 And I would just leave them there.
+14:43 Don't judge me.
+14:45 But AI helped me with that.
+14:48 And obviously it had more potential.
+14:52 Whenever I would build something in
+14:54 Python, I always started with
+14:55 pseudocode. I'd handwrite like I need
+14:57 this function. I know I'm going to give
+14:58 this function these parameters and the
+15:00 function's going to do something and the
+15:02 output will be this. Well, I started
+15:05 just typing those out and copying those
+15:07 into ChatGPT and having my functions
+15:08 written that way.
+15:10 Uh it worked very well. Um and I was
+15:12 able to speed up um not having to deal
+15:14 with syntax as much. And um
+15:21 yeah, it it helped.
+15:23 But now I feel like I've come full
+15:24 circle. I'm copying and pasting from one
+15:27 window to another. Just like a junior
+15:29 engineer, I had all my uh CLI config in
+15:32 my notepad and I'd copy it into the CLI.
+15:35 Like what has really changed?
+15:38 There's got to be a better way.
+15:42 Well, I quickly realized that when I
+15:45 started using AI in my my IDE, that I
+15:48 could just have all my prompts that I
+15:51 used for building things in a GitHub
+15:53 repo, clone it down into that workspace,
+15:56 and then just reference those prompts.
+16:00 This was around last year at AutoCon. Um
+16:05 John
+16:07 John called the room of vibe uh the room
+16:10 full of vibe coders a bunch of
+16:11 vibrators.
+16:13 So later that day, actually, Vibration
+16:16 Plan was born.
+16:18 Vibration Plan was a collection of
+16:19 prompts with a vision assistant to help
+16:21 me write my spec, an architect to design
+16:23 the uh the the stack, uh the code, what
+16:28 I would do, a planner that would write
+16:30 stages and stage instructions. Those
+16:32 stage instructions went to builders,
+16:34 build N plus one builders for each one
+16:35 of those stages, and then a tester
+16:37 assigned to those, and finally a
+16:38 security auditor.
+16:40 This sped up coding for me immensely.
+16:45 I was no longer
+16:47 typing prompts. I was copying a prompt
+16:49 written from another AI and chaining
+16:51 them together.
+16:54 And this was Vibe coding for me.
+16:57 So here we are. What's next?
+17:03 Well, wouldn't it be cool if I didn't
+17:03 have to drive each stage? Did I was
+17:06 still waiting for one agent to finish
+17:08 and writing the prompt for the next
+17:10 agent with the handoff document to
+17:12 reference. Like, why do I need to call
+17:14 that? There's got to be a better way.
+17:19 My version of spectrally driven DevOps
+17:21 was born uh early early spring this
+17:24 year. And um
+17:27 it's funny because I it's written in
+17:29 JavaScript, which is something I didn't
+17:30 like.
+17:31 But all it would do is call headless
+17:33 Claude code sessions and and ferry the
+17:35 the the the documents between them for
+17:37 me. So it's basically a wrapper for that
+17:40 vibration plan.
+17:42 But now I would go from spec to product
+17:44 without having to drive it.
+17:46 And I still had to sit in front of a
+17:48 computer and start the project. So
+17:51 wouldn't it be cool if I could run this
+17:52 orchestrator from anywhere?
+17:54 Let's blow the dust off that old Webex
+17:56 chatbot and give it access to the
+17:57 orchestrator. So now in Webex, I can
+18:00 just ask for my software.
+18:03 Maybe maybe chat about what some
+18:05 questions, define the spec a little bit,
+18:07 and then say, okay, go ahead and build
+18:08 it. Let me know when it's deployed.
+18:13 It's getting very easy to build anything
+18:14 with just a thought at this point.
+18:18 But I was running out of ideas and this
+18:21 time I had I think I had a max plan. And
+18:24 I noticed that the end of each week I I
+18:26 had a lot of tokens, unused tokens left
+18:28 over and I thought it would be cool if
+18:30 AI could just use my tokens to come up
+18:32 with ideas itself and build software
+18:34 that it suggests.
+18:36 So I set up a script that would uh use
+18:40 Open AI, Anthropic and Gemini. Said,
+18:43 come up with 15 app ideas based off of
+18:45 these categories that I already curated.
+18:48 Uh I increased the temperature of those
+18:49 API calls. So some apps were pretty
+18:53 standard and some were just wild and
+18:55 didn't really even make sense sometimes.
+18:57 And I I would get an email every morning
+19:00 of, you know, 30 or 40 ideas and I would
+19:02 just say, yes, no, no, no, yes. Go ahead
+19:04 and build these ones.
+19:07 Well, what happened then?
+19:10 I would build
+19:12 30 apps in one weekend and maybe 10% of
+19:14 them actually functioned correctly,
+19:16 worked. Some of them might have failed
+19:19 at deployment. Um it's getting a little
+19:22 sloppy, right?
+19:24 Testing became the new job. Testing
+19:26 became the new bottleneck. Verifying
+19:29 became the new bottleneck.
+19:32 So here we are.
+19:33 Felt like I've kind of automated DevOps,
+19:35 or did I? Um
+19:39 Where do we go from here?
+19:43 Well, wouldn't it be cool if done meant
+19:45 deployed and proven?
+19:48 When we talk about specs and spec driven
+19:50 DevOps, it goes back to the spec. You
+19:53 can say you want something to be fast,
+19:56 but that's not good enough. You have to
+19:57 have metrics. You have to have something
+19:58 you can measure. You have to have
+19:59 something you can write a test against.
+20:03 So while you do that,
+20:05 like I think I got a
+20:08 The next the next iteration basically
+20:10 used GitHub as a source of truth. Uh
+20:13 rather than ferrying uh uh handoff
+20:16 documents back and forth between
+20:18 personas, uh everything was driven by
+20:20 PRs and issues.
+20:23 Well,
+20:25 Kurt showed a slide earlier uh this week
+20:27 about how GitHub actions has increased
+20:31 like four or five times this year.
+20:33 Um anybody that's been relying on GitHub
+20:35 or GitHub actions knows it's notoriously
+20:38 down. Um and it it it just wasn't
+20:41 working. There's got to be a better way.
+20:46 So wouldn't it be cool if my agents were
+20:48 forced to build in scope mechanically
+20:49 and securely?
+20:51 The next step forward in this delivery
+20:53 engine was going to have one builder,
+20:56 one job, a sealed room, and a ledger
+20:57 outside that room that decides what gets
+20:59 done and what's not done, not the
+21:02 builder.
+21:07 How do we do this?
+21:09 Well, AI can write software now fast.
+21:13 But there's a problem. It grades its own
+21:16 homework. Think of a kid that writes his
+21:18 own tests, takes the own test, grades
+21:20 his own tests. A plus, maybe.
+21:24 But but we can't can't use that, right?
+21:27 So what do we have to do?
+21:30 Well,
+21:32 picture a construction site.
+21:35 Crews are brilliant. They work for
+21:36 pennies. They tell you it's done whether
+21:39 it's done or not. So you hire an
+21:41 inspector to to uh
+21:46 to inspect the work, to make sure it's
+21:47 done.
+21:49 The inspector keeps a log book.
+21:53 The rules are simple. The tests are
+21:54 written before the build is done, before
+21:56 the build starts, and the tests are
+21:58 locked. The builder can't change the
+22:00 tests. The builder can't modify the
+22:02 tests.
+22:04 And all the grading gets happened in a
+22:05 room where the builder can't reach.
+22:16 The builders work in a sealed glove box.
+22:19 We do this with
+22:21 at the kernel level. It's own namespace,
+22:23 its own C group. A loopback the proxy
+22:27 that allows only inference or whatever
+22:30 it needs outside.
+22:32 Every building agent is sealed
+22:36 to do what it's supposed to do and only
+22:38 what it's supposed to do and not to have
+22:39 access to anything that it's not
+22:41 supposed to touch.
+22:44 Yeah.
+22:47 Every external call from that sealed
+22:50 container is gated from a proxy. Every
+22:55 knock is recorded.
+23:00 And inside the box, the AI actually
+23:01 works on a photocopy and not the actual
+23:04 code.
+23:08 And nobody wears two hats. Every role is
+23:10 specific to one thing.
+23:13 Every stage is a check and a walk and
+23:15 only opens when conditions are met. No
+23:17 amount of arguing gets you through.
+23:21 And the engine writes down what's done.
+23:25 I'm sorry. And the logbook never fudges.
+23:27 If something wasn't checked, it says not
+23:29 checked. There are no
+23:32 null values.
+23:36 And the owner, you you only get involved
+23:39 at the very beginning when you're
+23:40 designing or if a test is so strict that
+23:43 the agent can't
+23:45 solve it.
+23:46 For example, if you
+23:49 If the builder tries to build something
+23:51 and it fails, it'll try again and again.
+23:54 Maybe we cap that at three attempts and
+23:56 then we understand we might have to
+23:57 loosen the tests. This can't be done.
+24:01 Every builder has a quota. It has a uh
+24:04 uh uh sorry, an allowance of tokens it
+24:06 can use, time that it can use.
+24:09 So nothing runs forever and overcaps.
+24:12 And then the engine writes down exactly
+24:14 what it's going to do before it does it.
+24:16 So if I pull the plug on my computer,
+24:19 something crashes, it can pick up
+24:21 immediately where it left off.
+24:26 So here, one paragraph in, minutes
+24:29 later, here's your receipt for your
+24:31 product.
+24:34 That's great.
+24:36 But now how do we support this software?
+24:39 Well, the harness should ship every
+24:40 software that it it produces with an
+24:42 agent itself to maintain the software,
+24:46 to act as an interface for the end users
+24:48 who are operating the software.
+24:51 It doesn't have access to change the
+24:52 code, but it does have access to pull to
+24:55 uh submit a PR to fix bugs. Does have
+24:58 access to send the owner messages about
+25:01 user feedback and possible design
+25:03 changes.
+25:07 The idea is a separation of powers. We
+25:10 want the AI to do its task, but not
+25:12 grade its tasks. We want the AI to write
+25:16 tests, but not try to pass those tests.
+25:20 Every role is different. Every role is a
+25:22 new one-shot, no context prompt.
+25:28 So here we are today.
+25:30 Self-healing, hyper-personalized
+25:32 software that is maintainable is the
+25:34 goal. Feel like we're very close.
+25:42 And this one question, wouldn't it be
+25:44 cool if?
+25:45 For me, it took a tedious task and
+25:48 spreadsheets and COI
+25:52 to where I am today.
+25:54 So go find your version of wouldn't it
+25:57 be cool if
+25:59 and build something.
+26:02 This QR code will
+26:05 uh take [clears throat] you to a web
+26:05 page that will uh have all the
+26:08 documentation of all the products that
+26:09 I've been working on, along with this uh
+26:12 orchestration engine that I'm currently
+26:14 working on.
+26:15 Um there's also a link at the bottom of
+26:16 this website to a website that I call
+26:18 load-bearing learning, which is
+26:20 something I've been working on to uh uh
+26:24 help document my my my uh I don't know,
+26:27 how do I say this?
+26:29 Building this engine, I I I hundreds of
+26:32 canary runs, right? Trying trying to
+26:34 build the same software over and over
+26:35 again and and and testing how how it's
+26:38 altered when I make a a change to the
+26:40 harness itself.
+26:41 And in there, I document uh uh some of
+26:44 the gotchas, some of the lessons
+26:45 learned, and I try to stay why I'm doing
+26:48 something this way. So feel free to
+26:51 check that out and if anybody has any
+26:53 questions.
+27:04 >> Yeah, I uh first say I love the the
+27:06 journey. It's uh it's so similar to I I
+27:09 guarantee so many other people in this
+27:10 room, including myself, and uh what you
+27:13 went through. And um so it just it
+27:15 resonated me with with me like
+27:17 everything you you went and I'm doing
+27:19 very similar designs and how you're um
+27:21 going through it. So, one of my
+27:22 questions is: how, um, so when you're
+27:26 you're building out this process where
+27:27 you have this isolated agent where you
+27:29 give it a goal to go out and build, then
+27:31 it has these supervisors that are
+27:33 checking to make sure it's staying on
+27:35 spec, and then eventually you ship it
+27:36 with another agent that's going to
+27:37 continually self-heal it. Like once it
+27:40 gets to that point and you're at that "I
+27:42 own this now," or are you seeing that
+27:45 that agent that ships with it is now the
+27:47 owner of that app? Or is there a a
+27:51 person that's still responsible for
+27:52 overseeing that that agent that was
+27:55 shipped with it is staying on the
+27:57 original goal of what that app was there
+27:59 to actually do and not trying to develop
+28:02 past that or go down a wrong path?
+28:05 >> Yeah. So if I understand the question is
+28:08 is is how do you manage the agent that's
+28:11 managing the software after it ships? In
+28:13 a nutshell.
+28:14 Um honestly, I'm not quite there yet. Um
+28:19 I've I've tested it. I I built some
+28:21 simple apps with a a helper bot agent
+28:23 alongside that that can issue PRs, but I
+28:26 don't know what this would look like in
+28:27 in in an enterprise setting. This is
+28:30 research in theory at this point, right?
+28:32 Um
+28:33 I'm hopeful that the engine itself is
+28:37 the product. So whatever whatever it is
+28:39 that you're building, you use one engine
+28:41 for it and that engine stays alive
+28:43 through the life cycle of the product.
+28:45 So if you're going to build another one,
+28:47 you just spin up another engine. That
+28:49 make sense?
+28:50 >> Fair enough, yeah.
+28:51 >> Yep.
+28:51 >> Yeah, thank you.
+28:57 Uh earlier in your slide, earlier uh
+29:00 presentation, I appreciated the the
+29:03 format. It was really awesome.
+29:04 >> Oh, thanks.
+29:05 >> Uh you mentioned you were excited about
+29:06 O llama and local LLM processing.
+29:09 Have are you currently integrating and
+29:12 using that or are you using frontier
+29:13 models exclusively?
+29:15 >> Uh for for most of this work, I'm using
+29:17 Claude and uh um Anthop or Open AI.
+29:21 Um the engine still operates using
+29:24 headless Claude code sessions. Um it is
+29:26 being refactored at the same time to
+29:28 work with open code so I can use local
+29:30 models and Open AI.
+29:32 Um but the principles are the same. Um
+29:36 it also depends on whatever product I'm
+29:37 building, too. Like if it's something
+29:39 simple, I it the whole you can select
+29:42 which model for which role right now.
+29:44 So like maybe I want to use Opus for uh
+29:47 the design phase and I want to use a a a
+29:50 lightweight model for the building
+29:51 that's locally. That's typically how I'm
+29:55 approaching that right now.
+29:56 >> Awesome. Thank you.
+29:57 >> And and and I'll go back into those
+29:59 Canary runs I was talking about.
+30:03 I I try to build a standard spec for
+30:05 like a test program and then run
+30:07 different roles to see
+30:10 that final result to kind of calibrate
+30:13 which models work best for which roles
+30:15 and or which most are cost effective.
+30:17 >> Cool. Thanks.
+30:18 >> Yep.
+30:23 >> Hi. When you talked about um using O
+30:26 llama for like processing alarms, that
+30:28 was interesting to me. It was kind of
+30:29 like your first foray into like uh LLMs
+30:32 it seemed. Like for us, it's kind of
+30:33 like the opposite. We started with
+30:35 coding and now we're
+30:37 using it app applying it in other ways.
+30:38 But I'm curious my question is uh in
+30:41 that use case, um how did you deal with
+30:44 the non-determinism? Was that an issue
+30:47 uh in like processing alarms or did it
+30:49 kind of stay on the rails mostly?
+30:51 >> Yeah, so it was very mechanical. So I
+30:55 I would define how I would troubleshoot
+30:59 something and I would actually script
+31:01 all the troubleshooting. The only thing
+31:04 the LLM did was take all the output from
+31:06 all the triage and summarize it.
+31:09 So the LLM wasn't actually doing the
+31:11 troubleshooting. It was reacting to the
+31:13 script that gathered the information.
+31:16 >> I see.
+31:16 >> This like I said, this was '23, so this
+31:19 is earlier and now I would have if I was
+31:21 going to rebuild that, it would be the
+31:22 opposite. I would just give the agent
+31:25 the LLM the tools to call those same
+31:28 troubleshooting steps that it thought
+31:30 necessary because we've just advanced
+31:33 that much in in the technology, the AI
+31:35 technology.
+31:35 >> Are you using much like LLMs in kind of
+31:38 like the data path now or the
+31:40 applications you're building, are they
+31:42 more uh like deterministic applications?
+31:45 >> Yeah. Well, my role's changed. I'm no
+31:46 longer like working as an enterprise
+31:48 engineer. I'm on the sales side. So I
+31:50 don't have a big network to to to try
+31:53 and and do those things. Um but
+31:58 if you have one, I'd like to help.
+32:00 [laughter]
+32:01 You know, uh yeah, we I I I just don't
+32:05 have the use case right now to to test
+32:06 for that.
+32:07 >> I see. Thank you.
+32:10 >> You might have just slightly
+32:14 You might have just answered this
+32:15 question, but uh when you started this
+32:17 journey um as a like I think you said
+32:20 level two network engineer,
+32:23 um how did you get the time to do this,
+32:25 to work on this? Because we talk a lot
+32:28 about here about how uh automation
+32:31 coding for a network engineer is a side
+32:33 gig, right? And it it everything else is
+32:35 a higher priority. So did like your
+32:37 superior see, hey, this uh is producing
+32:40 something useful, let's give him more
+32:42 time for this? Or was this Saturdays on
+32:45 your own time? How did you manage that
+32:47 at a day job?
+32:50 >> Honestly, I just pretended to be a lot
+32:51 busier than I was.
+32:53 So,
+32:54 so if there was like a project that came
+32:56 up and they're like, who wants to do
+32:58 this? And especially those tedious ones,
+32:59 no one would raise their hand, right?
+33:01 And I would because then it'd be like
+33:03 they they think this is going to take me
+33:05 a week to do.
+33:07 But I could spend a full day like trying
+33:09 to figure out a different way to do it.
+33:10 And if that fails, I just bust my butt
+33:13 to try to do it the old way, right? Um
+33:16 so that was kind of my approach is
+33:17 volunteer for everything no one else
+33:19 wanted, pretend I was super busy.
+33:22 But uh in the back end, I was just
+33:23 trying to make those processes better.
+33:25 >> Awesome. Thanks.

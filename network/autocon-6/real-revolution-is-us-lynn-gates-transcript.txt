@@ -1,0 +1,327 @@
+0:03 [music]
+0:05 We're hanging in. We're bringing it home
+0:06 here. It's been a long week for so many
+0:09 of you, and I really appreciate that
+0:10 you're still sitting in this audience.
+0:12 I'm not really going to talk about AI.
+0:14 I'm going to talk about us,
+0:17 us in the context of AI. Let me start
+0:20 with who I am. Lynn Gates. I lead a team
+0:24 of engineers. We call it the Center of
+0:26 Excellence for Enterprise Wireless
+0:29 Solutions at Ericsson.
+0:30 We are a combination of subject matter
+0:33 experts that are steeped in 5G wireless
+0:36 networking and an operation for
+0:38 demonstrating our solutions that we call
+0:40 Experience Hub.
+0:43 We are supporting all the sales reps
+0:46 with the whole go-to-market group for
+0:49 our organization and also for our
+0:50 partners. And we sell wireless WAN
+0:53 solutions into our uh sorry, into our
+0:58 into uh enterprise carrier and service
+1:02 provider networks.
+1:04 So here is an artist rendition of
+1:07 Experience Hub.
+1:08 Experience Hub, we had the luxury of uh
+1:11 building from the ground up, so it's
+1:13 fully automated right from the start. It
+1:15 is a remotely accessible demonstration
+1:18 platform, and it's used by all our
+1:21 sellers internally and also by that
+1:23 whole partner community.
+1:26 Excuse me, it gets
+1:28 it gets a lot of action.
+1:31 Uh it is a small operation compared to
+1:34 any of the production networks that you
+1:36 all run. It is a very small operation.
+1:38 But what we have in common with you is
+1:40 our passion for automation.
+1:42 And as I said, since we were able to
+1:44 build it from the ground up, we were
+1:46 able to automate all along. It it's
+1:48 fully automated, right? It's an
+1:50 automation native. We
+1:53 we use this in
+1:57 all of the work that's done to create
+2:00 clean demos, right? So what we want is
+2:03 for our demos to come off perfectly
+2:05 first time, every time. It automates our
+2:09 reservations.
+2:10 Oh, thank you, Scott. It automates our
+2:12 reservations
+2:14 and essentially at its most basic level,
+2:18 it creates a known good state for demos.
+2:22 So when you go in to either present a
+2:24 demo to a customer or you go in to uh to
+2:28 reconfigure a demo or to customize a
+2:30 demo for a use case of interest, you
+2:33 know what you're getting at. You know
+2:34 where you're starting.
+2:36 We have three we call our demo
+2:38 environments sandboxes and we have three
+2:41 environments. We have one that is a
+2:44 bring your own environment and that it
+2:47 it's a build your own environment and
+2:48 that is a sandbox that people have to
+2:51 customize. We provide a variety of
+2:53 resources in there and then people go in
+2:56 and they configure it to match whatever
+2:58 the use case is that they're interested
+3:00 in either presenting a demo around or
+3:02 learning from.
+3:04 We also have a collection of curated
+3:06 demos and the curated demos are packaged
+3:12 up pre-configured for popular use cases
+3:15 in our industry and they're also
+3:17 surrounded with
+3:19 they're also surrounded with uh
+3:21 documentation so that people can learn
+3:23 them readily and people can understand
+3:25 how to give these confidently. They get
+3:27 the demo flow and and all the value
+3:29 proposition and all that.
+3:32 More and more now, we also have demos
+3:34 that we call interactive demo tools and
+3:37 these are applications that are written
+3:39 by our subject matter experts in
+3:41 collaboration with AI.
+3:44 And they
+3:45 they bring those demos to life for our
+3:48 customers.
+3:53 Here
+3:54 here is a fully AI enabled rendition of
+3:58 Experience Hub. And it's an aspirational
+4:01 goal, but that's the journey we're on
+4:03 right now. And I want to zoom out from
+4:06 here and talk at a high level about AI
+4:09 and what that means to our journey. But
+4:11 first, I want to take a sip of this
+4:13 water.
+4:25 Oh my gosh, AI is so much fun, right? I
+4:29 mean, when you first use those models,
+4:31 it really is exhilarating to see what
+4:33 they can do. You know, you you set the
+4:36 machine whirring with a good prompt and
+4:38 you can kind of watch the scrolling of
+4:40 the action on there. And you can also
+4:42 interact with that AI.
+4:44 So you have an artificial intelligence
+4:48 that is ready and willing to listen to
+4:50 every word you say, that never ever
+4:53 tires of hearing your voice or taking
+4:55 your feedback.
+4:57 The this technology is exciting. What
+5:01 we're doing with this technology is
+5:04 exciting.
+5:05 And our hope is that we are bringing
+5:09 more to it than just our day-to-day
+5:12 ideas, right?
+5:14 We're already starting to do things with
+5:16 it that we wouldn't have done yesterday
+5:18 because they were just too difficult or
+5:19 they were too time consuming or we
+5:21 didn't have the skill at all. And now
+5:24 with AI, we can get that going. So it's
+5:27 already a huge boost. But the bigger
+5:29 opportunity with AI is not doing faster
+5:33 or doing better what we already do
+5:35 today, but it's realizing
+5:39 that we can do things that are
+5:41 completely new to us.
+5:44 Because now what we can do may be
+5:47 starting to outpace
+5:49 what it is we our ideas are of what we
+5:52 can do.
+5:54 So we morph, right? We we need to
+5:56 change. And it is liberating to question
+6:01 the constraints
+6:03 that we have been
+6:06 conditioned to work within. Our
+6:09 experience
+6:11 is shaped by the tools that we use, and
+6:16 we learn to treat those limitations as
+6:19 our own limitations.
+6:22 But with AI,
+6:24 those limitations can be broken, right?
+6:26 And it's not this isn a this isn't just
+6:29 about AI, right? Every big technology
+6:32 shift brings with it
+6:35 brings with it a gap. And it's a gap
+6:38 between the potential of that technology
+6:41 and the use cases that we use it for
+6:44 initially. And take Apple, take the
+6:46 iPhone as an example, right? When the
+6:48 iPhone came out, 99% of us were thrilled
+6:53 to have a phone with a touchscreen on it
+6:57 that we could listen to all our music
+6:58 on, and we could browse the internet.
+7:00 And that was really fun, and it was
+7:02 really useful. It was really valuable to
+7:04 us. But over there amongst that other
+7:06 1%, somebody was dreaming up the App
+7:09 Store. And when the App Store launched,
+7:12 it unleashed a world of possibilities
+7:15 that most of us hadn't even really
+7:17 thought of, much less asked for, asked
+7:19 to have.
+7:21 So that's where we are today. That's our
+7:24 opportunity, right? And let's
+7:27 acknowledge too that we do not know the
+7:30 boundaries of AI. We don't know the
+7:32 boundaries of this technology at all. So
+7:35 let's not just start with what can AI
+7:37 do, you know? Let's start with what do
+7:39 we want to do? What do we really, really
+7:42 want to accomplish with this technology
+7:44 or any other technology?
+7:49 And that's where we started with our
+7:52 team story, right? This goes back to uh
+7:55 an insight that we had during our during
+7:59 a planning session that we have. We have
+8:00 periodic planning sessions. We were
+8:02 meeting this summer with our director of
+8:06 experience hub and our senior DevOps
+8:09 architect. And we were there to create a
+8:12 create a budget, have a three-year plan,
+8:15 and also create a vision to guide us
+8:18 through those three years.
+8:19 And the budget was pretty easy because
+8:21 they never give us more money, so we
+8:23 were able to crank that out fast with a
+8:25 quick copy and paste. But the three-year
+8:28 plan was fun. We were in a great
+8:29 conference room. We have natural
+8:31 daylight streaming in. We had this big
+8:33 wall-to-wall and floor-to-ceiling
+8:35 whiteboard and every color of marker to
+8:37 use on that whiteboard.
+8:40 And we were collecting thoughts around
+8:42 where are we now? Let's just start with
+8:44 where we are now and what we do and what
+8:46 do our stakeholders do? And then what do
+8:49 we expect the technology trajectory to
+8:52 be here over these next three years? And
+8:55 what do we hear from our users? What do
+8:58 we hear from the stakeholders, the
+9:01 users, our our communities that are
+9:03 doing these demos, right?
+9:05 And spoiler alert, we do not hear about
+9:09 the elegance of our infrastructure. We
+9:11 do not hear about the robustness of our
+9:14 automation. We do hear about the demos,
+9:16 and that's what is delivered by that
+9:19 infrastructure and that automation. So
+9:21 so that's a good thing. These demos are
+9:24 part of a sales cycle, and that sales
+9:26 cycle
+9:28 is either shortened by our demos or it's
+9:32 the opportunity is expanded because we
+9:35 show up with a use case that hadn't been
+9:37 considered but really should be in
+9:39 place. So now it's it's in the mix. And
+9:43 as part of that sales cycle, you get to
+9:46 revenue. And revenue is what makes the
+9:48 world go round.
+9:49 So that's where we are, and we decide to
+9:52 double down on demos. And within those
+9:55 demos, we have these interactive demo
+9:58 tools. And these are the applications
+10:00 written by our
+10:02 our subject matter experts that really
+10:04 make the demos pop for our customers.
+10:06 And let me give you an example of one.
+10:08 Our retail network slicing
+10:11 So with that demo, you can see side by
+10:14 side a premium network slice and a best
+10:19 effort network slice.
+10:20 And you can watch since this is all for
+10:23 retail, you can watch the counters of
+10:25 transactions and you can see you can see
+10:28 as the network degrades, you can see it
+10:32 kill the transactions and those
+10:34 transactions on that best effort side
+10:36 just stumble to a halt. And that is lost
+10:39 revenue for these stores. So these IDTs,
+10:43 these interactive demo tools, these turn
+10:45 out to be kind of a Rosetta stone for
+10:48 our demonstrations. They take them from
+10:52 the technology interworkings of the
+10:55 network to the business outcomes of
+10:58 using that technology. And that's a big
+11:01 shift and that's can be very impactful
+11:04 to a customer when they're seeing this.
+11:07 So that's where we dove in because these
+11:10 IDTs are also very time consuming to get
+11:13 done. And it takes us, uh, you know, a
+11:16 lot of pain and sorrow. There's a lot of
+11:19 details, there's a ton of
+11:20 troubleshooting, getting that to pop,
+11:22 getting it stabilized and all that. Um,
+11:24 but we worked that through because what
+11:26 we wanted to do, we wanted to create
+11:28 more of them. So we had to do it faster
+11:30 and we want them to be better all along,
+11:32 right? And we came out of there going,
+11:35 okay, we're going to put a self-service
+11:37 platform together and people are going
+11:39 to be able to use natural language, put
+11:41 in the outcomes they want. We'll turn it
+11:43 over to AI. It's going to create the
+11:45 rest. So all to the good and we were
+11:47 high fiving and happy. We have a bold
+11:49 three-year plan and we're ready to go.
+11:52 But there was our there was our DevOps
+11:55 architect and he was still sitting there
+11:57 just staring at that whiteboard and
+11:59 finally said,
+12:01 we can do all that today. We can do that
+12:03 right now.
+12:04 So pop goes our bold three-year plan
+12:08 and, you know, the air kind of goes out
+12:10 of of room, but we realize we had fallen
+12:14 prey to that trap of incremental
+12:16 thinking based on the conditioning of
+12:18 what we do all the time, right? So we
+12:20 hadn't broken out.
+12:22 And we stopped right where we were. We
+12:24 cleared that whiteboard and we really
+12:26 challenged ourselves to think bigger, to
+12:29 take a a bigger look at what we were
+12:32 trying to do and what would really add
+12:34 value years and years from now, not just
+12:37 in incremental what we could do today.
+12:39 And we did it. We came up with it. We
+12:41 came out of that meeting with a really
+12:43 bold three-year plan and something that
+12:45 was unique and something that was
+12:46 powerful and something a little
+12:48 intimidating, which a bold plan ought to
+12:50 be, right?
+12:51 So since this isn't about what our plan
+12:54 was, I'll move on to my close. And
+12:57 that's some wisdom from the monkeys and
+12:59 probably most of you recognize these
+13:01 lyrics that was on a song on the B side
+13:05 of the Monkees first single in 1966.
+13:08 But it really puts it in a nutshell what
+13:10 my message is here today. And that
+13:12 message is, take that giant step. Start
+13:16 with what you really, really want to
+13:19 accomplish
+13:21 and leave yesterday's limits behind.
+13:24 Don't let them interfere with your
+13:25 thought process there.
+13:27 We don't know how fast these boundaries
+13:30 are moving, but we know they are moving
+13:32 fast. So go after something that is way
+13:36 bigger than what you would have
+13:38 ordinarily dared.
+13:40 AI is ready and willing. AI is eager to
+13:44 collaborate with us. So let's bring it
+13:47 our most inspired ambitions
+13:51 and see what we can build.
+13:54 Thank you so much. And thank you, NAS.
+13:57 Thank you for putting on this great
+13:59 event. So happy to be here.

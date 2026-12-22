@@ -10,6 +10,7 @@ One job: hold `network` entries (`note`, `runbook`, `bookmark`, `spec`).
 Do NOT load: unrelated Topic folders unless cross-linking a specific entry.
 
 ## Structure Notes
+- Sub-topic: [autocon-6/CONTEXT.md](autocon-6/CONTEXT.md)
 - Sub-topic: [cisco/CONTEXT.md](cisco/CONTEXT.md)
 
 ## Process

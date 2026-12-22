@@ -1,0 +1,344 @@
+0:03 [music]
+0:05 Hello, AutoCon. This conference wouldn't
+0:07 be complete without addressing the
+0:09 elephant in the room, which is, uh, now
+0:11 that we have AI, what does that mean for
+0:13 us as automators? My name is Erica
+0:16 Dietrich, and I'm here to help you
+0:17 decide when to say, yeah, I should write
+0:18 the code. No, AI should write the code,
+0:21 or hey, AI can teach me. I could talk
+0:23 for at least an hour, but I'm going to
+0:24 give you the juicy highlights. So, let's
+0:26 go. What makes me credible? Well, I
+0:28 understand that pain of not knowing
+0:30 anything at all about coding and then
+0:31 jumping into the deep end before AI was
+0:33 a thing. I started out as a Starbucks
+0:35 barista and ended up getting my Master
+0:37 of Software Engineering degree. Uh,
+0:39 today I'm a software developer. Why am I
+0:41 here talking about network automation?
+0:44 Well, like all great plans, things
+0:45 didn't go according to plan, and I took
+0:47 a detour at a budding startup called
+0:49 Cisco Systems, working in tech support
+0:51 and spending most of my developer career
+0:53 at a company best known for networking.
+0:56 Almost three years ago, I started
+0:58 working as a Cisco developer advocate,
+1:00 really a network automation advocate.
+1:02 And while I was traveling the world and
+1:04 talking to network engineers both in
+1:05 person and online, I had a realization.
+1:08 There are still a lot of network
+1:10 engineers that don't know how to code
+1:11 comfortably or at all. And there are
+1:13 several reasons for this, but I knew I
+1:15 was someone who could make a difference.
+1:18 So, last year I left with the mission to
+1:20 teach network engineers to code with
+1:21 confidence.
+1:22 In today's times, that also means
+1:24 securely and with the use of AI, of
+1:26 course. And there are two questions that
+1:28 I have dedicated myself to answering on
+1:30 a near daily basis. The first is, do we
+1:33 still need to learn coding for network
+1:34 automation, which we don't have time to
+1:36 cover in this lightning talk, but
+1:37 spoiler from your friendly neighborhood
+1:39 developer, the answer is yes.
+1:41 Again, no time to unpack, but even
+1:43 though the code has gotten easier to
+1:45 produce, the results are unreliable,
+1:47 troubleshooting ability is a must, and
+1:48 the stakes are higher with
+1:50 infrastructure automation.
+1:52 So, if we can agree on that assumption
+1:54 that we do still need to learn to code
+1:55 and we do still need to understand it,
+1:57 what role should AI play?
+1:59 Contrary to the cacophony of loud voices
+2:02 online, the question isn't is coding
+2:04 dead? It's how much is enough? How much
+2:06 knowledge is enough knowledge to build
+2:08 something that works? How much do we
+2:10 need to know before using AI? How much
+2:12 code can AI generate for us? And
+2:15 the answer is enough to develop a
+2:17 programmatic mindset for network
+2:19 automation. So with AI now, what matters
+2:21 most is how to think, which was always
+2:23 the most which was always the hardest
+2:25 part of learning to code in the first
+2:27 place. Um so as a coding educator, these
+2:29 are the 11 topics I found to be critical
+2:31 to that mindset and to network network
+2:34 automation. And keep in mind that these
+2:36 topics aren't just generic theory,
+2:37 they're on a need to know basis and
+2:39 applied as well as I could to network
+2:41 engineering, starting with how to think
+2:42 like a developer, which is the part that
+2:44 most coding courses don't talk about.
+2:46 Followed by environment setup, data
+2:48 types and variables, functions, a few
+2:50 simple data structures, I promise
+2:52 they're simple. Uh how to troubleshoot
+2:54 your code, understanding libraries or
+2:56 modules, understanding API calls, and
+2:59 using version control. Again, none of
+3:01 these videos are about memorizing
+3:02 syntax. AI for the most part knows
+3:05 syntax, and syntax was never really the
+3:07 important part of solving problems
+3:09 anyway. The focus is on understanding
+3:11 parts of code and how to solve problems
+3:13 with code.
+3:14 It's also not about becoming a Netmiko
+3:16 guru or PyATS guru. It's about becoming
+3:19 someone who understands how to solve
+3:21 problems regardless of the tools being
+3:23 used because that's what matters and
+3:25 technology changes.
+3:27 For most topics on, I help students
+3:29 practice and apply that way of thinking
+3:30 as shown in some of these examples
+3:32 because again, coding is a skill you
+3:34 practice, not something you just
+3:36 memorize and then move on.
+3:38 And in the beginning, we're skipping a
+3:39 lot of theory and concepts including
+3:41 classes and objects, and I'll give you a
+3:43 few reasons why cuz uh software
+3:45 engineers probably want to disown me
+3:46 right now.
+3:47 Here's an example of what that level of
+3:49 knowledge can get you. This is my friend
+3:50 Brian DuFrain sharing this script. It's
+3:53 okay if you don't understand all the
+3:55 code or can't read it. Essentially, it
+3:56 gets you a working meaningful script.
+3:58 That's the most important part. In this
+4:01 case, a read only script where you a
+4:03 library that manages an SSH connection
+4:05 to each switch in a grouping called a
+4:07 list and collects the output of a show
+4:09 run or and show ver, writing them to a
+4:11 file.
+4:12 This is not perfect code. This is not
+4:15 secure code. It is working code. And
+4:17 when you start to write code that works,
+4:18 it's a signal that you understand how to
+4:20 solve problems programmatically.
+4:24 But Erica, you didn't cover classes and
+4:26 item potency and ginger, blah, blah,
+4:27 blah. Yes, I know. But first off, coding
+4:31 is a skill like learning to read. You
+4:33 don't teach someone to read by handing
+4:34 them a chapter book and explaining
+4:35 metaphors. You start with the alphabet,
+4:38 sound out words, and build slowly over
+4:40 time. And we need the same approach for
+4:42 coding for automation. It's not all or
+4:44 nothing. Second, contrary to what's long
+4:46 been claimed, coding isn't for geniuses.
+4:48 If you can read, you can learn to code
+4:50 well enough for network automation. Some
+4:52 automators will be better than others,
+4:53 but everyone can reach an acceptable
+4:55 literacy. And finally, any network
+4:58 engineer can learn coding for automation
+4:59 without endless theory. There's no need
+5:01 to need to become a full stack dev or
+5:03 computer scientist. So back to our
+5:06 question. If I can't currently write
+5:08 working automation, uh what role should
+5:10 AI play?
+5:11 None until I have a solid foundation.
+5:13 It's the only way that I can build upon
+5:15 my knowledge and use AI as an
+5:16 accelerator rather than a bullshitter.
+5:20 In other words, I should do it. I should
+5:22 write all the code.
+5:24 So you say to me, okay, Erica, I know
+5:25 those topics now. Can I use AI? And I
+5:28 say, yes, you can and should use AI to
+5:30 expedite further learning now that you
+5:33 have a strong enough foundational
+5:34 knowledge to understand the answers that
+5:37 AI gives you.
+5:39 In other words, you can use AI as a
+5:41 teacher. Again, once you know the
+5:43 foundations, you can use AI as a
+5:46 teacher.
+5:47 But here's the catch. Of course, given
+5:49 enough time and effort, you can
+5:51 eventually learn learn anything, right?
+5:52 But without proper guidance or context,
+5:55 it's either going to take you forever or
+5:56 you're going to have gaps in your
+5:57 understanding. Um so how do we factor
+6:00 for this?
+6:01 Well, I created a structured guide for
+6:03 y'all to teach yourselves or teams using
+6:05 AI.
+6:07 Starting with a video that crash courses
+6:08 the concept in my very professional
+6:10 studio.
+6:12 A call to practice that concept the way
+6:13 that I've shown it in the video, and
+6:15 then a prompt guide for further
+6:17 learning. And this prompt guide doesn't
+6:18 just cover all the questions you should
+6:20 be asking about a certain topic, but the
+6:22 order in which it makes sense to learn
+6:23 them. Very important to not get
+6:25 overwhelmed or miss things. Um so here's
+6:27 an example using secrets management. I
+6:29 chose that frame on purpose. That's what
+6:31 I look like when I'm not on the stage.
+6:33 Uh so this is a brief video on managing
+6:35 your off credentials in your automation.
+6:37 Um and assume that the learner has, you
+6:40 know, practiced what I've shown in the
+6:41 video. Let's say putting their
+6:42 credentials in a .env file or pulling
+6:44 them from a vault. Um and the prompt
+6:46 guide is going to start with your basic
+6:48 beginner prompts, but then it's also
+6:49 going to move into prompts that help
+6:51 them think like they will uh in a
+6:53 working environment, such as how should
+6:54 I approach choosing a vault for secret
+6:56 management? Or how can I automate secret
+6:58 rotation at scale without breaking
+7:00 everything?
+7:02 So now you say to me, okay, okay, Erica,
+7:04 I am big brain wizard to the moon at
+7:06 coding. Can I use AI now to generate my
+7:09 code? And I say, yes, you you can use AI
+7:11 to generate code you already understand
+7:13 or could truly reasonably learn to
+7:15 understand, something that is not a huge
+7:18 stretch. In other words, you can now use
+7:20 AI to code for you. There are caveats.
+7:24 Um in addition to needing to understand
+7:25 the code, you should know that AI is
+7:27 really good at generating and revising
+7:28 some things and not others. And we don't
+7:31 have time to dive into every scenario,
+7:33 and obviously the models have gotten
+7:34 better, but this presentation I gave at
+7:36 Cisco Live two years ago is still a
+7:38 great starting point. Um the essence of
+7:40 this presentation being that the smaller
+7:43 and more specific the code is that
+7:44 you're trying to produce,
+7:47 the more likely it is to be accurate.
+7:49 Let's see if it's going to There. More
+7:50 likely it is to be accurate.
+7:53 Um these smaller portions of code also
+7:55 give people a time to actually review
+7:57 the code, right? Humans still need to
+7:58 review the code. And I just have to add,
+8:01 because I hear this a lot too, you know,
+8:02 well, what about, you know, AI, I have
+8:04 it create tests and it passed 100% of
+8:05 its tests. I just have to say, saying
+8:07 that your AI passed 100% of the test
+8:09 that it wrote itself is like saying that
+8:11 you let your student grade its own
+8:12 homework. Um, it doesn't make any sense.
+8:15 And I've seen plenty of cases where AI
+8:17 written tests are just complete
+8:18 nonsense.
+8:20 But Erica, what about Vibe coding? Vibe
+8:23 coding means that you're not reviewing
+8:24 and or understanding the resulting code,
+8:26 which is not a safe or reliable way to
+8:28 write infrastructure automation. You
+8:30 still need to know what you're doing.
+8:32 But what about if I have AI agents write
+8:34 my code? You still need to know what
+8:35 you're doing. What what if I start
+8:37 writing loops for my AI agents? You
+8:39 still have to know what you're doing. I
+8:40 hope you get the picture here. What if I
+8:42 write a spec for it or have someone who
+8:44 knows what they're doing, a software
+8:45 engineer write a spec? You still
+8:47 unfortunately have to know what you're
+8:49 doing. Now, I will tell you with AI
+8:51 skills and rules. Thank you. With AI
+8:53 skills and rules, I was actually
+8:55 initially optimistic and they are
+8:57 useful.
+8:58 Um, but unfortunately, I proved in an
+9:00 experiment earlier this year that
+9:01 they're just not enough. Uh, please go
+9:03 watch the full video for the full
+9:04 experiment. But the greatest conclusion
+9:06 of that experiment uh was that when you
+9:08 tell a model to look for specific things
+9:10 in code, it stops being less effective
+9:13 generally, especially when we're talking
+9:14 about the highest power models. It
+9:16 becomes tunnel visioned. It misses
+9:18 things. Again, that's that's a fantastic
+9:20 video to check out. So unfortunately, we
+9:23 still need to know what we're doing and
+9:24 review our code. But you're promoting
+9:26 the horse when we now have cars.
+9:28 Can anybody please give me an argument
+9:30 for not needing to understand code at
+9:32 all that doesn't sound like a CEO
+9:34 bullshitting on the stage? Okay? We are
+9:37 engineers. We get paid to understand
+9:40 what we're doing. We are responsible for
+9:42 the network, not AI.
+9:45 So in summary, if I cannot yet write
+9:48 working automation, I should be writing
+9:50 the code. I should be learning. If I can
+9:52 write working automation, but I don't
+9:54 have any real world experience yet, I
+9:56 should be using an AI as a teacher to
+9:58 advance my skills along the way.
+10:01 If I can write working automation and I
+10:03 have experience, like maybe you're
+10:04 working as a network automator now or
+10:06 you're a software engineer or whatever
+10:07 your situation is, okay, now you can let
+10:09 AI do the code as it makes sense. For
+10:13 the record, all this that I've shown you
+10:14 is completely free, but nothing stops
+10:15 you from running your own program or
+10:17 doing something similar to what I've
+10:18 done. Here's my bird's eye view
+10:20 recommendation for getting your team
+10:21 started with what I've done, starting
+10:23 with the first 12 weeks of I do it or
+10:25 level one, which is a video, a few
+10:28 simple exercises, and a mentor
+10:30 conversation to assure understanding in
+10:32 the age of AI.
+10:33 The second is self-paced. This is where
+10:36 users are using the video and exercise,
+10:38 but also the self-paced learning prompt
+10:40 guide. Um, I recommend 12 weeks for
+10:42 this, but this is going to vary
+10:43 depending on your learner. It could be
+10:44 less, could be more time. And finally,
+10:47 level three, which is not yet released
+10:49 and transparently, I probably won't make
+10:50 completely free just cuz it's a lot of
+10:51 work, is code generation and agentic
+10:54 automation.
+10:55 Um, this is a link to both the course
+10:57 and how to connect with me online. Um,
+10:59 I'd love to hear from you. Thank you all
+11:01 so much for being here, and let's make
+11:03 coding literacy the norm, not a nice to
+11:05 have for the networking community. It's
+11:07 not too late to learn. Thank you.

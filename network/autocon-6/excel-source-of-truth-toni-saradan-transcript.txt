@@ -1,0 +1,592 @@
+0:03 [music]
+0:05 So yeah, interesting. I'm Yeah, actually
+0:07 my name is Tony and I come from
+0:10 Slovenia. I work for a systems
+0:12 integrator there called Nil. And this is
+0:15 actually my first time speaking, so
+0:16 please bear with me. I don't know.
+0:24 But yeah, in any case, my last name is
+0:26 Sarajan.
+0:28 Yeah, but really close, yeah, as if
+0:29 somebody told you before. Um So yeah, I
+0:32 was I was born in Serbia, lived in
+0:34 Bosnia, now I'm in Slovenia. I know
+0:36 these countries don't really mean a lot
+0:37 to you, but yeah, it's the Balkans. It's
+0:38 really pretty there. But yeah. So
+0:40 actually this talk was my idea. Nobody's
+0:43 pressuring me into it.
+0:46 And uh naturally as a programmer, I
+0:48 strive on public humiliation. So please
+0:50 do do do laugh when I make a grammar
+0:53 error or mispronounce a word. And I
+0:56 really do apologize for butchering your
+0:58 language, but I'll try not to.
+1:00 And yeah, this whole thing is not only
+1:02 my work. Um at Nil, we've been at it for
+1:05 a while now, and uh there's a lot of
+1:07 stories from my senior engineers around.
+1:10 And this is mostly a culmination of all
+1:13 of that.
+1:15 So we are the the oldest Slovenian IT
+1:17 company. And there's a fun fact, like in
+1:20 2001, we had something that was called
+1:23 Cisco Remote Labs, I think. Yeah, Cisco
+1:26 Remote Labs. And it was in 2001, so the
+1:29 backend was built in Perl and the
+1:30 frontend was in Lotus Notes. I have no
+1:32 idea how that worked, but it was But it
+1:35 was uh devices in cloud that users could
+1:37 access remotely and then actually like
+1:40 train there for their certifications or
+1:42 whatnot.
+1:44 So yeah, this presentation has its
+1:46 monster or like the artist, and the
+1:48 artist is called Network Final version
+1:50 7. Real final, swear to God, Excel.
+1:53 And the other component of it is called
+1:55 Control plus S. And the art that this
+1:58 this creates is this one.
+2:02 This this little icon that appears in
+2:04 your on your screen and then you got a
+2:05 lot of calls from customers and
+2:07 everybody's angry and you don't know
+2:08 what's happening.
+2:09 And then you ask yourself, how the hell
+2:12 did I get here?
+2:14 Because having data in a spreadsheet
+2:17 there's not a it's not a large leap to
+2:19 just use that data as your inventory as
+2:21 so the truth.
+2:23 So obviously they should they should at
+2:26 some point every one of us who has had
+2:29 to act, who has had to deal with this
+2:31 has thought, okay, so now I have to find
+2:33 this Excel somewhere in a shared drive
+2:36 or in a SharePoint or whatever the hell,
+2:38 and I have to find out which is the next
+2:40 uh available subnet in slash 25 and
+2:42 you're like, but isn't there some
+2:43 automation that can help me do this? Or
+2:45 can I automate this? Can I make just a
+2:47 script that help me to do this? And
+2:49 then, you know, it's not really a large
+2:51 leap. And to do some defense of Excel,
+2:54 everyone already knows it and everyone
+2:56 has had some
+2:59 work with it. And it doesn't require a
+3:01 new tooling or doesn't require a
+3:03 database since Excel is your database,
+3:05 obviously. And the onboarding is
+3:07 extremely fast. I don't know the
+3:09 interesting thing was my late grandma,
+3:11 she was using Excel to track when to
+3:13 drink which medicine.
+3:14 And it was so if she can do it, then
+3:16 everybody can.
+3:19 So then we can actually go and meet the
+3:21 monster. So [clears throat] right here
+3:23 we have the Excel and
+3:26 the colors of Altocon are really pretty
+3:28 and they don't really um stress how how
+3:32 big of a monster this is. So imagine
+3:34 gigabytes of data in this Excel.
+3:35 I don't know, 10/8 of IP addresses, some
+3:38 IPv6 experimental thing, I don't know,
+3:40 segment routes, whatever the hell. And
+3:42 then you have the the only redeeming
+3:45 quality I think of this small demo that
+3:46 I made, um validation because I could
+3:50 not skip it even here because my soul
+3:52 hurt.
+3:53 So then the next step that happens with
+3:55 this monster is we regenerate the
+3:57 configuration. Now you can you can
+3:59 either generate the full configuration
+4:01 then push it to the device or generate
+4:03 just small amounts and then wait for the
+4:05 device to respond. That's preferential.
+4:07 And then the deploy.pi does the same
+4:09 thing what I just said. It deploys to
+4:11 the device and it shows all in container
+4:13 lab and I think SR Linux are the devices
+4:16 because it's quick to set up and really
+4:18 simple.
+4:20 So now that we know our the monster what
+4:23 what is there before? So there's a
+4:24 running config here, which means that
+4:26 which shows that there are no VLANs
+4:28 present on the device. And then after I
+4:31 do after I input the VLAN IDs and the
+4:34 VLAN names and descriptions in my Excel,
+4:36 I would do control control plus S and
+4:40 we're done. We have our VLANs on the
+4:42 device. Pretty simple, right? So now you
+4:45 ask yourself, um what happened actually
+4:48 here? The validation has passed, the
+4:50 configuration was generated and the
+4:52 deployment succeeded. The device is
+4:54 probably healthy or not. We don't really
+4:55 care about this in this situation, but
+4:58 the intent, what did we want to
+5:00 accomplish? Did we want to remove
+5:02 everything that was there before on the
+5:03 device, all of the VLANs, or did we just
+5:05 want to add the new ones?
+5:07 It's really hard to to just understand
+5:09 what we wanted to do. So in the next
+5:12 step, obviously, we're going to delete
+5:14 the other ones in the Excel and we're
+5:15 going to add these ones. We're going to
+5:17 just change them.
+5:18 And then again, I do control plus S and
+5:21 what do we have now on the device? We
+5:22 don't have the old ones because we
+5:24 deleted them since somebody assumed at
+5:25 some point that we want to delete
+5:28 everything that was there before and add
+5:29 the new ones.
+5:32 So what could possibly go wrong here? So
+5:34 imagine you have this huge Excel and
+5:37 somebody sorts a column differently.
+5:39 Then explosions everywhere probably. Or
+5:42 if you have multiple customers and then
+5:43 you do copy paste.
+5:45 Again, you can have some issues there.
+5:47 Or God forbid, because there's a sticky
+5:50 really really sticky question, what if
+5:52 two people try to do control S at the
+5:54 same time? Yeah, you don't know what's
+5:56 going to happen.
+5:57 So
+5:59 the autopsy, like um we obviously there
+6:03 was an outage here in this situation,
+6:05 but we then have to ask ourselves who
+6:07 approved this change?
+6:10 Did somebody review it? And who actually
+6:12 did the change in the end?
+6:14 And what did they want to accomplish?
+6:15 Did they want to do destroy everything
+6:17 or did they just want to onboard a new
+6:19 user or whatever the hell? And then we
+6:21 also ask ourselves, um do we have a
+6:23 source control? What was there before?
+6:26 And is there a way for us to roll back
+6:28 to what was happening before? And I
+6:30 think these questions should should
+6:33 actually be asked in any case with any
+6:35 solution since whatever you're doing and
+6:38 if you can stop at any point and answer
+6:39 all these all these questions, I think
+6:41 that you're on the right track. If you
+6:43 can't answer some of them, then I think
+6:44 you need to think a bit more about your
+6:47 solution.
+6:49 So the lesson that I would I would
+6:51 actually want to to put out here that
+6:53 automation is fairly easy, especially
+6:55 today with AI. I mean this this whole
+6:58 thing can be generated with one prompt
+6:59 in 15 minutes. It can be running on your
+7:02 on your infrastructure. But the thing is
+7:04 to trust the data, that is that is the
+7:05 hardest part. To actually describe your
+7:07 intent and
+7:09 do something that's not going that
+7:12 you're sure that's not going to break
+7:13 anything else. That is the hard part
+7:15 here. So how could we get out of this
+7:18 haunted house? Um when designing your
+7:21 source of truth, I think it's very
+7:23 important to be very scrutinizing, very
+7:27 strict in the beginning. And from the
+7:29 high level design to the low level
+7:30 design, um everything must be defined
+7:33 beforehand from the owner to the
+7:35 consumers, right down to who which
+7:36 consumer is going to change which cell
+7:39 in this case or if you're using
+7:41 something else.
+7:42 Um Also there are a lot of applications
+7:45 which we here already know probably and
+7:49 for example, even in the design phase,
+7:52 you should probably define a lot of
+7:54 stuff for for example, if you're using
+7:56 egg box, which uh which plugins do you
+7:59 need? If you're using infra hub, you
+8:00 have to define your schema very well and
+8:03 leave some leave some space for for the
+8:05 evolvement of your single source of
+8:07 truth. But in any case, whatever happens
+8:10 with your source of truth, I don't think
+8:12 you're going to you're going to be able
+8:14 to recognize it in a few years because
+8:16 it's it's normal that it's going to that
+8:18 it's going to evolve in the end. And
+8:19 validation, I cannot stress how how
+8:22 important this is because even in this
+8:25 joking demo that I made, um I could not
+8:28 skip the validation.
+8:30 So reviews, they also whatever change we
+8:33 are we are trying to perform, it's very
+8:35 important to
+8:37 it's very important to try and and make
+8:41 to make sure that we are always
+8:43 reviewing whatever we are changing. And
+8:45 history, obviously, Git is your friend,
+8:47 so you should probably use that too.
+8:51 But the whole point here that I want to
+8:53 that I want to somehow get across would
+8:55 be that we we we should change from we
+9:00 need to advance from the ad hoc quick
+9:03 changes that that are very familiar into
+9:05 something that's structured and the data
+9:07 that we can actually trust.
+9:09 Now, this modern solution, modern with
+9:11 the quote marks because it's not really
+9:13 modern, it should be there for a while,
+9:15 but the modern solution that I have in
+9:17 my mind, um so you have the intent in
+9:21 this case, you have it in Git, and then
+9:23 whatever changes there, you can you can
+9:26 obviously put reviews even here. But
+9:28 whatever changes here, it goes through
+9:30 the CI which generates the the
+9:32 configuration in the end that you need.
+9:34 And this generation this configuration
+9:36 that is generated in the end should also
+9:38 be reviewed. And then after all of these
+9:41 steps that you are that you have done,
+9:43 then you do the deploy. For example, I
+9:45 mean GitLab, GitHub, whatever the hell,
+9:47 pipelines are your are your very good
+9:49 friends.
+9:50 And also you have the the source of
+9:52 truth applications which are really
+9:53 amazing.
+9:55 And um
+9:58 yes, this is this is the modern solution
+10:00 that I have in my mind.
+10:02 Now, there's the the thing that that we
+10:05 should all understand that there'll
+10:06 always be spreadsheets. I mean, I have
+10:09 them in my company and probably most of
+10:11 you have them there, but we have to
+10:13 understand that this is not our source
+10:15 of truth unless we can define the intent
+10:17 properly. Now, if we cannot define the
+10:19 intent, then we have to take a few steps
+10:21 back and then figure out what's going to
+10:22 happen then.
+10:24 But the thing is this whole solution, it
+10:27 worked really perfectly and I think
+10:29 that's what actually makes it very
+10:31 dangerous in this in this case because
+10:33 you can have this running in your in
+10:36 your infrastructure for a while, but
+10:40 because it's very easy to make it, but
+10:42 in the end, the intent is not really
+10:44 clearly defined this point and then you
+10:46 you can have a lot of issues. Now, to
+10:48 stay with the analogy of the monsters,
+10:50 um
+10:51 we have the Frankenstein monster. I mean
+10:53 Frankenstein's monster. I mean, in that
+10:56 case, the monster I think only only
+10:58 wanted to do good in the end, but that's
+10:59 what made make it very made it very
+11:01 dangerous.
+11:02 So yeah, somehow like that. Um now,
+11:06 yeah, I think I left I left quite a bit
+11:08 more time for the questions, but there
+11:10 is also some game that we could that we
+11:12 could actually introduce here because
+11:13 this whole monster here, we can actually
+11:16 make it even more
+11:18 we can we can make it even more
+11:19 dangerous. For example, this is some
+11:22 what I could take some input from you,
+11:24 but for example, we can make, I don't
+11:25 know, instead of inputting this data
+11:27 into the Excel, we can use natural
+11:29 language and then we have AI that's
+11:30 going to put the data into the Excel and
+11:33 then we can see what happens. And we can
+11:35 I don't know, I guess we can try to do
+11:36 this together. But yeah, I would ask for
+11:39 the people now.
+11:40 >> Uh questions. Yeah. All right.
+11:47 >> I too have spreadsheets called version
+11:51 75 final really final.
+11:55 xls. So you I I totally get uh
+11:58 everything you presented.
+12:00 And I struggle with using Excel as the
+12:03 kind of the default carrier of all of
+12:05 our data, right?
+12:06 But there's a reason we use it because
+12:08 it's you you have a beautiful slide that
+12:11 talks about how pervasive it is. There's
+12:14 no training needed. You give someone an
+12:17 Excel file and they immediately know
+12:19 what to do with it.
+12:21 Have you run across tools that you are
+12:24 familiar with or want to get familiar
+12:27 with right now that have those
+12:29 characteristics that you would use in
+12:30 your new solutions?
+12:32 >> Uh you mean the the tools that that are
+12:34 very easy to to start with?
+12:36 >> Actually, they're like Excel. I don't
+12:37 know if anything is as pervasive as
+12:39 Excel.
+12:40 >> I don't think so. I don't think
+12:42 something
+12:42 >> But is it okay, so take it down a level,
+12:43 right? What what's close to as pervasive
+12:47 as Excel is? Um so are there tools kind
+12:50 of that have some of those
+12:51 characteristics that you would use in
+12:53 your solutions today?
+12:55 >> I mean, not that I know of, because all
+12:58 of the all of the all of the the
+13:00 solution that I already talked about
+13:01 here or show them on the slide, they are
+13:03 quite complex and you need some some
+13:05 time to start working with them,
+13:06 obviously, because they are trying to do
+13:08 a lot of things. And yeah, in the end,
+13:11 maybe there will be something that's uh
+13:14 close to Excel and then, but in the end,
+13:16 if we're going to if we want to go very
+13:18 close to Excel, then we can just still
+13:20 keep using Excel in the
+13:21 Yeah.
+13:23 >> I'll jump in on that real quick. I if
+13:26 you've ever anybody that's working in
+13:27 Python, if you've ever seen Streamlit uh
+13:31 as a utility, uh one of the things you
+13:33 can do in that is have a web page with a
+13:35 table that's, you know, if you squint a
+13:39 little, looks like Excel, right? So you
+13:41 can, you know, put the information in
+13:42 there and it feeds directly into some
+13:43 code that you can work with. Something
+13:45 like that might be useful. I'm not a
+13:48 huge fan of Streamlit, but it, you know,
+13:50 something like that could be useful.
+13:51 >> Hey, great job by the way. So to maybe
+13:54 illustrate the benefits of going to a
+13:55 source of truth that's a real source of
+13:57 truth, I have a CSV file that is my
+13:59 master inventory, but it uses a very
+14:02 elaborate labeling system that all my
+14:04 downstream scripts consume.
+14:06 It scales okay because you can generate
+14:09 whatever you want with that flexibility
+14:10 that we all know and love, but it's it's
+14:14 volatile. Someone can go and it and
+14:16 there's no real source control. So we're
+14:18 transitioning to a more mature solution.
+14:20 I won't name which one it's, you know,
+14:23 but it introduces labels. And when
+14:24 you're in a real system with labels that
+14:27 can be then reached into with APIs, you
+14:29 can get that same data that you have in
+14:31 Excel as, you know, labels or headers or
+14:33 whatever in a more programmatic,
+14:35 scalable way.
+14:36 And then you can still feed or generate
+14:39 a CSV into your downstream tools. You
+14:41 just have the enforcement layer in a
+14:44 proper situation. So we're actively
+14:46 working on that. So this resonates very
+14:48 much with me.
+14:49 >> Part of the uh problem you described
+14:51 earlier was you defined only like two
+14:54 VLANs and ended up inadvertently
+14:55 deleting everything else that used to be
+14:57 on the switch.
+14:59 Um can you talk more about that? It
+15:01 seems like you guys maybe had a mindset
+15:03 of going from like what we call
+15:04 imperative configs and maybe not
+15:07 idempotent to in your in your solution
+15:09 at the end. Are you still trying to
+15:12 figure out those deltas in your Python
+15:13 script and and doing that yourself or
+15:15 are you just using a vendor's like
+15:17 declarative config replace type of uh
+15:19 functionality to essentially offload all
+15:21 that complexity onto the vendor and give
+15:23 them the full config?
+15:24 >> I mean, in this case, this demo was it's
+15:27 nothing to do with any production. This
+15:28 was just something that I did for the
+15:31 for the sake of the the demo that we're
+15:32 actually using. But So wait, you you
+15:35 would like to know if
+15:37 the can you
+15:39 >> Yeah, so there's essentially two
+15:40 approaches, right? Um you can either,
+15:43 like you said, you don't your Excel
+15:45 didn't give explicit intent of whether
+15:47 you want this to be the full config or
+15:49 do you just want to add these two things
+15:51 or do you want to delete these two
+15:52 things?
+15:53 Um and there's two approaches to uh
+15:57 pushing config to a device or Jen,
+15:59 forget pushing, generating the config
+16:01 for the device. You either just generate
+16:03 the two VLANs you want to add
+16:07 and fine, and then you push just that
+16:09 snippet and hope that, you know, they
+16:11 don't already exist or get overwritten.
+16:13 Or you generate the entire configuration
+16:15 for the device and say, that's it, this
+16:16 is the full
+16:18 >> Yeah.
+16:18 >> Um so I was asking uh maybe it's not
+16:21 part of your demo, but in this modern
+16:24 approach, would you advocate for one
+16:26 approach over the other?
+16:30 >> In this modern approach that I'm that
+16:31 I'm thinking about, I think you don't
+16:34 really have to push the whole
+16:35 configuration if you're just changing
+16:37 adding one VLAN there. But so it's like
+16:40 in in Ansible, if you're using any of
+16:42 the any of the models, you can always
+16:43 define if you want to have them replaced
+16:45 or if you want to have them added or
+16:48 what was the deleted, yeah, obviously.
+16:49 But I think that it it it really depends
+16:53 on the use case. If you're adding, I
+16:54 don't know, an NTP server there and you
+16:56 want to have only one at the the whole
+16:58 time because of your, I don't know,
+16:59 golden image, then you would obviously
+17:02 just override it.
+17:04 And if you are adding, I don't know,
+17:06 VLANs, then you probably don't want to
+17:07 delete the previous ones unless you
+17:10 explicitly want to do that. So yeah,
+17:12 yeah. Does somebody else want to add
+17:14 with the monster? Because I was really
+17:16 interested I was really interested if
+17:18 somebody has any ideas how we can make
+17:20 it even worse.
+17:23 >> I alluded to it earlier. I shared my,
+17:25 uh, when I started at my current place,
+17:27 uh, the my manager who recognizes the
+17:31 problem, this, let me be clear if he
+17:33 sees this in the recording later, uh he
+17:35 recognized the problem of this. But when
+17:37 I asked him for an inventory of all our
+17:39 devices, he sent me an export of his
+17:41 Secure CRT config.
+17:44 So I would have been happy to have an
+17:47 Excel spreadsheet at that point, but uh
+17:49 we've we've improved. We've we've moved
+17:51 on, so that's good. Uh somebody over
+17:53 here was so many Okay, there we go.
+17:56 So this is a problem I dealt with about
+17:58 15 years ago. Um but the real question
+18:01 comes down to what is your real source
+18:03 of truth? Is it the spreadsheet or does
+18:06 it actually the configuration that's
+18:08 running on the device?
+18:09 I think that's a question that you need
+18:11 to answer to understand where the
+18:12 monster really lives.
+18:16 >> I I would say I would say that the the
+18:17 the real source of truth should always
+18:19 be the intent. So Excel in this case,
+18:21 because the configuration that that you
+18:23 have running it it it can't really be
+18:26 for example, it can be it cannot be
+18:28 vendor agnostic. You have to change it
+18:29 every time and if you're doing a backup
+18:31 or if you're doing a a different change,
+18:33 I no, I think definitely the intent is
+18:35 source of truth.
+18:36 >> It's just an interesting point, a
+18:37 different way to view that monster is
+18:39 where where that source of truth is.
+18:41 Is it the device or is it the the
+18:43 spreadsheet?
+18:45 >> The spreadsheet definitely.
+18:46 >> Yeah.
+18:47 >> Uh hi, this is Grant at Apple door
+18:49 Research. Uh I just thought I'd add in
+18:51 listening to the back and forth. Are
+18:52 there really two truths here? There is
+18:54 the truth of what you want the network
+18:56 to be and that's in your spreadsheet,
+18:57 that's your intent.
+18:59 And then there's the truth, which you
+19:00 may not like, of what the network is and
+19:02 that's in the network or however you
+19:05 poll it. It seems that we really do have
+19:07 two truths and the problem arises when
+19:09 they're not the same.
+19:10 >> Yeah, okay, there are yeah, they can be
+19:13 two truths, but if you're, unless
+19:15 you're, because if you're using any of
+19:17 these, any of the of the modern tools, I
+19:19 guess, you would have to have a way to
+19:22 check that your intent or your first
+19:24 source of truth actually is the same as
+19:26 the running one.
+19:28 So I would say that if you if you don't
+19:30 have that sync or like uh checking if
+19:33 it's the same, then you have a different
+19:35 problem altogether.
+19:37 >> Yeah, I think it's interesting in the
+19:38 past couple of Autocon meetings we've
+19:40 had, there's been some discussion about
+19:42 whether source of truth is the right
+19:44 term to use versus source of intent.
+19:46 >> Yeah, okay.
+19:47 >> Yeah. So that's I think that speaks to
+19:50 that a little bit.
+19:51 >> Brandon here. Uh kudos to Leon on the
+19:53 first uh speech here. Um I see myself
+19:56 often having to use Excel like that
+19:58 translation or presentation layer to
+20:00 outside teams as I'm doing trying to do
+20:03 transformational type tech to people.
+20:06 Um trying to show the values of fields
+20:08 and unique IDs and that sort of thing to
+20:10 have structured data. So to make the
+20:12 monster even worse, after I've designed
+20:14 all of this, now people start color
+20:16 coding random things throughout the
+20:17 whole stuff. So all the logic goes away
+20:19 and now I have this other part. So let's
+20:21 throw that monster into it, right? Like
+20:23 now you've got this other visualized
+20:25 layer that doesn't relate to the actual
+20:27 data, but it's just purely like, oh my
+20:29 god, guys, why did you not just use the
+20:31 true false fields or those other things?
+20:36 >> Yeah, okay. I mean
+20:40 Did you just want to add to the monster
+20:41 or
+20:42 >> Just add it to it.
+20:43 >> Okay, yeah.
+20:45 But yeah, somehow towards the towards
+20:47 the end to to like some some somehow sum
+20:49 up. I think that the the source of
+20:51 truth, as long as as you can define your
+20:53 intent properly in there, it can for for
+20:55 all I care it could be a piece of paper.
+20:57 But as long as your intent is is well
+20:59 defined there, if you can, even if you
+21:01 lose the whole network, if you can go
+21:02 back to the whole network just from
+21:04 that, I think that is good enough. Now,
+21:05 if it's Excel or whatever the hell, I
+21:07 think that's that uh if you can define
+21:10 it well enough, I think there is it is
+21:13 it is whatever.

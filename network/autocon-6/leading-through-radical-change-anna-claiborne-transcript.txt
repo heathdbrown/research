@@ -1,0 +1,912 @@
+0:03 [music]
+0:05 So why is it that a 10-person startup
+0:08 can reinvent itself in a weekend, but a
+0:11 10,000 person company with more money,
+0:14 more resources, more data, more of just
+0:17 about everything can try to change for
+0:20 three years and still absolutely fail?
+0:23 We usually like to blame the people. We
+0:24 say, oh, the people weren't innovative
+0:26 enough, or maybe the market, you know,
+0:28 the market was too volatile. Or maybe it
+0:30 was even the customers we drag into that
+0:32 and say, oh, you know, it just wasn't
+0:33 good mark product market fit for the for
+0:36 the product.
+0:38 And that's wrong. Deep down, most of you
+0:40 know that that's wrong. It's actually a
+0:42 pretty complex series of quite a few
+0:45 primary buckets.
+0:47 Um, but the biggest of which is that the
+0:49 enterprise doesn't fail to change
+0:51 because something is broken. It actually
+0:53 fails to change because everything is
+0:55 working exactly as it's designed.
+0:58 It's the process works, the risk
+0:59 management works, the governance works.
+1:01 And they were all built to protect from
+1:04 the exact change that you're trying to
+1:06 enact.
+1:09 And here's one of the fun things that
+1:10 nobody ever puts in the uh change
+1:13 management playbook is that universal
+1:17 buy-in is mostly mostly just a
+1:19 comforting myth that we tell ourselves.
+1:22 Um, and it's a way to put off some
+1:24 really hard choices. Some of the people
+1:26 who are the very best performers that
+1:28 you have today are not going to be the
+1:30 best performers in your model in the
+1:32 model tomorrow. And some of those people
+1:33 are in this room, and some of those
+1:35 people might even be you.
+1:39 And so I've led change as a startup CTO.
+1:43 I've also led it now in large
+1:44 enterprises.
+1:46 And so the main thing that I've learned
+1:48 is the question of if you're going to
+1:50 get everybody on board, um it's what
+1:54 you're going to do when they aren't
+1:55 willing to come.
+1:56 So today we're going to talk about the
+1:58 very real very gritty challenges that
+2:01 come with change, um and various
+2:03 strategies to overcome them.
+2:06 So first we're going to work on defining
+2:09 like what is radical change.
+2:11 So it's typically triggered by like a
+2:13 crisis, a market disruption, maybe even
+2:15 like a top-down mandate from the CEO
+2:17 saying that we must do this thing
+2:19 immediately.
+2:20 Uh it results in like complete strategy
+2:23 overhaul. You're often changing markets,
+2:25 you're changing products, um you're
+2:27 changing your business model, you're
+2:29 changing all of your technology systems,
+2:31 and sometimes it's even doing all of
+2:33 these things at once.
+2:36 Um and often this means that you have to
+2:39 do also a complete technology and
+2:41 operating model reinvention, but
+2:43 technology is never the hard part with
+2:45 change. Like technology, changing out
+2:47 systems, that's the easy part. That's
+2:48 the part we're not going to talk about
+2:50 today very explicitly because it's easy
+2:52 in comparison to the rest of the things.
+2:55 Um and also one of the ways that you
+2:57 notice that this is happening um is that
+3:00 it causes further structural shifts in
+3:02 the org. You know, you get reorgs of
+3:03 reporting lines, um you get opening and
+3:06 closings of locations, and you get all
+3:08 these things that you don't see when
+3:09 it's just business as usual. And so uh
+3:13 one of the one of the questions that I'm
+3:14 going to ask here of everybody is, given
+3:17 especially what's happening with AI
+3:19 today, how many people think that
+3:21 they're in the middle of a pretty
+3:23 radical business change right now?
+3:27 Yeah, it's pretty much everything at the
+3:29 moment. Um and one of the uh one of the
+3:32 fun things here that you'll notice me
+3:34 jumping around slides because I noticed
+3:37 after I submitted these that they're
+3:38 completely out of order, so I hope
+3:40 nobody gets seasick.
+3:42 [sighs and gasps]
+3:43 Um All right, so first we'll talk about
+3:45 leading radical change in startups. It's
+3:48 easy. There's nothing to lose. Everybody
+3:52 who is on that team is already there
+3:54 because they want to radically change
+3:56 everything, right? Like you've formed a
+3:58 group of your best compatriots. Uh
+4:01 there's like that's the end of the story
+4:03 of radical change in startups. Fit it
+4:06 all on one slide. Um radical change in
+4:10 the enterprise though is dramatically
+4:12 different.
+4:13 And it really boils down to everything
+4:15 kind of fits into three main buckets,
+4:17 which is culture,
+4:19 systems, and I'm talking like process
+4:22 systems and governance, not actually
+4:25 like technical systems. So cuz I know
+4:27 we're a technical conference, people are
+4:28 going to think that. And then also
+4:30 there's this third bucket of sort of
+4:32 things that are really difficult to
+4:34 describe, but you can point at them and
+4:36 say that's not right.
+4:38 And that bucket we're going to be
+4:39 speaking very specifically about sacred
+4:42 cows today um because that's one of the
+4:44 easy ones to call out.
+4:47 All right, so the first thing that you
+4:50 have to know about radical change is
+4:53 that it doesn't it's not a workshop. It
+4:56 feels violent. Products die,
+4:58 organizations get torn up, and people
+5:00 get laid off. Like it is not everybody
+5:03 sits down with a consultant and figures
+5:05 out what to do.
+5:07 Um
+5:08 And the other thing is that radical
+5:10 change is not about what enterprises are
+5:12 good at, which is incremental
+5:14 improvement, right? Like you're used to
+5:16 making products better, a feature at a
+5:18 time and laying things out on a roadmap.
+5:20 Radical change is not that. You also
+5:24 have in the context of enterprises
+5:26 rather than startups, you have
+5:28 enterprise scale uh politics,
+5:31 regulation, um and everything is just
+5:34 bigger and more bloated than it used to
+5:36 be.
+5:36 And so one of the things that in a
+5:39 startup that you learn to expect a lot
+5:41 is these sort of radical unconventional
+5:43 ideas um and uncomfortable situations
+5:46 and topics.
+5:47 In an enterprise though, you're usually
+5:49 conditioned to business as status quo.
+5:52 Everything is more or less the same
+5:54 every day. And so people naturally like
+5:56 it's unexpected when that sort of thing
+5:58 comes up.
+6:00 And we have to go one more slide here.
+6:03 Um
+6:06 Did it go to the next slide? Oh, there
+6:07 we go.
+6:10 Um
+6:15 Okay, now we're on the right side. Uh so
+6:17 first thing that we're going to cover is
+6:18 culture, right? And this is the
+6:20 psychology of enterprise resistance. Um
+6:24 and this is like this is baked into the
+6:26 system because, you know, it's like
+6:28 we've always done it this way.
+6:29 There's also a huge amount of loss
+6:31 aversion um because everything is
+6:34 working in an enterprise. When you talk
+6:35 about changing it, you're really talking
+6:37 about losing something, right? It's
+6:39 something that you already have. We know
+6:40 this is working. We don't want to lose
+6:42 it. Um there's also identity threats,
+6:45 right? And this is I've heard this so
+6:47 much. In fact, I heard this a ton at my
+6:49 previous job of, you know, is AI going
+6:51 to replace me? Like is a is AI going to
+6:54 put me on, you know, unemployment? And
+6:57 this is a genuine fear that people have.
+6:59 And it's really easy to illustrate with
+7:01 AI, but it was around long before that.
+7:03 You know, everybody fears that a change,
+7:04 that automation, like everyone knows uh
+7:08 early on in the network automation forum
+7:10 in this room, I mean, we were talking
+7:11 about is automation going to replace
+7:13 network engineers? So this is a theme
+7:15 that comes up over and over again.
+7:18 And so here's the thing that's really
+7:21 hard to accept, is that not everybody
+7:22 should come along.
+7:24 Like we said, universal buying is a
+7:25 myth. It's never going to happen. Some
+7:28 of your high performers in the old model
+7:30 are low are going to be low performers
+7:32 in the new one. And it means that you're
+7:34 committing to doing this change fully
+7:36 knowing that some people are not going
+7:38 to be coming along.
+7:42 And so now we're going to talk about how
+7:44 to recognize like what are the profiles
+7:46 that are actually going to thrive in
+7:47 change versus who is not going to thrive
+7:50 in change.
+7:52 And so it's a lot of the um my text is
+7:57 too small on this slide and I can't
+7:59 remember what I put on here. Uh
+8:02 So it's the builders. Uh the builders
+8:05 tend to really thrive uh in times of
+8:08 change that's what they're used to
+8:09 doing, right? You're building new
+8:10 systems, they're going to do well. Uh
+8:13 it's the um fast learners too, the
+8:16 people who really embrace learning. And
+8:18 it's funny because you'll notice like a
+8:20 lot of these uh a lot of these things
+8:22 tend to reflect more of like a startup
+8:24 mentality than an actual enterprise
+8:26 mentality, too. The mission first, rule
+8:29 later. So people who aren't obsessed
+8:31 with like what's my job title? What's my
+8:33 job function? Um and they just want to
+8:35 do the things that are right. Um also
+8:38 cross-functional people, like those that
+8:40 can work in like highly cross-functional
+8:41 teams, who aren't like siloed.
+8:43 Um data driven, like willing to look at
+8:46 data, willing to uh approach problems in
+8:48 new ways. That's a that's a huge one. Um
+8:52 and then also leaders who can spread,
+8:56 like when things go well, they spread
+8:57 the cheer around and they absorb the
+8:59 blame when they don't. And so they help
+9:01 isolate their teams from like usually
+9:03 what's pretty abundant amount of like
+9:05 bad vibes going around during a change.
+9:08 Profiles that tend to struggle or get
+9:09 sidelined are like they're the guardians
+9:11 of the old model. So people who know,
+9:13 who are like, I know my job, I'm a great
+9:15 performer at it. I'm never going to
+9:16 change. Um control freaks,
+9:18 micromanagers, we all know what those
+9:20 are. Process first, outcome last
+9:22 operators, so people who want to do the
+9:24 process overlooking for the outcome.
+9:28 Um and then too much consensus, like I
+9:30 said, you're just not going to get it
+9:32 when it comes to changing. So there's
+9:34 only a certain amount of buying you can
+9:36 ever get. Also people who look at status
+9:38 very heavily tend to tend to not do
+9:41 well. Um and leaders who can't handle
+9:43 descent, and we'll get back to this one
+9:45 a little bit later in the presentation,
+9:47 but being able to have people disagree
+9:49 with you is a critical, critical skill
+9:51 as a leader.
+9:55 And so
+9:57 we know that some people aren't coming.
+10:00 And the way this is represented is this
+10:01 causes a lot of controversy often in the
+10:03 media.
+10:04 As you get these quotes from like Andy
+10:07 Jassy that says that it's a, you know,
+10:09 they're doing a cultural change when in
+10:11 reality we know that they're laying off
+10:13 a ton of people to go spend more CAPEX
+10:15 on AI. Um same thing, you know,
+10:19 Microsoft like actually uh Satya
+10:21 Nadella's quotes are actually usually
+10:22 pretty truthful, believe it or not. Cuz
+10:24 I had to look at quite a few of them to
+10:25 make this slide. And so it's usually
+10:27 like, yeah, this is just how things
+10:29 work. It's weird. We lay people off,
+10:31 then we spend money on other stuff. Uh
+10:33 and then Mark Zuckerberg, for example,
+10:35 who says uh, you know, who makes
+10:37 statements completely opposite to what
+10:39 they're doing, in which case, you know,
+10:40 they're laying people off to bolster the
+10:42 stock price.
+10:45 And so like we real this causes a lot of
+10:48 people to question um the ethics and
+10:51 optics behind this because the layoffs
+10:54 are labeled as, you know,
+10:55 transformation, efficiency.
+10:57 To soften what's really happening, like
+10:59 I said before, there's just a certain
+11:00 amount of people that aren't going to
+11:01 come along and unfortunately like they
+11:03 have to go. And so uh that can be and
+11:07 sometimes there's, you know, the cover
+11:09 up that it's like, oh well, it's really,
+11:10 you know, it's really for capital
+11:12 reasons or bolstering the stock price or
+11:14 all these different things.
+11:15 But you always have these tensions at
+11:17 play, which is like staying true to like
+11:20 strategic redesign versus cost cutting
+11:22 in disguise, transparency um of what's
+11:26 happening versus like spinning it for
+11:27 stability of the overall company.
+11:30 And honesty versus the impact of those
+11:33 that remain because it's never easy
+11:36 choices and ultimately I don't think it
+11:39 matters how it's portrayed externally
+11:41 because the result is the same. You have
+11:43 a bunch of people who are going to be
+11:45 losing their jobs. It's pretty horrible.
+11:46 In fact, the one thing, the biggest
+11:48 point of this slide, funny enough, I
+11:50 didn't make it on here, is that the most
+11:53 important thing about doing any layoffs
+11:54 is to do them almost immediately.
+11:56 The longer you let people linger, the
+11:58 worse it is.
+12:00 And we have to go ahead here a couple
+12:02 slides.
+12:05 Maybe even a lot of slides.
+12:13 I apologize this.
+12:20 This thing is very slow, too. All right.
+12:22 So dissent, I know. Yeah. Um so we
+12:25 talked about like the power of dissent
+12:27 here.
+12:29 Well, this is probably one of the
+12:30 biggest things that you can do in order
+12:32 to bring people along with you is
+12:33 actually cultivate dissent.
+12:35 And that means doing things like having
+12:38 premortems, right? So like making making
+12:41 it safe to say the uncomfortable things
+12:43 out loud. Like you have to make that a
+12:45 thing in your group.
+12:47 You can also do like uh rotating roles
+12:50 of people who play devil's advocate or
+12:51 challenge things so that everybody gets
+12:53 like gets very competent in that
+12:55 ability. Um
+12:58 you can do other things like uh
+13:07 um dress it like for uh make like a
+13:11 clear like make it a clear debate point,
+13:13 like encourage everybody to debate as
+13:15 well. And then um you know, encourage it
+13:18 and like get it in a way so it doesn't
+13:20 turn into because you don't want
+13:21 straight resistance. What you want is
+13:22 people feeling comfortable uh voicing
+13:25 their objections. And so how to protect
+13:28 dissent? Um you really need to uh you
+13:33 need to raise problems early, often,
+13:34 make them visible, and reward the people
+13:37 that do that.
+13:38 And also do things like skip level
+13:40 discussions.
+13:42 And uh noticing signs that you've lost
+13:44 it is very important. So nobody um
+13:48 nobody nobody's speaking up and just
+13:50 waiting until something breaks. And
+13:52 that's really unfortunate.
+13:55 And so now we're going to go back. So
+13:57 that is the cultural aspect.
+13:59 And now we're going to cover
+14:07 the process aspect.
+14:09 And so so like I said, things generally
+14:12 fit in a couple in a couple buckets,
+14:14 which culture, process, and then this
+14:17 third category. And so the best way to
+14:20 break processes, so this is your Oh,
+14:23 actually, you know what? I just
+14:24 remembered it's actually back.
+14:29 Wow. This is like trial by uh and seeing
+14:31 fire here having your slides this crazy
+14:33 out of order.
+14:45 Okay. So systems that are built to
+14:48 break, right? And it's real and it's
+14:51 kind of ironic because this is what
+14:52 enterprise systems are meant to do is
+14:54 they're meant to break as in slow things
+14:56 down, not break as in b r e a k.
+15:00 So governance. Um govern government
+15:03 means that it's putting in approval
+15:04 gates, right? Like it have you have to
+15:06 have formal approval and sign off. Uh
+15:08 that's the things that it does in good
+15:10 times to steady the ships. In times of
+15:13 change, it means that every new idea has
+15:15 to wait for a leader to sign off on it.
+15:18 Process in like the good times world, it
+15:22 gives you these very standardized
+15:24 outcomes. You know exactly what to
+15:25 predict. In cases of change, it means
+15:29 that you're doing a new way of working
+15:31 that doesn't necessarily like fit the
+15:32 old old workflow. And so if you're not
+15:34 following the process, it looks like
+15:36 non-compliance.
+15:37 Risk management in good times, it gives
+15:40 you a way to find like the downside of
+15:42 every possible thing. Like anybody who's
+15:44 ever been in a risk management meeting,
+15:45 you're always like writing down all the
+15:47 risks and then figuring out your
+15:48 mitigation to them. So you're limiting
+15:50 that downside severely. In times of
+15:52 radical change, it means that the mid
+15:55 you're measuring like the measurement of
+15:57 the risk of acting,
+15:59 it
+16:00 it you always find a reason not to act
+16:03 and the threat in radical change is not
+16:06 acting, right? So it always gives you a
+16:08 reason to take the worst action that you
+16:10 can.
+16:13 And so how do you actually combat
+16:16 uh like these very baked in systems and
+16:20 it's through data most of the time. And
+16:22 so that's why we're going to spend a few
+16:24 slides here on metrics
+16:28 because numbers become your best friend
+16:30 when you need to prove that a system
+16:32 isn't working, um you have to measure it
+16:35 to do that.
+16:40 So metrics that matter in radical
+16:41 change. You have to shift from the how
+16:44 are we performing to the are we actually
+16:47 changing? And so that's the difference
+16:49 in looking at leading metrics versus
+16:51 trailing metrics.
+16:53 And you have to really favor those
+16:55 leading metrics which are telling you
+16:57 like are you making the changes
+16:59 necessary and are you doing that now?
+17:02 And you have to also explicitly allow
+17:04 short-term deterioration in some
+17:06 metrics, say like revenue from a
+17:08 specific product in order to in order to
+17:11 bull through that change.
+17:12 So you have to really think in like
+17:13 three layers. You have to think in
+17:15 behavior and adoption, like what are
+17:16 customers employees actually doing
+17:18 differently? Um various enablers about
+17:21 uh technology and process.
+17:23 And then finally after that, the very
+17:25 last thing that you think about is your
+17:27 business outcomes. And those are the
+17:29 metrics that we're used to seeing. So
+17:32 leading indicator metrics are like
+17:34 instrumenting new experiences from the
+17:36 start, tagging systems and services
+17:39 whether they're uh whether it's a new
+17:41 thing or a legacy thing, um tracking
+17:45 cohorts of customers. So not just uh
+17:47 individual customers, but say customers
+17:49 that migrated in quarter one versus
+17:51 customers that migrated in quarter two.
+17:54 And you have to define a success events
+17:56 too, so that there's no question around
+17:59 the outcome that you're going for.
+18:01 You also have to pick metrics um that
+18:04 change weekly so that you're getting
+18:06 enough feedback. If you pick metrics
+18:08 that only change, you know, like a
+18:09 couple times a year, you're not going to
+18:11 be able to get much feedback to put in
+18:12 that system to act quickly.
+18:14 Um
+18:16 you also have to pair like every
+18:18 adoption metric with like a with like a
+18:21 quality or friction um counter metric
+18:23 too because if you're just measuring
+18:25 like adoption of a new system and not
+18:27 support tickets, well, you could
+18:28 actually be giving people an absolutely
+18:30 terrible experience and just not know
+18:31 it.
+18:33 Um and you have to decide in advance
+18:34 like what your results are going to
+18:36 trigger. Um you know, if a certain if a
+18:40 certain metric hits a certain point,
+18:42 what does that result in you doing?
+18:44 Because if you don't have at least some
+18:46 plan of action, um you're going to be
+18:48 reacting instead of actually driving
+18:50 towards that outcome.
+18:52 So, what are some examples of leading
+18:53 indicator metrics? Um like percent of
+18:55 pipeline from new product, um percent of
+18:58 active users on a new platform versus a
+19:01 legacy platform, a new product attacher
+19:03 win rate. So, how often are you winning
+19:05 sales on a new product or how often is a
+19:07 new product being included in a sale?
+19:09 And then percent of customers um
+19:11 actually starting on a new product
+19:13 versus a legacy product. And
+19:14 implementation, again, I mentioned like
+19:16 tagging the products. Um you know, what
+19:19 defines an active user? Like this is
+19:21 pretty standard metric stuff, make sure
+19:23 that you have right. Some other examples
+19:25 are customer migration events, you know,
+19:27 percent of customers that you have
+19:28 migrated to a new platform from an old
+19:30 platform.
+19:32 And then like I said, you know, average
+19:33 number of support tickets, always pair
+19:35 it with a friction metric to make sure
+19:37 that you're doing the right thing. And
+19:39 for actually implementing this, you want
+19:41 to do your definitions, define what
+19:43 migrated means, track cohorts to see if
+19:46 you can pick up on uh different types of
+19:49 behavior that line up with particular
+19:51 time frames or events, and also define
+19:54 what that migration funnel actually
+19:55 looks like.
+19:57 Internal process metrics. So, we
+20:00 mentioned like, you know, process
+20:02 government governance. These are the
+20:04 things that tend to cause severe drag in
+20:07 orgs.
+20:08 So, you want to look at things like your
+20:09 cycle time and lead uh cycle time and
+20:12 throughput, um your decision velocity,
+20:16 you know, how fast something goes from
+20:19 an idea to actually being implemented,
+20:22 um number of decisions escalated uh
+20:24 versus decided at the right levels. This
+20:26 is something that can help with approval
+20:27 busting. Um if you want to look at, you
+20:30 know, how many things are getting
+20:31 escalated to the CEO, if you have 20 of
+20:34 those a day, you're going to end up with
+20:36 pretty serious bottleneck.
+20:38 Also experimentation metrics and any
+20:40 time of change like running experiments
+20:42 is critical. You have to be able to try
+20:44 things out. You have to be able to fail
+20:46 and you have to be able to do that
+20:47 pretty fast. So how many experiments are
+20:49 you running every quarter? Um the
+20:51 percentage of experiments that are
+20:53 killed within 90 days because if
+20:54 something's not successful, you got to
+20:57 get rid of it.
+20:58 And also percent of products on the road
+21:00 map validated with customer tests. Um
+21:02 I'm sure everybody has seen product road
+21:05 maps before that are mostly made up. I
+21:07 mean, I know I've done it in my career.
+21:09 So you actually have to go out and test
+21:10 those ideas.
+21:12 And so down here it gives you some
+21:14 advice for generally implementing
+21:16 things. I'm going to move a little bit
+21:17 faster here.
+21:18 Wagging indicators, guard rails. Um
+21:21 these are all the metrics that we're
+21:22 used to seeing, right? This is revenue
+21:25 from a product. It is your NPS score. It
+21:28 is your operational stability. These are
+21:30 all the things that pretty much every
+21:31 organization is really good at
+21:32 measuring. They do you almost no good in
+21:35 a time of change. They will tell you
+21:37 much after the fact if a change has been
+21:39 effective, but it's not what you're
+21:41 looking for when you're in a time of
+21:43 change.
+21:46 And so now that was the process and
+21:48 governance bucket. We're going to talk
+21:50 about the third bucket of things that is
+21:53 those things that are very hard to
+21:57 articulate but are really easy to spot.
+21:59 And one the specific thing we're going
+22:01 to talk about is sacred cows. So sacred
+22:04 cows are products, customers, processes
+22:07 or values that are never questioned.
+22:10 They're often protected by powerful
+22:12 internal people who want to keep them in
+22:14 place. And um they don't provide any
+22:17 associated value or the value is really
+22:20 difficult to pin down. And this could be
+22:22 something like a legacy customer that is
+22:24 there because of political reasons and
+22:28 really doesn't make the company any
+22:29 money.
+22:33 There's also other more subtle sacred
+22:35 cows.
+22:36 Um these are classical values that
+22:37 inhibit change and they could look like
+22:39 stability and consistency. Those are
+22:42 normally good things, but it becomes my
+22:43 job is the process. Efficiency and
+22:47 optimization, it resists uh that really
+22:49 makes you resist like short periods of
+22:52 things being worse in order for things
+22:54 to be better in the long run.
+22:56 And then also consensus, harmony and
+22:58 teamwork. Um we went over, you know,
+23:01 these turn into steering committees uh
+23:04 that meet every month and it takes
+23:06 forever to get decisions out of and um
+23:09 we know that that long term sort of like
+23:12 consensus building in long time frames
+23:14 don't work when you need to change and
+23:15 need to change quickly.
+23:18 So, but even more like there's even more
+23:20 popular modern values that can inhibit
+23:21 change and things like psychological
+23:23 safety. That can be no one can ever be
+23:26 uncomfortable.
+23:27 Um work life balance. I mean that can be
+23:30 weaponized into that there's no such
+23:32 thing as an urgent request and there are
+23:35 many urgent requests. And then also a
+23:37 flat hierarchy.
+23:39 Um these things can be used to just
+23:41 defer like decisions and accountability.
+23:46 So, how do you break sacred cows?
+23:50 Um for something like a doomed legacy
+23:52 product, you can do a hard sunset,
+23:54 right? You set a date. It can be way out
+23:57 in the future. It can be 180 days in the
+23:58 future.
+23:59 You say this is the date that we stop
+24:01 selling this product. And you actually
+24:03 need pretty minimal buy-in for something
+24:05 like this. Um it just needs to be like
+24:07 mostly buy-in on like the financial side
+24:09 that hey, this is happening. This is the
+24:10 date. You get it out there and then
+24:12 people have to conform to it. Um
+24:16 also things like
+24:19 um a resistant uh business leader. You
+24:22 can create a small funded and
+24:24 politically isolated team, sometimes
+24:26 called skunkworks teams, to go after and
+24:28 do something uh that is outside of that
+24:30 business unit.
+24:32 And then also just like uh legacy
+24:35 systems. This is something that's pretty
+24:38 prevalent in like the Telco world is
+24:39 that you have all of these legacy
+24:42 systems that are very hard to get data
+24:44 out of.
+24:44 And so you can do things like setting
+24:46 decommission bonuses where you actually
+24:49 like pay and incent people to move out
+24:51 of those systems faster or make their or
+24:53 make their general bonus dependent upon
+24:54 it.
+24:58 And so I think where we are now is we've
+25:01 talked about so cuz a lot of these
+25:03 things require that you move pretty fast
+25:05 and break things.
+25:07 And the question is so how fast you can
+25:09 move is usually a function of trust. In
+25:12 a high trust environment you can move
+25:14 fast and break things and that's why
+25:16 startups have this monkey that you can
+25:18 do this. In low trust environments you
+25:21 cannot. And you can see some of like,
+25:23 you know, what's associated with a high
+25:25 trust environment. It's, you know, more
+25:26 empowering.
+25:28 Uh a low trust environment is usually
+25:30 more territorial and like fear-based.
+25:33 So how do you balance like the speed
+25:35 versus safety in a risk adverse
+25:37 enterprise?
+25:38 Like you have to ask like is it real or
+25:41 is it habit?
+25:42 And if it's habit, you can delete those
+25:44 rules and you can put a cost on standing
+25:46 still. Like you can actually put a tax
+25:49 on not doing something. If it's a real
+25:52 change, um how is it governed? Is it
+25:54 decided like and is any decision in that
+25:58 reversible? If a decision is reversible,
+26:01 and I think uh Bezos described these
+26:03 best as like one-way and two-way doors.
+26:06 Um if a decision is a one-way door, you
+26:08 need to actually spend time on it. If a
+26:10 decision is a two-way door, you just do
+26:11 it. If it's reversible, there's no
+26:13 reason for governance to exist on it in
+26:15 the first place.
+26:17 And if the system won't change finally,
+26:20 you can go around it. You can do things
+26:22 like fast lane, skunkworks, um limited
+26:24 time exception.
+26:26 Limited time exceptions for various
+26:28 things. And as like a very last resort,
+26:32 you can um break trust temporarily.
+26:36 And this usually means forcing people to
+26:38 do something.
+26:40 And so how can you go through this like
+26:42 very quick process of forcing a change?
+26:45 You know, identify, is it a critical
+26:46 system that's involved? Is it billing?
+26:48 If you do this right now, will billing
+26:49 not run on the first roll of your
+26:51 customers?
+26:52 Is it going to take the network down?
+26:54 Because if the answer isn't yes to one
+26:56 of those things, you can probably just
+26:58 go ahead and force it. Um also like and
+27:03 we talked about this like creating uh
+27:05 fast lanes and specific groups to do
+27:08 these very intentional breaking changes.
+27:11 Um and it's always a balance of like
+27:14 transparency uh versus like how much
+27:17 trust you're breaking. So how much you
+27:19 want to tell people you're going to do
+27:20 it ahead of time versus how much you're
+27:22 going to apologize for it later.
+27:24 Uh watching imperfect processes
+27:27 knowingly, like you can go ahead and
+27:29 throw something out there that you know
+27:30 is going to break. Uh and again, this is
+27:33 like absorbing this is the absorbing the
+27:35 apologizing for it later.
+27:37 Um and you can also just completely
+27:39 delay transparency on things in specific
+27:41 high stakes scenarios. Um and the bet
+27:45 that you're making here is that the
+27:46 short-term damage you're doing is going
+27:49 to lead to long-term survival.
+27:54 And I think we're finally out of the
+27:57 last slide.
+28:01 Because as a leader in any
+28:05 as a leader in change, right? You only
+28:07 have so much political capital and so
+28:10 much goodwill and trust that you can
+28:12 ever spend. And so you're constantly
+28:14 balancing um the like these
+28:17 counterpoints in how you decide how you
+28:20 treat people and what you protect.
+28:23 Conviction versus humility. How far do
+28:25 you push ahead with a gut decision
+28:27 versus admitting that you're wrong on
+28:29 something? Um inclusion versus decision
+28:32 speed. How many people do you include on
+28:34 a decision versus just forcing it? Uh
+28:37 transparency versus stability. I worked
+28:40 with this uh really great leader
+28:42 actually in in a telecom company at one
+28:44 time who had this saying that it was
+28:46 like tactical transparency where he
+28:48 would actually write out what the pros
+28:50 and cons were of letting something be
+28:52 widely known.
+28:55 I think it's a good system. Um also how
+28:58 you treat people, loyalty loyalty versus
+29:01 future performance. You know, you can
+29:02 have somebody who's absolutely committed
+29:04 to the company, to the team, but maybe
+29:07 they don't have the hard skills for
+29:08 tomorrow. How do you make that decision
+29:10 then who to who to lay off and who to
+29:13 keep? Um empathy versus accountability
+29:16 too. If you have a critical system
+29:18 migration that requires everybody to be
+29:20 there on Friday night and you have
+29:22 somebody that doesn't show up because
+29:24 their kid was sick, is and and I mean
+29:27 this is something that may make or break
+29:29 the company. That's a tough decision.
+29:31 And then there's also what you protect
+29:33 too. So protecting the core, which is
+29:36 usually you have this very stable
+29:38 revenue base that you have to protect
+29:40 and you have to not break, um versus
+29:42 funding the future.
+29:43 So all of these things like all of these
+29:45 things play play broadly into that
+29:47 tension. And then finally, there's your
+29:50 survival versus the mission, right? Your
+29:52 mission is to change things.
+29:54 In order to change things, you have to
+29:56 survive. And if you're out there burning
+29:58 trust every day, that can be a very hard
+29:59 thing.
+30:02 So
+30:03 there's this big cost of uh of driving
+30:06 change as a leader.
+30:09 And one of those big costs is that
+30:10 there's increasing isolation at the top.
+30:12 Uh you get a lot less honest feedback
+30:15 from people. Um and then there's the
+30:17 constant fatigue from decision making
+30:20 and and keeping that moral balance
+30:23 between all of the tensions that we just
+30:25 mentioned.
+30:26 Um there's also small compromises,
+30:28 right? You can make small compromises
+30:30 that add up and eventually will change
+30:32 your values. Like how many times you
+30:34 choose to make the company first over
+30:37 empathy for an individual. You choose to
+30:40 do that enough times, eventually that's
+30:41 who you are.
+30:44 Um there's also political capital is
+30:46 finite. So every sacred cow that you
+30:49 kill uses up favors, goodwill and
+30:52 credibility. And the thing with
+30:54 political capital, you can only spend it
+30:55 once and then it's gone.
+30:59 And then there's also the dreaded J
+31:00 curve too, is that change usually looks
+31:02 like this. And you know where people
+31:05 judge you? Right at the bottom. When
+31:07 things are the worst, that's when
+31:09 everybody says when things are the
+31:10 worst, it's this change isn't working,
+31:12 it's failing. Um and everybody wants to
+31:14 know what the status is. And that's why
+31:16 a lot of times you'll see a case where a
+31:19 leader that comes in after the bottom of
+31:21 that curve gets credit for the
+31:22 miraculous change when it was actually
+31:24 the previous leader that did all the did
+31:26 all the hard work.
+31:28 But you also have to know that you know
+31:30 that that you chose this. Leadership
+31:32 equals voluntary exposure to moral
+31:34 injury. You did this to yourself. Um and
+31:37 it's the famous Spider-Man quote, you
+31:39 know, with great power comes great
+31:41 responsibility.
+31:42 Um if you want the power to drive
+31:44 change, you accept the costs.
+31:48 So the last thing that you have to
+31:50 accept about leading radical change is
+31:52 that there is a very good chance that
+31:53 you're not going to survive.
+31:54 Lincoln, Malcolm X, Gandhi, uh these are
+31:58 all people who were very thoughtful
+32:01 trying to make positive change in the
+32:02 world and nearly all of them got
+32:03 assassinated.
+32:05 There's also the much less dramatic
+32:06 things too, like you might just decide
+32:09 that your salary is no longer worth the
+32:11 moral trade-offs that you're having to
+32:13 make and you just might vote yourself
+32:14 off the island.
+32:17 And so the final jeopardy here, like I'm
+32:19 sure everybody knows that there is
+32:20 hopefully through all my jumping around
+32:22 that there is little questions down in
+32:24 the corner to help everybody think
+32:27 through these problems in their own
+32:28 organization.
+32:29 And so here's your final list of
+32:32 questions that you can take back to help
+32:34 you figure out how to navigate this
+32:36 change.
+32:37 >> I I have more of a comment.
+32:39 >> So my first job at Verizon Wireless,
+32:41 their internal um motto for employees
+32:45 was change energizes us. And so it was
+32:48 much easier to do change because I was
+32:51 forced into everyone's head.
+32:54 >> Yeah, that's uh that's a very strategic
+32:57 like setting values your is for cheesy
+33:00 as most company values can be setting
+33:03 values like that does really help reduce
+33:05 friction across the organization. So I
+33:07 mean that's a that's a fantastic call
+33:10 out. Maybe changing your values is the
+33:11 first thing that you should do as part
+33:12 of change.
+33:15 >> Yeah, so um a lot of you were talking
+33:17 about applies um really well to like big
+33:21 organizational changes, so like an
+33:22 entire company this radical change. Like
+33:24 how would you apply that to just like a
+33:27 small team? So if uh we were talking to
+33:29 and like like for us a automation team
+33:32 or a network team that maybe the
+33:35 management is now going in for this
+33:37 radical change. Hey, we should do things
+33:39 with automation now. I can see the
+33:41 future that now we're going to be doing
+33:43 things agentically. Um but the team is
+33:45 resistant.
+33:46 >> Yeah.
+33:46 >> Could you apply the same kind of like
+33:49 like a framework to like a small team as
+33:51 well?
+33:52 >> Yeah, I think it's just scale. I don't
+33:54 really I mean this is talking about the
+33:56 fundamentals of people and personalities
+33:59 and how process works. So it's just
+34:03 a scaled down version of the bigger
+34:04 problem that's probably much easier to
+34:06 deal with.
+34:08 >> Thank you.
+34:08 >> Like I wouldn't think of it much
+34:09 differently.
