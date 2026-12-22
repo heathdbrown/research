@@ -25,6 +25,8 @@ Do NOT load: unrelated Topic folders when reading or filing a single entry.
 - [README.md](README.md) — regenerated Index
 
 ## Check
-Run both commands from the workspace root and confirm both exit `0`:
-- `python build_toc.py && python build_toc.py --check`
-- `python -I _tools/links.py`
+Run the canonical workspace check from the repository root and confirm it exits `0`:
+
+- `uv run python scripts/check.py`
+
+This runs the Index verification (`build_toc.py --check`) and the link/Inputs verification (`_tools/links.py`) in sequence.

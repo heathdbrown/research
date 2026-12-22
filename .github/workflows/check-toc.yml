@@ -1,4 +1,4 @@
-name: Check TOC
+name: Workspace check
 
 on:
   push:
@@ -9,14 +9,13 @@ on:
       - main
 
 jobs:
-  check-toc:
+  workspace-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify README.md Index
-        run: python build_toc.py --check
-      - name: Verify ICM links and inputs
-        run: python -I _tools/links.py
+      - uses: astral-sh/setup-uv@v5
+      - name: Workspace check
+        run: uv run python scripts/check.py
