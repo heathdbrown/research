@@ -6,6 +6,7 @@ One job: take one Issue from `heathdbrown/research`, research it, file the resul
 - Working (this run): the Issue number the person names (for example `work issue 103`)
 - Reference (every run): `../_meta/schema.md`
 - Reference (every run): `../_templates/`
+- Reference (every run): `../_templates/brief.md` (copy source for `raw/issue-<n>/brief.md`)
 - Reference (every run): `../GLOSSARY.md`
 - Reference (every run): `../README.md` (Index of existing Topics and entries)
 - Reference (every run): `_tools/issue.py`, `_tools/publish.py`
@@ -13,7 +14,7 @@ One job: take one Issue from `heathdbrown/research`, research it, file the resul
 Do NOT load: other runs under `raw/`, unrelated Topic folders, or the whole repository.
 
 ## Process
-1. `01_issue` - capture the issue verbatim and write `raw/issue-<n>/brief.md`.
+1. `01_issue` - capture the issue verbatim and write `raw/issue-<n>/brief.md` (copy from `../_templates/brief.md`).
 2. `02_research` - answer the brief from its sources into `raw/issue-<n>/draft/`; stop for the person's review.
 3. `03_file` - copy the approved drafts into their Topic (creating the Topic if new), rebuild the Index, run the repo checks.
 4. `04_publish` - commit the Topic and `README.md`, push, comment on the issue, close it.

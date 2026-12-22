@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: workspace-check
+        name: workspace check
+        entry: uv run python scripts/check.py
+        language: system
+        pass_filenames: false
+        always_run: true
