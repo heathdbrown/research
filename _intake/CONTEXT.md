@@ -42,4 +42,4 @@ Status is what exists in `raw/issue-<n>/`:
 Run records live in one `raw/issue-<n>/` folder instead of a per-stage `output/`. The unit of work is the issue: a person checking on issue 103 opens one folder and sees it from capture to publish. Naming it `raw/` is deliberate - `_tools/links.py` skips any `raw/` folder, so unfinished drafts never fail the repo-wide link check, and the folder is gitignored.
 
 ## Check
-All four stages are done when `raw/issue-<n>/publish.md` exists, `git log origin/main -1` shows the run's commit, and the issue is closed. Commands on this machine use `python3.14`; CI uses `python`.
+All four stages are done when `raw/issue-<n>/publish.md` exists, `git log origin/main -1` shows the run's commit, and the issue is closed. Run the repo workspace check as `uv run python scripts/check.py` (see [../CONTEXT.md](../CONTEXT.md#check)).

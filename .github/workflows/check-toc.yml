@@ -1,4 +1,4 @@
-name: Check TOC
+name: Workspace check
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  check-toc:
+  workspace-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
